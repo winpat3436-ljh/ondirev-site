@@ -5673,3 +5673,55 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
 
 <!-- 임시: 브라우저에 10분간 남아 있는 예전 스타일(overflow-x:clip → 스크롤바 2개)을 바로 무력화. 며칠 뒤 지워도 됨 -->
 <script>(function(){ var st = document.createElement("style"); st.textContent = "html{ overflow-x:visible !important; }"; document.head.appendChild(st); })();</script>
+<style>
+/* ===== od-new: 상세 상단 개선안 미리보기 (?od_new=1 기기에서만) ===== */
+html.od-new .odpx > .odpx-ln, html.od-new .odpx > .odpx-st, html.od-new .odpx > .odpx-mn, html.od-new .odpx > .odpx-gs, html.od-new .odpx > a.odpx-tk, html.od-new .odpx > .odpx-tk, html.od-new .odpx > .odpx-tn{display:none !important}
+html.od-new .odv2-fp{display:none !important}
+.odn-pc{margin:16px 0 0;padding:20px 18px 16px;border-radius:20px;background:#F4F8FC;border:1px solid rgba(27,58,92,.08);text-align:left}
+.odn-pc .t{display:flex;align-items:center;justify-content:space-between}
+.odn-pc .lab{font-size:13px;font-weight:700;color:#1B3A5C;-webkit-text-fill-color:#1B3A5C}
+.odn-pc .off{font-size:12px;font-weight:700;color:#fff;-webkit-text-fill-color:#fff;background:#4B86B4;padding:4px 10px;border-radius:999px}
+.odn-pc .p{display:flex;align-items:baseline;gap:4px;margin-top:8px;flex-wrap:wrap}
+.odn-pc .p strong{font-size:38px;line-height:1;font-weight:800;color:#13263A;-webkit-text-fill-color:#13263A;letter-spacing:-.03em}
+.odn-pc .p .u{font-size:19px;font-weight:700;color:#13263A;-webkit-text-fill-color:#13263A}
+.odn-pc .p s{margin-left:8px;font-size:15px;color:#8494A7;-webkit-text-fill-color:#8494A7}
+.odn-pc .c{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;font-size:12.5px;color:#3D4B5C;-webkit-text-fill-color:#3D4B5C}
+.odn-pc .c span{background:#fff;border:1px solid rgba(27,58,92,.1);border-radius:8px;padding:4px 8px}
+.odn-pc .c i{font-style:normal;color:#8494A7;-webkit-text-fill-color:#8494A7}
+.odn-pc .k{margin-top:14px;width:100%;height:54px;border:0;border-radius:14px;background:#FEE500;color:#191919;-webkit-text-fill-color:#191919;font-family:inherit;font-size:15.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.odn-pc .k svg{flex:none}
+.odn-pc .s{margin:9px 0 0;font-size:12px;color:#6B7A8C;-webkit-text-fill-color:#6B7A8C;text-align:center}
+.odn-pay{margin:14px 0 0;padding:16px 18px;border-radius:16px;border:1px solid rgba(27,58,92,.1);background:#fff;text-align:left}
+.odn-pay .h{font-size:12px;font-weight:700;letter-spacing:.04em;color:#4B86B4;-webkit-text-fill-color:#4B86B4}
+.odn-pay .r{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-top:1px solid #EEF2F6;font-size:13.5px;color:#3D4B5C;-webkit-text-fill-color:#3D4B5C}
+.odn-pay .r:first-of-type{border-top:0}
+.odn-pay .r b{font-size:16px;font-weight:800;color:#13263A;-webkit-text-fill-color:#13263A}
+.odn-pay .r small{font-size:11.5px;color:#8494A7;-webkit-text-fill-color:#8494A7;margin-left:6px}
+.odn-pay .n{margin-top:6px;font-size:11.5px;line-height:1.5;color:#8494A7;-webkit-text-fill-color:#8494A7}
+.odn-bar{display:flex;justify-content:space-between;align-items:baseline;padding:8px 4px 6px;font-size:12px;color:#55667A;-webkit-text-fill-color:#55667A}
+.odn-bar b{font-size:17px;font-weight:800;color:#1B3A5C;-webkit-text-fill-color:#1B3A5C}
+@media (min-width:992px){.odn-pc .p strong{font-size:42px}}
+</style>
+<script>
+(function(){try{
+var q=/[?&]od_new=([01])/.exec(location.search),on=false;
+try{if(q){if(q[1]==="1")localStorage.setItem("od_new","1");else localStorage.removeItem("od_new")}on=localStorage.getItem("od_new")==="1"}catch(e){on=!!(q&&q[1]==="1")}
+if(!on||!/[?&]idx=1(&|#|$)/.test(location.search))return;
+document.documentElement.classList.add("od-new");
+var K='<svg width="18" height="18" viewBox="0 0 18 18" fill="#191919" aria-hidden="true"><path d="M9 2.5c-4.1 0-7.5 2.6-7.5 5.8 0 2.1 1.4 3.9 3.5 4.9l-.8 2.9c-.1.3.2.5.4.3l3.4-2.3c.3 0 .7.1 1 .1 4.1 0 7.5-2.6 7.5-5.8S13.1 2.5 9 2.5z"/></svg>';
+function card(px){
+if(px.querySelector(".odn-pc"))return true;
+var rt=px.querySelector(".odpx-rt");if(!rt)return false;
+var d=document.createElement("div");d.className="odn-pc";
+d.innerHTML='<div class="t"><span class="lab">첫 구매 혜택가</span><span class="off">32% OFF</span></div><div class="p"><strong>21,800</strong><span class="u">원</span><s>32,000원</s></div><div class="c"><span>회원가 26,800원</span><i aria-hidden="true">−</i><span>가입 쿠폰 5,000원</span></div><button type="button" class="k">'+K+'<span class="kt">카카오로 1초 가입하고 21,800원에 구매</span></button><p class="s">가입 즉시 쿠폰 지급 · 결제할 때 자동 적용</p>';
+rt.parentNode.insertBefore(d,rt.nextSibling);
+var p=document.createElement("div");p.className="odn-pay";
+p.innerHTML='<div class="h">첫 구매 결제 예정 금액</div><div class="r"><span>1개</span><span><b>24,800원</b><small>배송비 3,000원 포함</small></span></div><div class="r"><span>2개</span><span><b>48,600원</b><small>무료배송</small></span></div><div class="r"><span>3개</span><span><b>75,400원</b><small>무료배송</small></span></div><p class="n">회원가 26,800원 기준 · 첫 구매 쿠폰 5,000원 1회 적용 · 5만원 이상 무료배송</p>';
+d.parentNode.insertBefore(p,d.nextSibling);
+d.querySelector(".k").addEventListener("click",function(){var tk=px.querySelector("a.odpx-tk");if(tk){tk.click()}else{var c=document.querySelector(".od-kcoupon:not(.is-channel)");if(c)c.click()}});
+var tk=px.querySelector("a.odpx-tk em");if(tk&&!/가입/.test(tk.textContent)){d.querySelector(".kt").textContent=tk.textContent.replace(/\s*›\s*$/,"");}
+return true}
+function bar(){var b=document.querySelector(".od-buybar-in");if(!b||b.parentNode.querySelector(".odn-bar"))return;var s=document.createElement("div");s.className="odn-bar";s.innerHTML='<span>첫 구매 결제 예정 (1개)</span><b>24,800원</b>';b.parentNode.insertBefore(s,b)}
+var n=0,t=setInterval(function(){n++;var px=document.querySelector(".odpx");var ok=px&&card(px);bar();if((ok&&document.querySelector(".odn-bar"))||n>60)clearInterval(t)},250);
+}catch(e){}})();
+</script>
