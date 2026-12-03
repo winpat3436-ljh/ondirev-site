@@ -481,7 +481,7 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
   var OD_REVIEW = {
     scales: [   /* 필수 3단계 평가 (왼쪽 → 오른쪽) */
       { key:"촉촉함",     title:"촉촉함은 어떤가요?",    opts:["건조해요","보통이에요","촉촉해요"] },
-      { key:"트러블케어", title:"트러블케어가 되었나요?", opts:["별로예요","잘 모르겠어요","아주 좋아요"] },
+      { key:"트러블케어", title:"트러블케어가 되었나요?", opts:["별로예요","잘 모르겠어요","아주 좋아요"], opt:true },
       { key:"흡수력",     title:"흡수력은 어떤가요?",    opts:["별로예요","괜찮아요","아주 만족해요"] }
     ],
     skinType: { key:"피부타입", title:"내 피부 타입", opts:["건성","중성","복합성","지성","수부지"], multi:false },
@@ -537,9 +537,9 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
     var C=OD_REVIEW.concerns, S=OD_REVIEW.skinType;
     var sel={}; sel[C.key]=[];
     var wrap=document.createElement("div"); wrap.className="odrv";
-    var h='<div class="odrv-hd"><div class="odrv-en">Direction Note</div><div class="odrv-h">내 피부에서 어떻게 작용했나요?</div><div class="odrv-hs">필수 항목 3개를 선택해 주세요.</div></div>';
+    var h='<div class="odrv-hd"><div class="odrv-en">Direction Note</div><div class="odrv-h">내 피부에서 어떻게 작용했나요?</div><div class="odrv-hs">필수 항목 2개를 선택해 주세요.</div></div>';
     OD_REVIEW.scales.forEach(function(q){
-      h+='<div class="odrv-q" data-k="'+esc(q.key)+'"><div class="odrv-t">'+esc(q.title)+'<span class="odrv-req">필수</span></div><div class="odrv-scale">';
+      h+='<div class="odrv-q" data-k="'+esc(q.key)+'"><div class="odrv-t">'+esc(q.title)+(q.opt?'<span class="odrv-req odw-opt">선택</span>':'<span class="odrv-req">필수</span>')+'</div><div class="odrv-scale">';
       q.opts.forEach(function(o){ h+='<button type="button" class="odrv-opt" data-v="'+esc(o)+'"><span class="odrv-dot"></span><span class="odrv-lb">'+esc(o)+'</span></button>'; });
       h+='</div></div>';
     });
@@ -560,7 +560,7 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
         var v=sel[g.key], arr=g.multi?(v||[]):(v?[v]:[]);
         [].forEach.call(wrap.querySelectorAll('.odrv-pills[data-k="'+g.key+'"] .odrv-pill'),function(p){ p.classList.toggle("on", arr.indexOf(p.getAttribute("data-v"))>-1); });
       });
-      if(OD_REVIEW.scales.every(function(q){return sel[q.key];})) wrap.querySelector(".odrv-msg").classList.remove("show");
+      if(OD_REVIEW.scales.every(function(q){return q.opt || sel[q.key];})) wrap.querySelector(".odrv-msg").classList.remove("show");
     }
     wrap.addEventListener("click",function(e){
       var b=e.target.closest("button"); if(!b) return;
@@ -599,7 +599,7 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
 
     function summary(){
       var a=OD_REVIEW.scales.filter(function(q){ return sel[q.key]; }).map(function(q){ return sel[q.key]; });
-      if(a.length<OD_REVIEW.scales.length){ chip.classList.add("empty"); chip.innerHTML='<span class="en">Direction Note</span><span class="sm">필수 항목 3개를 선택해 주세요</span><span class="ed">선택하기</span>'; }
+      if(OD_REVIEW.scales.some(function(q){ return !q.opt && !sel[q.key]; })){ chip.classList.add("empty"); chip.innerHTML='<span class="en">Direction Note</span><span class="sm">필수 항목 2개를 선택해 주세요</span><span class="ed">선택하기</span>'; }
       else{ chip.classList.remove("empty"); chip.innerHTML='<span class="en">Direction Note</span><span class="sm">'+esc(a.join(" · "))+'</span><span class="ed">수정</span>'; }
     }
     function openNote(){ ov.classList.add("show"); }
@@ -609,7 +609,7 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
     ov.addEventListener("click", function(e){ if(e.target===ov) closeNote(); });
     foot.querySelector(".odrv-done").addEventListener("click", function(e){
       e.preventDefault(); e.stopPropagation();
-      var missing=OD_REVIEW.scales.filter(function(q){ return !sel[q.key]; });
+      var missing=OD_REVIEW.scales.filter(function(q){ return !q.opt && !sel[q.key]; });
       if(missing.length){
         missing.forEach(function(q){ wrap.querySelector('.odrv-q[data-k="'+q.key+'"]').classList.add("err"); });
         wrap.querySelector(".odrv-msg").classList.add("show");
@@ -623,7 +623,7 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
     setTimeout(openNote, 250);
 
     function beforeSubmit(e){
-      var missing=OD_REVIEW.scales.filter(function(q){ return !sel[q.key]; });
+      var missing=OD_REVIEW.scales.filter(function(q){ return !q.opt && !sel[q.key]; });
       if(missing.length){
         e.preventDefault(); e.stopImmediatePropagation();
         missing.forEach(function(q){ wrap.querySelector('.odrv-q[data-k="'+q.key+'"]').classList.add("err"); });
@@ -1529,7 +1529,7 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
   var CFG = window.OD_REVIEW_CFG || {
     scales: [
       { key:"촉촉함",     title:"촉촉함은 어떤가요?",    opts:["건조해요","보통이에요","촉촉해요"] },
-      { key:"트러블케어", title:"트러블케어가 되었나요?", opts:["별로예요","잘 모르겠어요","아주 좋아요"] },
+      { key:"트러블케어", title:"트러블케어가 되었나요?", opts:["별로예요","잘 모르겠어요","아주 좋아요"], opt:true },
       { key:"흡수력",     title:"흡수력은 어떤가요?",    opts:["별로예요","괜찮아요","아주 만족해요"] }
     ],
     skinType: { key:"피부타입", title:"내 피부 타입", opts:["건성","중성","복합성","지성","수부지"], multi:false },
@@ -1622,7 +1622,7 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
     var sec1=document.createElement("div"); sec1.className="odw-sec";
     var h1='<div class="odw-t">내 피부에서 어떻게 작용했나요?</div>';
     CFG.scales.forEach(function(q){
-      h1+='<div class="odw-q" data-k="'+esc(q.key)+'"><div class="odw-qt">'+esc(q.title)+'<span class="odw-req">필수</span></div><div class="odw-scale">';
+      h1+='<div class="odw-q" data-k="'+esc(q.key)+'"><div class="odw-qt">'+esc(q.title)+(q.opt?'<span class="odw-req odw-opt">선택</span>':'<span class="odw-req">필수</span>')+'</div><div class="odw-scale">';
       q.opts.forEach(function(o){ h1+='<button type="button" class="odw-o" data-v="'+esc(o)+'"><span class="odw-d"></span><span class="odw-lb">'+esc(o)+'</span></button>'; });
       h1+='</div></div>';
     });
@@ -1663,7 +1663,7 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
         var v=sel[g.key], arr=g.multi?(v||[]):(v?[v]:[]);
         [].forEach.call(sec2.querySelectorAll('.odw-pills[data-k="'+g.key+'"] .odw-p'),function(p){ p.classList.toggle("on", arr.indexOf(p.getAttribute("data-v"))>-1); });
       });
-      if(CFG.scales.every(function(q){ return sel[q.key]; })) sec1.querySelector(".odw-msg").classList.remove("show");
+      if(CFG.scales.every(function(q){ return q.opt || sel[q.key]; })) sec1.querySelector(".odw-msg").classList.remove("show");
     }
     function onPick(e){
       var b=e.target.closest("button"); if(!b) return;
@@ -1684,7 +1684,7 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
     var btn = modal.querySelector(".btn_submit");
     if(btn){
       btn.addEventListener("click", function(e){
-        var missing=CFG.scales.filter(function(q){ return !sel[q.key]; });
+        var missing=CFG.scales.filter(function(q){ return !q.opt && !sel[q.key]; });
         if(missing.length){
           e.preventDefault(); e.stopImmediatePropagation();
           missing.forEach(function(q){ sec1.querySelector('.odw-q[data-k="'+q.key+'"]').classList.add("err"); });
@@ -5673,6 +5673,9 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
 
 <!-- 임시: 브라우저에 10분간 남아 있는 예전 스타일(overflow-x:clip → 스크롤바 2개)을 바로 무력화. 며칠 뒤 지워도 됨 -->
 <script>(function(){ var st = document.createElement("style"); st.textContent = "html{ overflow-x:visible !important; }"; document.head.appendChild(st); })();</script>
+<style>
+.odw-req.odw-opt, .odrv-req.odw-opt{ background:#F1F4F7 !important; color:#8494A7 !important; -webkit-text-fill-color:#8494A7 !important; }
+</style>
 <style>
 /* ===== od-new: 상세 상단 가격 카드 A (전체 적용 · ?od_new=0 기기만 끔) — 처음부터 예전 가격줄을 숨겨서 깜빡임 방지 ===== */
 html:not(.od-old) .odpx > .odpx-ln, html:not(.od-old) .odpx > .odpx-st, html:not(.od-old) .odpx > .odpx-mn, html:not(.od-old) .odpx > .odpx-gs, html:not(.od-old) .odpx > a.odpx-tk, html:not(.od-old) .odpx > .odpx-tk{display:none !important}
