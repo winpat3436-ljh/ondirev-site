@@ -5674,9 +5674,10 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
 <!-- 임시: 브라우저에 10분간 남아 있는 예전 스타일(overflow-x:clip → 스크롤바 2개)을 바로 무력화. 며칠 뒤 지워도 됨 -->
 <script>(function(){ var st = document.createElement("style"); st.textContent = "html{ overflow-x:visible !important; }"; document.head.appendChild(st); })();</script>
 <style>
-/* ===== od-new: 상세 상단 가격 카드 A (전체 적용 · ?od_new=0 기기만 끔) ===== */
-html.od-new .odpx > .odpx-ln, html.od-new .odpx > .odpx-st, html.od-new .odpx > .odpx-mn, html.od-new .odpx > .odpx-gs, html.od-new .odpx > a.odpx-tk, html.od-new .odpx > .odpx-tk{display:none !important}
-html.od-new .odv2-fp{display:none !important}
+/* ===== od-new: 상세 상단 가격 카드 A (전체 적용 · ?od_new=0 기기만 끔) — 처음부터 예전 가격줄을 숨겨서 깜빡임 방지 ===== */
+html:not(.od-old) .odpx > .odpx-ln, html:not(.od-old) .odpx > .odpx-st, html:not(.od-old) .odpx > .odpx-mn, html:not(.od-old) .odpx > .odpx-gs, html:not(.od-old) .odpx > a.odpx-tk, html:not(.od-old) .odpx > .odpx-tk{display:none !important}
+html:not(.od-old) .odv2-fp{display:none !important}
+html.od-old .odn-pc{display:none !important}
 .odn-pc{margin:16px 0 0;padding:20px 18px 16px;border-radius:20px;background:#F4F8FC;border:1px solid rgba(27,58,92,.08);text-align:left}
 .odn-pc .t{display:flex;align-items:center;justify-content:space-between}
 .odn-pc .lab{font-size:13px;font-weight:700;color:#1B3A5C;-webkit-text-fill-color:#1B3A5C}
@@ -5695,21 +5696,26 @@ html.od-new .odv2-fp{display:none !important}
 </style>
 <script>
 (function(){try{
-var q=/[?&]od_new=([01])/.exec(location.search),on=true;
+var q=/[?&]od_new=([01])/.exec(location.search),on=true,H=document.documentElement;
 try{if(q){localStorage.setItem("od_new",q[1])}on=localStorage.getItem("od_new")!=="0"}catch(e){on=!(q&&q[1]==="0")}
-if(!on||!/[?&]idx=1(&|#|$)/.test(location.search))return;
+if(!on){H.classList.add("od-old");return}
+if(!/[?&]idx=1(&|#|$)/.test(location.search))return;
 var K='<svg width="18" height="18" viewBox="0 0 18 18" fill="#191919" aria-hidden="true"><path d="M9 2.5c-4.1 0-7.5 2.6-7.5 5.8 0 2.1 1.4 3.9 3.5 4.9l-.8 2.9c-.1.3.2.5.4.3l3.4-2.3c.3 0 .7.1 1 .1 4.1 0 7.5-2.6 7.5-5.8S13.1 2.5 9 2.5z"/></svg>';
-function card(px){
+function card(){
+var px=document.querySelector(".odpx");if(!px)return false;
 var tk=px.querySelector("a.odpx-tk"),rt=px.querySelector(".odpx-rt");if(!tk||!rt)return false;
-if(!/21,800/.test(tk.textContent)){document.documentElement.classList.remove("od-new");var o=px.querySelector(".odn-pc");if(o)o.remove();return true}
-document.documentElement.classList.add("od-new");
+if(!/21,800/.test(tk.textContent)){H.classList.add("od-old");var o=px.querySelector(".odn-pc");if(o)o.remove();return true}
+H.classList.remove("od-old");
 var d=px.querySelector(".odn-pc");
 if(!d){d=document.createElement("div");d.className="odn-pc";
 d.innerHTML='<div class="t"><span class="lab">첫 구매 혜택가</span><span class="off">32% OFF</span></div><div class="p"><strong>21,800</strong><span class="u">원</span><s>32,000원</s></div><div class="c"><span>회원가 26,800원</span><i aria-hidden="true">−</i><span>가입 쿠폰 5,000원</span></div><button type="button" class="k">'+K+'<span class="kt">카카오로 1초 가입하고 21,800원에 구매</span></button><p class="s">가입 즉시 쿠폰 지급 · 결제할 때 자동 적용</p>';
 rt.parentNode.insertBefore(d,rt.nextSibling);
-d.querySelector(".k").addEventListener("click",function(){var t=px.querySelector("a.odpx-tk");if(t)t.click()})}
-var em=tk.querySelector("em"),kt=d.querySelector(".kt");if(em&&kt){kt.textContent=/가입/.test(em.textContent)?"카카오로 1초 가입하고 21,800원에 구매":em.textContent.replace(/\s*›\s*$/,"")}
+d.querySelector(".k").addEventListener("click",function(){var t=document.querySelector(".odpx a.odpx-tk");if(t)t.click()})}
+var em=tk.querySelector("em"),kt=d.querySelector(".kt");if(em&&kt){var w=/가입/.test(em.textContent)?"카카오로 1초 가입하고 21,800원에 구매":em.textContent.replace(/\s*›\s*$/,"");if(kt.textContent!==w)kt.textContent=w}
 return true}
-var n=0,t=setInterval(function(){n++;var px=document.querySelector(".odpx");if(px)card(px);if(n>40)clearInterval(t)},300);
+card();
+var n=0,mo=window.MutationObserver?new MutationObserver(function(){if(document.querySelector(".odpx a.odpx-tk"))card()}):null;
+if(mo)mo.observe(document.documentElement,{childList:true,subtree:true});
+var t=setInterval(function(){n++;card();if(n>40){clearInterval(t);if(mo)mo.disconnect()}},300);
 }catch(e){}})();
 </script>
