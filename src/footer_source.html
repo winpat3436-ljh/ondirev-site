@@ -4657,6 +4657,48 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
 </script>
 <!-- ===================== /메타 픽셀 ===================== -->
 
+<!-- ===================== GA4 (G-V6QM1JZBN0) · page_view / view_item / add_to_cart / begin_checkout / purchase ===================== -->
+<script>
+(function(){
+  "use strict";
+  var GA = "G-V6QM1JZBN0";
+  if(window.__odGA) return; window.__odGA = true;
+  if(/^\/admin/.test(location.pathname)) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function(){ dataLayer.push(arguments); };
+  var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA; document.head.appendChild(s);
+  gtag("js", new Date());
+  gtag("config", GA);
+  var path = location.pathname, qs = new URLSearchParams(location.search), PRICE = 26800;
+  function num(t){ var m = String(t || "").replace(/[^\d]/g, ""); return m ? parseInt(m, 10) : 0; }
+  function item(){ return [{ item_id: "IN-001", item_name: "IN 리플 엑토인 세럼 50ml", price: PRICE, quantity: 1 }]; }
+  var isProduct = /^\/(shop_view|products|IN)\b/.test(path) && qs.get("idx");
+  if(isProduct) gtag("event", "view_item", { currency: "KRW", value: PRICE, items: item() });
+  document.addEventListener("click", function(e){
+    if(!isProduct) return;
+    var b = e.target.closest && e.target.closest("a,button"); if(!b) return;
+    var t = (b.textContent || "").replace(/\s+/g, "");
+    if(t === "장바구니") gtag("event", "add_to_cart", { currency: "KRW", value: PRICE, items: item() });
+  }, true);
+  if(/^\/shop_payment\/?$/.test(path)) gtag("event", "begin_checkout", { currency: "KRW", value: PRICE, items: item() });
+  if(/^\/shop_payment_complete|^\/shop_order_complete|order_complete/.test(path)){
+    var oid = qs.get("order_no") || qs.get("order_code") || "";
+    var key = "odga_" + (oid || "x"), done = false; try{ done = localStorage.getItem(key) === "1"; }catch(err){}
+    if(!done){
+      var fire = function(){
+        var txt = document.body ? document.body.innerText : "";
+        var m = txt.match(/(최종\s*)?결제\s*금액[^\d]{0,20}([\d,]+)\s*원/);
+        var v = (m ? num(m[2]) : 0) || PRICE;
+        gtag("event", "purchase", { transaction_id: oid || ("od" + Date.now()), currency: "KRW", value: v, items: item() });
+        try{ localStorage.setItem(key, "1"); }catch(err){}
+      };
+      if(document.readyState === "complete") setTimeout(fire, 300); else window.addEventListener("load", function(){ setTimeout(fire, 300); });
+    }
+  }
+})();
+</script>
+<!-- ===================== /GA4 ===================== -->
+
 <!-- ===================== 상세페이지 구매 정보(적립·구매·배송) 3칸 타일 ===================== -->
 <style>
   .odinf{ margin:14px 0 6px; font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; letter-spacing:-.01em; }
