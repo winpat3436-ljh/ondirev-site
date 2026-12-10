@@ -3610,7 +3610,7 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
       sub: "세안 후 당김 없이, 속까지 채우는 워터 세럼",
       tags: ["속보습", "수분 유지", "워터 제형"],
       /* 쿠폰 티켓: 가입 쿠폰 금액 · 쿠폰 이름(아임웹 쿠폰 이름과 같아야 함) · 여러 개 살 때 개당 가격 · 배송 문구 */
-      lp: { coupon: 5000, name: /회원가입\s*기념\s*쿠폰/, qty: [[2, 25460], [3, 24120]], ship: "배송비 3,000원 별도 · 2개부터 무료배송", ship1: "1개 구매 시 배송비 3,000원 별도" },
+      lp: null,   /* 가입 쿠폰 5,000원 폐지(12/11) — 쿠폰 티켓 끔. 가격 카드는 아래 od-new 카드가 실제 가격으로 그림 */
       clinical: {
         eyebrow: "CLINICAL TEST",
         head: "한 번 발랐을 때, 피부 속 수분",
@@ -4006,7 +4006,7 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
 (function(){
   "use strict";
   if(window.__odckInit) return; window.__odckInit = true;
-  var FREE = 50000;   /* 무료배송 기준 금액 */
+  var FREE = 30000;   /* 무료배송 기준 금액 */
   var TRUST = [["안전결제","보안 접속(SSL)"],["빠른 출고","자정 전 주문 익일 발송"],["교환·반품","변심 7일 · 불량 무상"]];
 
   function num(s){ var m = /([\d,]+)\s*원/.exec(s || ""); return m ? parseInt(m[1].replace(/,/g,""),10) : 0; }
@@ -5062,7 +5062,7 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
 </style>
 <script>
 (function(){
-  var CFG = { "1": { base:32000, member:26800, free:50000, tiers:[{n:1,rate:0},{n:2,rate:5},{n:3,rate:10}] } };   /* Body 코드와 같은 값 */
+  var CFG = { "1": { base:32000, member:26800, free:30000, tiers:[{n:1,rate:0},{n:2,rate:5},{n:3,rate:10}] } };   /* Body 코드와 같은 값 */
   var m = /[?&]idx=(\d+)/.exec(location.search); var C = m && CFG[m[1]]; if(!C) return;
   function guest(){ try{ return typeof window.__odIsGuest === "function" ? !!window.__odIsGuest() : false; }catch(e){ return false; } }
   function won(v){ return v.toLocaleString("ko-KR") + "원"; }
@@ -5743,29 +5743,60 @@ html.od-old .odn-pc{display:none !important}
 .odn-pc .k{margin-top:14px;width:100%;height:54px;border:0;border-radius:14px;background:#FEE500;color:#191919;-webkit-text-fill-color:#191919;font-family:inherit;font-size:15.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
 .odn-pc .k svg{flex:none}
 .odn-pc .s{margin:9px 0 0;font-size:12px;color:#6B7A8C;-webkit-text-fill-color:#6B7A8C;text-align:center}
+html body .odn-pc a.k{text-decoration:none !important}
+.odn-pc .s.sh{text-align:left;margin-top:12px;color:#55667A;-webkit-text-fill-color:#55667A}
 @media (min-width:992px){.odn-pc .p strong{font-size:42px}}
 </style>
 <script>
+/* ===== 상세 상단 가격 카드 — 아임웹 실제 가격을 읽어서 그림 (가격을 지어내지 않음)
+   · 정가 LIST(상시가) 보다 실제 회원가가 낮고, 종료일 전이면 → 연말 프로모션 카드(취소선 = 상시가 26,800원)
+   · 그 외(아임웹 가격 아직 안 바꿈 / 기간 끝남) → 실제 가격만, 취소선·할인율 없음
+   · 32,000원 기준 할인 표시 금지(대표 결정 12번). 가입 쿠폰은 폐지되어 쿠폰 문구 없음 ===== */
 (function(){try{
+var CFG={list:26800,end:"2026-12-31T23:59:59+09:00",label:"연말 프로모션가",until:"12월 31일까지",ship:"배송비 2,500원 · 3만 원 이상 무료배송"};
 var q=/[?&]od_new=([01])/.exec(location.search),on=true,H=document.documentElement;
 try{if(q){localStorage.setItem("od_new",q[1])}on=localStorage.getItem("od_new")!=="0"}catch(e){on=!(q&&q[1]==="0")}
 if(!on){H.classList.add("od-old");return}
 if(!/[?&]idx=1(&|#|$)/.test(location.search))return;
 var K='<svg width="18" height="18" viewBox="0 0 18 18" fill="#191919" aria-hidden="true"><path d="M9 2.5c-4.1 0-7.5 2.6-7.5 5.8 0 2.1 1.4 3.9 3.5 4.9l-.8 2.9c-.1.3.2.5.4.3l3.4-2.3c.3 0 .7.1 1 .1 4.1 0 7.5-2.6 7.5-5.8S13.1 2.5 9 2.5z"/></svg>';
+function num(s){var m=/([\d,]+)\s*원/.exec(s||"");return m?parseInt(m[1].replace(/,/g,""),10):0}
+function won(n){return n.toLocaleString("ko-KR")}
+function joinUrl(){var b="";try{b=btoa(location.pathname+location.search)}catch(e){}return "/login?back_url="+encodeURIComponent(b)+"&used_login_btn=Y"}
+function prices(){
+var pd=document.querySelector(".goods_form > header .pay_detail");if(!pd)return null;
+var sale=Math.max(num((pd.querySelector(".sale_price")||{}).textContent),num((pd.querySelector(".real_price")||{}).textContent));
+var mEl=pd.querySelector(".member_pay"),mem=mEl?num(mEl.childNodes[0]&&mEl.childNodes[0].nodeValue||mEl.textContent):0;
+if(!sale)return null;
+return {sale:sale,mem:(mem&&mem<sale)?mem:0}}
 function card(){
 var px=document.querySelector(".odpx");if(!px)return false;
-var tk=px.querySelector("a.odpx-tk"),rt=px.querySelector(".odpx-rt");if(!tk||!rt)return false;
-if(!/21,800/.test(tk.textContent)){H.classList.add("od-old");var o=px.querySelector(".odn-pc");if(o)o.remove();return true}
+var at=px.querySelector(".odpx-rt")||px.querySelector(".odpx-sub")||px.querySelector(".odpx-tt");if(!at)return false;
+var P=prices();if(!P)return false;
 H.classList.remove("od-old");
+var guest=!document.body.classList.contains("loggedin");
+var pay=P.mem||P.sale;                                   /* 회원이 실제로 내는 가격 */
+var promo=pay<CFG.list&&Date.now()<=Date.parse(CFG.end);
+var pct=promo?Math.floor((1-pay/CFG.list)*100):0;
+var key=[pay,P.sale,promo,guest].join("|");
 var d=px.querySelector(".odn-pc");
-if(!d){d=document.createElement("div");d.className="odn-pc";
-d.innerHTML='<div class="t"><span class="lab">첫 구매 혜택가</span><span class="off">32% OFF</span></div><div class="p"><strong>21,800</strong><span class="u">원</span><s>32,000원</s></div><div class="c"><span>회원가 26,800원</span><i aria-hidden="true">−</i><span>가입 쿠폰 5,000원</span></div><button type="button" class="k">'+K+'<span class="kt">카카오로 1초 가입하고 21,800원에 구매</span></button><p class="s">가입 즉시 쿠폰 지급 · 결제할 때 자동 적용</p>';
-rt.parentNode.insertBefore(d,rt.nextSibling);
-d.querySelector(".k").addEventListener("click",function(){var t=document.querySelector(".odpx a.odpx-tk");if(t)t.click()})}
-var em=tk.querySelector("em"),kt=d.querySelector(".kt");if(em&&kt){var w=/가입/.test(em.textContent)?"카카오로 1초 가입하고 21,800원에 구매":em.textContent.replace(/\s*›\s*$/,"");if(kt.textContent!==w)kt.textContent=w}
+if(d&&d.getAttribute("data-k")===key)return true;
+if(!d){d=document.createElement("div");d.className="odn-pc";at.parentNode.insertBefore(d,at.nextSibling)}
+d.setAttribute("data-k",key);
+var h='<div class="t"><span class="lab">'+(promo?CFG.label:(P.mem?"회원가":"판매가"))+'</span>'+(promo?'<span class="off">'+pct+'% OFF</span>':'')+'</div>'+
+'<div class="p"><strong>'+won(pay)+'</strong><span class="u">원</span>'+(promo?'<s>'+won(CFG.list)+'원</s>':'')+'</div>';
+var chips=[];if(P.mem||promo)chips.push("회원 전용가");if(promo)chips.push(CFG.until);
+if(P.mem&&guest&&!promo)chips.push("비회원 "+won(P.sale)+"원");
+if(chips.length)h+='<div class="c">'+chips.map(function(c){return "<span>"+c+"</span>"}).join("")+'</div>';
+if(guest&&P.mem)h+='<a class="k" href="'+joinUrl()+'">'+K+'<span class="kt">카카오로 1초 가입하고 '+won(pay)+'원에 구매</span></a>';
+else if(P.mem)h+='<p class="s">회원가로 적용돼요</p>';
+h+='<p class="s sh">'+CFG.ship+'</p>';
+d.innerHTML=h;
+/* 상세 본문 가격 요약(pdp_in)도 같은 값으로 맞춤 */
+var v=document.querySelector('[data-odprice="v"]');if(v){var vh=(promo?'<s>'+won(CFG.list)+'원</s>':'')+'<span><em>'+(promo?'연말 프로모션 · 회원':(P.mem?'회원가':'판매가'))+'</em><strong>'+won(pay)+'원</strong></span>';if(v.innerHTML!==vh)v.innerHTML=vh}
+[].forEach.call(document.querySelectorAll('[data-odprice="until"],[data-odprice="note"]'),function(e){e.hidden=!promo});
 return true}
 card();
-var n=0,mo=window.MutationObserver?new MutationObserver(function(){if(document.querySelector(".odpx a.odpx-tk"))card()}):null;
+var n=0,mo=window.MutationObserver?new MutationObserver(function(){if(document.querySelector(".odpx"))card()}):null;
 if(mo)mo.observe(document.documentElement,{childList:true,subtree:true});
 var t=setInterval(function(){n++;card();if(n>40){clearInterval(t);if(mo)mo.disconnect()}},300);
 }catch(e){}})();
