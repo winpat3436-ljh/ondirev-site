@@ -387,18 +387,56 @@ div.odv2 a.hz-bsd-btn:hover::after{color:#0d2342 !important; -webkit-text-fill-c
 @media (max-width:760px){ div.odv2 .hz-bsd{padding:80px 0 148px !important;} }
 /* 브랜드 스토리 위쪽 경계: 번짐 없이 깔끔하게 끊음 */
 div.odv2 .hz-bsd::after{display:none !important;}
+
+/* ===== 연말 프로모션 메인 비주얼 (12/11~12/31, 이후 data-odp로 자동 복귀) ===== */
+.odv2 .hz-pic{position:absolute;inset:0}
+.odv2 .hz-fog{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(250,251,253,.86) 0%,rgba(250,251,253,.55) 32%,rgba(250,251,253,0) 52%)}
+.odv2 .hz-promo{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;height:32px;padding:0 14px;border-radius:999px;background:#1B3A5C;color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.06em;margin-bottom:16px;white-space:nowrap}
+.odv2 .hz-promo i{width:7px;height:7px;border-radius:50%;background:#FF6B4A;box-shadow:0 0 0 3px rgba(255,107,74,.25)}
+.odv2 .hz-ptop{margin-top:18px;position:relative;z-index:2}
+.odv2 .hz-ptop small{display:block;font-size:13px;color:#4B86B4;font-weight:600}
+.odv2 .hz-ptop span{display:flex;align-items:baseline;gap:10px;margin-top:2px;white-space:nowrap}
+.odv2 .hz-ptop em{font-style:normal;font-size:22px;font-weight:800;color:#D9480F}
+.odv2 .hz-ptop b{font-size:34px;font-weight:800;color:#1E2A3A;letter-spacing:-.03em}
+.odv2 .hz-ptop s{font-size:15px;color:#8C98A6}
+.odv2 .hz-promo:empty,.odv2 .hz-ptop:empty,.odv2 .hz-ts:empty{display:none}
+.odv2 .hz-price .hz-l-mo{display:none}
+.odv2 .hz-ts{display:flex;flex-direction:column;align-items:center;padding:0 22px;border-left:1px solid #D6E1EC;line-height:1.25;white-space:nowrap}
+.odv2 .hz-ts .k{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.08em;color:#1B3A5C}
+.odv2 .hz-ts .k i{width:6px;height:6px;border-radius:50%;background:#FF6B4A}
+.odv2 .hz-ts b{font-size:21px;font-weight:800;color:#1B3A5C;font-variant-numeric:tabular-nums;margin-top:2px}
+.odv2 .hz-ts small{font-size:11px;color:#6E8299}
+@media (min-width:992px){
+.odv2 .hz-p1 .hz-bottom{position:absolute;bottom:44px;margin:0;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:nowrap;width:min(640px,46vw);background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border-radius:20px;padding:14px 16px 14px 24px;box-shadow:0 10px 28px rgba(27,58,92,.14)}
+.odv2 .hz-p1 .hz-bottom .hz-price b{font-size:30px}
+.odv2 .hz-p1 .hz-txt{padding-bottom:120px}
+}
+@media (max-width:991px){
+.odv2 .hz-fog{background:linear-gradient(180deg,rgba(250,251,253,.9) 0%,rgba(250,251,253,.55) 28%,rgba(250,251,253,0) 42%)}
+.odv2 .hz-ts{display:none}
+.odv2 .hz-price .hz-l-pc{display:none}
+.odv2 .hz-price .hz-l-mo{display:inline}
+.odv2 .hz-price .hz-l-mo b{font-size:inherit;font-weight:700;color:#1B3A5C;font-variant-numeric:tabular-nums}
+.odv2 .hz-promo{height:26px;font-size:10.5px;padding:0 11px;margin-bottom:10px;align-self:center}
+.odv2 .hz-p1 .hz-txt{align-items:center;text-align:center}
+.odv2 .hz-ptop{margin-top:10px;text-align:center}
+.odv2 .hz-ptop small{font-size:11px}
+.odv2 .hz-ptop span{justify-content:center;gap:7px}
+.odv2 .hz-ptop em{font-size:16px}.odv2 .hz-ptop b{font-size:24px}.odv2 .hz-ptop s{font-size:12px}
+}
 </style>@@MV@@<section class="hz-mv" id="hzmv" aria-roledescription="carousel" aria-label="메인 비주얼">
   <div class="hz-track" id="hztrack">
     <div class="hz-slide hz-p1 hz-on" aria-label="1 / 2">
       <a href="/shop_view/?idx=1" aria-label="IN 리플 엑토인 세럼 상품 페이지로" style="position:absolute;inset:0;z-index:1"></a>
-      <picture><source media="(min-width:992px)" type="image/webp" srcset="https://winpat3436-ljh.github.io/ondirev-site/img/home/hero_pc.webp"><source media="(min-width:992px)" srcset="https://winpat3436-ljh.github.io/ondirev-site/img/home/hero_pc.jpg"><source type="image/webp" srcset="https://winpat3436-ljh.github.io/ondirev-site/img/home/hero_m.webp"><img src="https://winpat3436-ljh.github.io/ondirev-site/img/home/hero_m.jpg" alt="물결이 왕관처럼 튀어 오르는 수면 위의 온디레브 IN 리플 엑토인 세럼"></picture>
+      <div class="hz-pic" data-odp="&lt;picture&gt;&lt;source media=&quot;(min-width:992px)&quot; type=&quot;image/webp&quot; srcset=&quot;https://winpat3436-ljh.github.io/ondirev-site/img/home/hero_pc.webp&quot;&gt;&lt;source media=&quot;(min-width:992px)&quot; srcset=&quot;https://winpat3436-ljh.github.io/ondirev-site/img/home/hero_pc.jpg&quot;&gt;&lt;source type=&quot;image/webp&quot; srcset=&quot;https://winpat3436-ljh.github.io/ondirev-site/img/home/hero_m.webp&quot;&gt;&lt;img src=&quot;https://winpat3436-ljh.github.io/ondirev-site/img/home/hero_m.jpg&quot; alt=&quot;물결이 왕관처럼 튀어 오르는 수면 위의 온디레브 IN 리플 엑토인 세럼&quot;&gt;&lt;/picture&gt;"><picture><source media="(min-width:992px)" type="image/webp" srcset="https://d2ol7oe51mr4n9.cloudfront.net/user_3Lta7WESoqp8U51ZJgC386IAg3m/b34d49ca-b040-41e0-90db-72d019a81dbc.webp"><source media="(min-width:992px)" srcset="https://d2ol7oe51mr4n9.cloudfront.net/user_3Lta7WESoqp8U51ZJgC386IAg3m/8f6c0ead-8f8b-4b51-afb1-f93f91f515bb.jpg"><source type="image/webp" srcset="https://d2ol7oe51mr4n9.cloudfront.net/user_3Lta7WESoqp8U51ZJgC386IAg3m/a1cafa38-119f-40a4-96c8-7e38bea2bc06.webp"><img onerror="var w=this.closest('.hz-pic');if(w&amp;&amp;w.getAttribute('data-odp')){w.innerHTML=w.getAttribute('data-odp');w.removeAttribute('data-odp')}" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3Lta7WESoqp8U51ZJgC386IAg3m/340cbc79-2a2b-44d5-b7e6-b3471cd21d91.jpg" alt="물결이 왕관처럼 튀어 오르는 수면 위의 온디레브 IN 리플 엑토인 세럼"></picture><i class="hz-fog"></i></div>
       <div class="hz-wrap hz-txt">
-        <div class="hz-eb hz-odrv hz-odrv-on">IN · Ripple Ectoin Serum</div>
-        <h1 class="hz-h1 hz-odrv hz-odrv-on">바르는 순간,<br><em>수분이 차오르는</em> 세럼</h1>
+        <div class="hz-promo hz-odrv hz-odrv-on" data-odp=""><i></i>YEAR-END PROMOTION · 12.11 – 12.31</div><div class="hz-eb hz-odrv hz-odrv-on">IN · Ripple Ectoin Serum</div>
+        <h1 class="hz-h1 hz-odrv hz-odrv-on">바르는 순간,<br><em>수분이 차오르는</em> 세럼</h1><div class="hz-ptop hz-odrv hz-odrv-on" data-odp=""><small>연말 프로모션가</small><span><em>26%</em><b>19,800원</b><s>26,800원</s></span></div>
         <p class="hz-sub hz-odrv">세안 10분 만에 볼이 당긴다면,<br>채우고 붙잡아 두는 첫 번째 방향</p>
         <div class="hz-ptags hz-odrv"><span>속보습<b>+25.15%</b></span><span>수분 손실<b>−12.54%</b></span><span>피부 자극<b>0.00</b></span></div>
         <div class="hz-buy hz-bottom hz-odrv hz-odrv-on">
-          <div class="hz-price" data-odp="&lt;small&gt;회원 전용가&lt;/small&gt;&lt;b&gt;26,800원&lt;/b&gt;"><small>연말 프로모션 · 12월 31일까지 · 회원 전용</small><b>19,800원</b><s>26,800원</s><em>26%</em></div>
+          <div class="hz-price" data-odp="&lt;small&gt;회원 전용가&lt;/small&gt;&lt;b&gt;26,800원&lt;/b&gt;"><small><span class="hz-l-pc">연말 프로모션 · 회원 전용</span><span class="hz-l-mo">타임세일 <b data-odcd="">20일 00:00:00</b> 남음</span></small><b>19,800원</b><s>26,800원</s><em>26%</em></div>
+          <div class="hz-ts" data-odp=""><span class="k"><i></i>TIME SALE</span><b data-odcd="">20일 00:00:00</b><small>12월 31일 23:59 종료</small></div>
           <a class="hz-btn" href="/shop_view/?idx=1">제품 보러 가기</a>
         </div>
         <div class="hz-tlink hz-odrv"><a href="/directioncheck">내 피부에 맞을까? 3분 방향 테스트</a></div>

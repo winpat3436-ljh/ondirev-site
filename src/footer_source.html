@@ -5853,7 +5853,10 @@ box.innerHTML='<div class="odts-l"><div class="odts-k"><i></i>YEAR-END TIME SALE
 box.querySelector(".odts-e").textContent=md+" 종료";
 if(card){if(box.previousElementSibling!==card)card.parentNode.insertBefore(box,card.nextSibling)}else if(box.nextElementSibling!==w)w.parentNode.insertBefore(box,w);
 tick();clearInterval(tm);tm=setInterval(tick,1000)}
-function run(){swap();ts()}
+/* 3) [data-odcd] 요소(홈 메인 비주얼 등): END까지 남은 시간 "D일 HH:MM:SS" */
+var cdt=0;function cdTick(){var a=document.querySelectorAll("[data-odcd]");if(!a.length)return;var s=Math.max(0,Math.floor((END-Date.now())/1000)),t=Math.floor(s/86400)+"일 "+p2(Math.floor(s%86400/3600))+":"+p2(Math.floor(s%3600/60))+":"+p2(s%60);[].forEach.call(a,function(e){if(e.textContent!==t)e.textContent=t})}
+function cd(){if(!document.querySelector("[data-odcd]"))return;cdTick();if(!cdt)cdt=setInterval(cdTick,1000)}
+function run(){swap();ts();cd()}
 window.__odTS=run;
 /* 변화가 계속 생겨도 밀리지 않게: 디바운스 대신 다음 프레임에 한 번 실행 */
 run();var q=0,mo=window.MutationObserver?new MutationObserver(function(){if(q)return;q=1;(window.requestAnimationFrame||setTimeout)(function(){q=0;run()})}):null;
