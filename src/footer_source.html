@@ -5062,7 +5062,10 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
 </style>
 <script>
 (function(){
-  var CFG = { "1": { base:32000, member:26800, free:30000, tiers:[{n:1,rate:0},{n:2,rate:5},{n:3,rate:10}] } };   /* Body 코드와 같은 값 */
+  /* 기준가 = 아임웹 실제 결제가(Body의 __odQP). 12/31까지 연말 프로모션: 수량 할인 없이 2개부터 무료배송 (대표 결정 12/11 A안) */
+  var QP = function(){ return typeof window.__odQP === "function" ? window.__odQP() : 26800; };
+  var PROMO = function(){ return typeof window.__odPromo === "function" ? window.__odPromo() : Date.now() <= Date.parse("2026-12-31T23:59:59+09:00"); };
+  var CFG = { "1": { get base(){ return QP(); }, get member(){ return QP(); }, free:30000, _t:[{n:1,rate:0},{n:2,rate:5},{n:3,rate:10}], _tp:[{n:1,rate:0},{n:2,rate:0},{n:3,rate:0}], get tiers(){ return PROMO() ? this._tp : this._t; } } };
   var m = /[?&]idx=(\d+)/.exec(location.search); var C = m && CFG[m[1]]; if(!C) return;
   function guest(){ try{ return typeof window.__odIsGuest === "function" ? !!window.__odIsGuest() : false; }catch(e){ return false; } }
   function won(v){ return v.toLocaleString("ko-KR") + "원"; }
@@ -5073,8 +5076,10 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
   function tabsHTML(){
     var g = guest(), base = g ? C.base : C.member, h = "";
     C.tiers.forEach(function(t){
-      var u = unit(base, t.n), off = Math.floor((1 - u / C.base) * 100 + 1e-6);
-      h += '<button type="button" class="odqa-t" data-n="'+t.n+'"><b>'+t.n+'개</b><small>'+(t.n > 1 ? "개당 " : "")+won(u)+'</small>'+(t.n > 1 && off > 0 ? '<em>-'+off+'%</em>' : '')+'</button>';
+      var u = unit(base, t.n), off = Math.floor((1 - u / C.base) * 100 + 1e-6), tot = u * t.n;
+      var sm = t.n === 1 ? won(u) : (off > 0 ? "개당 " + won(u) : won(tot));
+      var bd = t.n > 1 && off > 0 ? '-'+off+'%' : (t.n > 1 && tot >= C.free ? "무료배송" : "");
+      h += '<button type="button" class="odqa-t" data-n="'+t.n+'"><b>'+t.n+'개</b><small>'+sm+'</small>'+(bd ? '<em>'+bd+'</em>' : '')+'</button>';
     });
     return h;
   }
