@@ -5062,9 +5062,10 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
 </style>
 <script>
 (function(){
-  /* 기준가 = 아임웹 실제 결제가(Body의 __odQP). 12/31까지 연말 프로모션: 수량 할인 없이 2개부터 무료배송 (대표 결정 12/11 A안) */
+  /* 기준가 = 아임웹 실제 결제가(Body의 __odQP). 아임웹 수량별 할인 일시정지 중: 수량 할인 없이 2개부터 무료배송 (대표 결정 12/11 A안) */
   var QP = function(){ return typeof window.__odQP === "function" ? window.__odQP() : 26800; };
-  var PROMO = function(){ return typeof window.__odPromo === "function" ? window.__odPromo() : Date.now() <= Date.parse("2026-12-31T23:59:59+09:00"); };
+  /* PROMO = 아임웹 수량별 할인이 꺼져 있음(Body의 __odPromo). 12/11 일시정지 — 다시 켜면 Body의 __odPromo를 false로 */
+  var PROMO = function(){ return typeof window.__odPromo === "function" ? window.__odPromo() : true; };
   var CFG = { "1": { get base(){ return QP(); }, get member(){ return QP(); }, free:30000, _t:[{n:1,rate:0},{n:2,rate:5},{n:3,rate:10}], _tp:[{n:1,rate:0},{n:2,rate:0},{n:3,rate:0}], get tiers(){ return PROMO() ? this._tp : this._t; } } };
   var m = /[?&]idx=(\d+)/.exec(location.search); var C = m && CFG[m[1]]; if(!C) return;
   function guest(){ try{ return typeof window.__odIsGuest === "function" ? !!window.__odIsGuest() : false; }catch(e){ return false; } }
