@@ -5079,8 +5079,9 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
     C.tiers.forEach(function(t){
       var u = unit(base, t.n), off = Math.floor((1 - u / C.base) * 100 + 1e-6), tot = u * t.n;
       var cut = C.base - u;   /* 개당 할인 금액 */
+      var L = window.__odLIST || 0;   /* 프로모션 기간: 상시가 26,800원 기준 총 할인율 */
       var sm = t.n === 1 ? won(u) : (cut > 0 ? "개당 " + won(u) : won(tot));
-      var bd = t.n > 1 && cut > 0 ? '−'+won(cut) : (t.n > 1 && tot >= C.free ? "무료배송" : "");
+      var bd = L && u < L ? '−' + Math.floor((1 - u / L) * 100 + 1e-6) + '%' : (t.n > 1 && cut > 0 ? '−'+won(cut) : (t.n > 1 && tot >= C.free ? "무료배송" : ""));
       h += '<button type="button" class="odqa-t" data-n="'+t.n+'"><b>'+t.n+'개</b><small>'+sm+'</small>'+(bd ? '<em>'+bd+'</em>' : '')+'</button>';
     });
     return h;
