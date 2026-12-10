@@ -5764,35 +5764,34 @@ function won(n){return n.toLocaleString("ko-KR")}
 function joinUrl(){var b="";try{b=btoa(location.pathname+location.search)}catch(e){}return "/login?back_url="+encodeURIComponent(b)+"&used_login_btn=Y"}
 function prices(){
 var pd=document.querySelector(".goods_form > header .pay_detail");if(!pd)return null;
-var sale=Math.max(num((pd.querySelector(".sale_price")||{}).textContent),num((pd.querySelector(".real_price")||{}).textContent));
+var g=function(c){return num((pd.querySelector(c)||{}).textContent)};
 var mEl=pd.querySelector(".member_pay"),mem=mEl?num(mEl.childNodes[0]&&mEl.childNodes[0].nodeValue||mEl.textContent):0;
-if(!sale)return null;
-return {sale:sale,mem:(mem&&mem<sale)?mem:0}}
+var v=[g(".sale_price"),g(".real_price"),mem].filter(function(x){return x>0});
+if(!v.length)return null;
+return {pay:Math.min.apply(null,v)}}                     /* 회원이 실제로 내는 가장 낮은 가격 (회원 전용 구매) */
 function card(){
 var px=document.querySelector(".odpx");if(!px)return false;
 var at=px.querySelector(".odpx-rt")||px.querySelector(".odpx-sub")||px.querySelector(".odpx-tt");if(!at)return false;
 var P=prices();if(!P)return false;
 H.classList.remove("od-old");
 var guest=!document.body.classList.contains("loggedin");
-var pay=P.mem||P.sale;                                   /* 회원이 실제로 내는 가격 */
+var pay=P.pay;
 var promo=pay<CFG.list&&Date.now()<=Date.parse(CFG.end);
 var pct=promo?Math.floor((1-pay/CFG.list)*100):0;
-var key=[pay,P.sale,promo,guest].join("|");
+var key=[pay,promo,guest].join("|");
 var d=px.querySelector(".odn-pc");
 if(d&&d.getAttribute("data-k")===key)return true;
 if(!d){d=document.createElement("div");d.className="odn-pc";at.parentNode.insertBefore(d,at.nextSibling)}
 d.setAttribute("data-k",key);
-var h='<div class="t"><span class="lab">'+(promo?CFG.label:(P.mem?"회원가":"판매가"))+'</span>'+(promo?'<span class="off">'+pct+'% OFF</span>':'')+'</div>'+
+var h='<div class="t"><span class="lab">'+(promo?CFG.label:"회원가")+'</span>'+(promo?'<span class="off">'+pct+'% OFF</span>':'')+'</div>'+
 '<div class="p"><strong>'+won(pay)+'</strong><span class="u">원</span>'+(promo?'<s>'+won(CFG.list)+'원</s>':'')+'</div>';
-var chips=[];if(P.mem||promo)chips.push("회원 전용가");if(promo)chips.push(CFG.until);
-if(P.mem&&guest&&!promo)chips.push("비회원 "+won(P.sale)+"원");
+var chips=["회원 전용 구매"];if(promo)chips.push(CFG.until);
 if(chips.length)h+='<div class="c">'+chips.map(function(c){return "<span>"+c+"</span>"}).join("")+'</div>';
-if(guest&&P.mem)h+='<a class="k" href="'+joinUrl()+'">'+K+'<span class="kt">카카오로 1초 가입하고 '+won(pay)+'원에 구매</span></a>';
-else if(P.mem)h+='<p class="s">회원가로 적용돼요</p>';
+if(guest)h+='<a class="k" href="'+joinUrl()+'">'+K+'<span class="kt">카카오로 1초 가입하고 '+won(pay)+'원에 구매</span></a>';
 h+='<p class="s sh">'+CFG.ship+'</p>';
 d.innerHTML=h;
 /* 상세 본문 가격 요약(pdp_in)도 같은 값으로 맞춤 */
-var v=document.querySelector('[data-odprice="v"]');if(v){var vh=(promo?'<s>'+won(CFG.list)+'원</s>':'')+'<span><em>'+(promo?'연말 프로모션 · 회원':(P.mem?'회원가':'판매가'))+'</em><strong>'+won(pay)+'원</strong></span>';if(v.innerHTML!==vh)v.innerHTML=vh}
+var v=document.querySelector('[data-odprice="v"]');if(v){var vh=(promo?'<s>'+won(CFG.list)+'원</s>':'')+'<span><em>'+(promo?'연말 프로모션 · 회원':'회원가')+'</em><strong>'+won(pay)+'원</strong></span>';if(v.innerHTML!==vh)v.innerHTML=vh}
 [].forEach.call(document.querySelectorAll('[data-odprice="until"],[data-odprice="note"]'),function(e){e.hidden=!promo});
 return true}
 card();
