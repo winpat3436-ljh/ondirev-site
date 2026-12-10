@@ -12,13 +12,13 @@ awk '{print ";window.__odL&&__odL(" NR ")" $0} END{print ";window.__odL&&__odL(0
 cp "$T/footer.css" dist/main.css
 cp "$T/footer.css" dist/footer.css
 cat > dist/footer.js <<'JS'
-/* ONDIREV 로더: 3분마다 새 주소로 불러와서, 수정하면 몇 분 안에 반영됨 (?od_fresh=1 을 붙이면 그 브라우저는 항상 최신) */
+/* ONDIREV 로더 (Header Code 상단의 조기 예약 __odV·__odPre를 그대로 이어 씀): 3분마다 새 주소로 불러와서, 수정하면 몇 분 안에 반영됨 (?od_fresh=1 을 붙이면 그 브라우저는 항상 최신) */
 (function(){
   var b = "https://winpat3436-ljh.github.io/ondirev-site/", d = b + "dist/", v = Math.floor(Date.now() / 180000), P = location.pathname, S = location.search, off = false;
-  try{ var q = /[?&]od_fresh=([01])/.exec(S); if(q) localStorage.setItem("od_fresh", q[1]); if(localStorage.getItem("od_fresh") === "1") v = Date.now(); off = localStorage.getItem("od_v2") === "0" || /[?&]od_v2=0/.test(S); }catch(e){}
+  try{ var q = /[?&]od_fresh=([01])/.exec(S); if(q) localStorage.setItem("od_fresh", q[1]); if(localStorage.getItem("od_fresh") === "1") v = Date.now(); if(window.__odV) v = window.__odV; off = localStorage.getItem("od_v2") === "0" || /[?&]od_v2=0/.test(S); }catch(e){}
   /* 1) 이 페이지에 필요한 새 디자인 묶음과 첫 화면 사진을 본 코드보다 먼저, 동시에 받기 시작 */
   var pre = window.__odPre = window.__odPre || {};
-  function get(n){ try{ pre[n] = fetch(d + "v2/" + n + "?v=" + v).then(function(r){ return r.ok ? r.text() : null; }).catch(function(){ return null; }); }catch(e){} }
+  function get(n){ if(pre[n]) return; try{ pre[n] = fetch(d + "v2/" + n + "?v=" + v).then(function(r){ return r.ok ? r.text() : null; }).catch(function(){ return null; }); }catch(e){} }
   function img(u, m){ try{ var k = document.createElement("link"); k.rel = "preload"; k.as = "image"; k.href = b + u; if(m) k.media = m; document.head.appendChild(k); }catch(e){} }
   if(!off){
     if(/[?&]idx=1(&|#|$)/.test(S)) get("pdp_in.html");

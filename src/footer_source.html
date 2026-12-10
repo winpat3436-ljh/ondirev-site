@@ -5799,6 +5799,7 @@ d.innerHTML=h;
 /* 상세 본문 가격 요약(pdp_in)도 같은 값으로 맞춤 */
 var v=document.querySelector('[data-odprice="v"]');if(v){var vh=(promo?'<s>'+won(CFG.list)+'원</s>':'')+'<span><em>'+(promo?'연말 프로모션 · 회원':'회원가')+'</em><strong>'+won(pay)+'원</strong></span>';if(v.innerHTML!==vh)v.innerHTML=vh}
 [].forEach.call(document.querySelectorAll('[data-odprice="until"],[data-odprice="note"]'),function(e){e.hidden=!promo});
+if(window.__odTS)window.__odTS();   /* 타임세일 띠를 카드와 같은 프레임에 */
 return true}
 card();
 var n=0,mo=window.MutationObserver?new MutationObserver(function(){if(document.querySelector(".odpx"))card()}):null;
@@ -5839,19 +5840,23 @@ var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),c=s
 [].forEach.call(box.querySelectorAll(".odts-u b"),function(b,i){var t=String(v[i]);if(b.textContent!==t)b.textContent=t})}
 function ts(){
 if(!/[?&]idx=1(&|#|$)/.test(location.search))return;
-var w=document.querySelector("header.odpx-on .doz-timesale-wrap");if(!w)return;
-var sp=w.querySelector("[data-end-time]"),e=sp?parseInt(sp.getAttribute("data-end-time"),10)*1000:0;if(!e||e<=Date.now())return;
-if(box&&box.isConnected&&endAt===e)return;
+var card=document.querySelector("header.odpx-on .odn-pc"),w=document.querySelector("header.odpx-on .doz-timesale-wrap");
+/* 종료 시각: 아임웹 타임세일 값 우선, 아직 없으면 가격 카드가 프로모션일 때 END로 바로 그림(늦게 뜨는 것 방지) */
+var sp=w&&w.querySelector("[data-end-time]"),e=sp?parseInt(sp.getAttribute("data-end-time"),10)*1000:0;
+if(!e&&card&&card.querySelector(".off"))e=END;
+if(!e||e<=Date.now()||(!card&&!w))return;
+if(box&&box.isConnected&&endAt===e&&(!card||box.previousElementSibling===card))return;
 endAt=e;var dt=new Date(e+9*3600*1000),md=(dt.getUTCMonth()+1)+"월 "+dt.getUTCDate()+"일 "+p2(dt.getUTCHours())+":"+p2(dt.getUTCMinutes());
 if(!box){box=document.createElement("div");box.className="odts";box.setAttribute("role","timer");box.setAttribute("aria-label","연말 타임세일 남은 시간");
 box.innerHTML='<div class="odts-l"><div class="odts-k"><i></i>YEAR-END TIME SALE</div><div class="odts-t">연말 타임세일</div><div class="odts-e"></div></div>'+
 '<div class="odts-c"><span class="odts-u"><b>0</b><small>일</small></span><span class="odts-u"><b>00</b><small>시간</small></span><span class="odts-s">:</span><span class="odts-u"><b>00</b><small>분</small></span><span class="odts-s">:</span><span class="odts-u"><b>00</b><small>초</small></span></div>'}
 box.querySelector(".odts-e").textContent=md+" 종료";
-var card=document.querySelector("header.odpx-on .odn-pc"),at=card&&card.parentNode===w.parentNode?null:card;
-if(card)card.parentNode.insertBefore(box,card.nextSibling);else w.parentNode.insertBefore(box,w);
+if(card){if(box.previousElementSibling!==card)card.parentNode.insertBefore(box,card.nextSibling)}else if(box.nextElementSibling!==w)w.parentNode.insertBefore(box,w);
 tick();clearInterval(tm);tm=setInterval(tick,1000)}
 function run(){swap();ts()}
-run();var n=0,mo=window.MutationObserver?new MutationObserver(function(){clearTimeout(n);n=setTimeout(run,150)}):null;
+window.__odTS=run;
+/* 변화가 계속 생겨도 밀리지 않게: 디바운스 대신 다음 프레임에 한 번 실행 */
+run();var q=0,mo=window.MutationObserver?new MutationObserver(function(){if(q)return;q=1;(window.requestAnimationFrame||setTimeout)(function(){q=0;run()})}):null;
 if(mo)mo.observe(document.documentElement,{childList:true,subtree:true});
 setTimeout(function(){if(mo)mo.disconnect()},20000);
 }catch(e){}})();
