@@ -5066,7 +5066,7 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
   var QP = function(){ return typeof window.__odQP === "function" ? window.__odQP() : 26800; };
   /* PROMO = 아임웹 수량별 할인이 꺼져 있음(Body의 __odPromo). 12/11 일시정지 — 다시 켜면 Body의 __odPromo를 false로 */
   var PROMO = function(){ return typeof window.__odPromo === "function" ? window.__odPromo() : true; };
-  var CFG = { "1": { get base(){ return QP(); }, get member(){ return QP(); }, free:30000, _t:[{n:1,rate:0},{n:2,rate:5},{n:3,rate:10}], _tp:[{n:1,rate:0},{n:2,rate:0},{n:3,rate:0}], get tiers(){ return PROMO() ? this._tp : this._t; } } };
+  var CFG = { "1": { get base(){ return QP(); }, get member(){ return QP(); }, free:30000, _t:[{n:1,rate:0},{n:2,rate:5},{n:3,rate:10}], _tp:[{n:1,rate:0},{n:2,rate:0},{n:3,rate:0}], get tiers(){ return window.__odQT ? window.__odQT(this._t) : (PROMO() ? this._tp : this._t); } } };   /* __odQT: Body의 연말 수량할인(개당 금액) */
   var m = /[?&]idx=(\d+)/.exec(location.search); var C = m && CFG[m[1]]; if(!C) return;
   function guest(){ try{ return typeof window.__odIsGuest === "function" ? !!window.__odIsGuest() : false; }catch(e){ return false; } }
   function won(v){ return v.toLocaleString("ko-KR") + "원"; }
@@ -5078,8 +5078,9 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
     var g = guest(), base = g ? C.base : C.member, h = "";
     C.tiers.forEach(function(t){
       var u = unit(base, t.n), off = Math.floor((1 - u / C.base) * 100 + 1e-6), tot = u * t.n;
-      var sm = t.n === 1 ? won(u) : (off > 0 ? "개당 " + won(u) : won(tot));
-      var bd = t.n > 1 && off > 0 ? '-'+off+'%' : (t.n > 1 && tot >= C.free ? "무료배송" : "");
+      var cut = C.base - u;   /* 개당 할인 금액 */
+      var sm = t.n === 1 ? won(u) : (cut > 0 ? "개당 " + won(u) : won(tot));
+      var bd = t.n > 1 && cut > 0 ? '−'+won(cut) : (t.n > 1 && tot >= C.free ? "무료배송" : "");
       h += '<button type="button" class="odqa-t" data-n="'+t.n+'"><b>'+t.n+'개</b><small>'+sm+'</small>'+(bd ? '<em>'+bd+'</em>' : '')+'</button>';
     });
     return h;
