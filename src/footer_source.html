@@ -5230,18 +5230,6 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
     var w = document.createElement("div"); w.className = "odv2 odv2-d"; w.style.minHeight = "900px";
     tb.parentNode.insertBefore(w, tb.nextSibling);
     var filled = false;
-    /* 상세 모션(SVG SMIL): 화면에 들어왔을 때 처음부터 재생·반복, 벗어나면 멈춤 */
-    function o3m(root){
-      try{
-        var list = [].filter.call(root.querySelectorAll(".o3in svg"), function(e){ return !(e.parentElement && e.parentElement.closest("svg")) && e.pauseAnimations && e.querySelector("animate,animateTransform,animateMotion"); });
-        if(!list.length || !("IntersectionObserver" in window)) return;
-        list.forEach(function(e){ e.pauseAnimations(); e.setCurrentTime(0); });
-        var io = new IntersectionObserver(function(es){ es.forEach(function(x){ var e = x.target;
-          if(x.isIntersecting){ if(!e.__o3){ e.__o3 = 1; e.setCurrentTime(0); e.unpauseAnimations(); } }
-          else if(e.__o3){ e.__o3 = 0; e.pauseAnimations(); e.setCurrentTime(0); } }); }, {threshold: .25});
-        list.forEach(function(e){ io.observe(e); });
-      }catch(e){}
-    }
     function fill(ev){
       if(filled) return; filled = true;
       var src = '<div class="pdp">' + part("DETAIL", "SHIP") + part("SHIP", "FP") + "</div>", rest = [], sync = !!(ev && ev.type);   /* 주소(#)로 바로 찾아온 경우는 한 번에 */
@@ -5256,13 +5244,13 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
             var step = function(){
               var c = rest.shift(); if(c) root.appendChild(c);
               if(rest.length){ var go = false, nx = function(){ if(go) return; go = true; step(); }; requestAnimationFrame(nx); setTimeout(nx, 120); return; }
-              tail.forEach(function(x){ pdp.appendChild(x); }); w.style.minHeight = ""; o3m(w); ready();
+              tail.forEach(function(x){ pdp.appendChild(x); }); w.style.minHeight = ""; ready();
             };
             step(); return;
           }
         }
       }catch(e){ rest = []; }
-      w.innerHTML = src; w.style.minHeight = ""; o3m(w); ready();
+      w.innerHTML = src; w.style.minHeight = ""; ready();
     }
     /* 분자 모형: 한 그림 안에서 고리를 돌리면 매 화면 갱신마다 그림 전체를 다시 그려야 함 → 고리·가운데 원을 겹친 낱장으로 나눠 낱장째 돌림(다시 그리지 않음). 겉모습은 같음 */
     function molLayers(){
