@@ -5791,11 +5791,11 @@ var d=px.querySelector(".odn-pc");
 if(d&&d.getAttribute("data-k")===key)return true;
 if(!d){d=document.createElement("div");d.className="odn-pc";at.parentNode.insertBefore(d,at.nextSibling)}
 d.setAttribute("data-k",key);
-var h='<div class="t"><span class="lab">'+(promo?CFG.label:"회원가")+'</span>'+(promo?'<span class="off">'+pct+'% OFF</span>':'')+'</div>'+
+var h='<div class="t"><span class="lab">'+(promo?CFG.label:"회원가")+'</span>'+(promo?'<span class="off" data-p="'+pct+'%">'+pct+'% OFF</span>':'')+'</div>'+
 '<div class="p"><strong>'+won(pay)+'</strong><span class="u">원</span>'+(promo?'<s>'+won(CFG.list)+'원</s>':'')+'</div>';
 var chips=["회원 전용 구매"];if(promo)chips.push(CFG.until);
 if(chips.length)h+='<div class="c">'+chips.map(function(c){return "<span>"+c+"</span>"}).join("")+'</div>';
-if(guest)h+='<a class="k" href="'+joinUrl()+'">'+K+'<span class="kt">카카오로 1초 가입하고 '+won(pay)+'원에 구매</span></a>';
+if(guest)h+='<a class="k" href="'+joinUrl()+'">'+K+'<span class="kt">카카오로 1초 가입하고 '+won(pay)+'원에 구매</span></a>'+(promo?'<p class="s gn">비회원가 '+won(CFG.list)+'원 · 가입 후 바로 회원가 적용</p>':'');
 h+='<p class="s sh">'+CFG.ship+'</p>';
 d.innerHTML=h;
 /* 상세 본문 가격 요약(pdp_in)도 같은 값으로 맞춤 */
@@ -5909,9 +5909,27 @@ html body .odts{margin-top:10px!important;padding:11px 14px!important;border-rad
 .odsum-m .r b{color:#fff;background:#1B3A5C;padding:4px 10px;border-radius:999px;font-weight:700}
 
 @media (max-width:767px){
-html body .odn-pc .c{display:none!important}
-html body .odn-pc{margin-top:14px!important;padding:18px 16px 14px!important;border-radius:16px!important}
-html body .odn-pc .p strong{font-size:32px!important}
-html body .odn-pc .k{height:48px!important;border-radius:12px!important;font-size:15px!important}
-html body .odn-pc .s.sh{font-size:11.5px!important;margin-top:10px!important}
-}</style><!-- /odm2 -->
+html body .odn-pc{display:grid!important;grid-template-columns:auto auto 1fr auto;align-items:baseline;column-gap:8px;margin-top:14px!important;padding:18px 18px 16px!important;background:#FFFFFF!important;border:1px solid rgba(30,42,58,.10)!important;border-bottom:0!important;border-radius:16px 16px 0 0!important;box-shadow:0 6px 20px rgba(27,58,92,.07)}
+html body .odn-pc .t,html body .odn-pc .p{display:contents!important}
+html body .odn-pc .lab{grid-row:1;grid-column:1/4;font-size:0!important}
+html body .odn-pc .lab::before{content:"연말 회원가";font-size:13px;font-weight:600;color:#4A5767;-webkit-text-fill-color:#4A5767}
+html body .odn-pc .p s{grid-row:1;grid-column:4;justify-self:end;margin:0!important;font-size:13px!important;color:#8494A7!important;-webkit-text-fill-color:#8494A7!important}
+html body .odn-pc .off{grid-row:2;grid-column:1;margin-top:6px;padding:0!important;background:none!important;border-radius:0!important;font-size:0!important}
+html body .odn-pc .off::before{content:attr(data-p);font-size:28px;font-weight:800;letter-spacing:-.5px;color:#D6453D;-webkit-text-fill-color:#D6453D}
+html body .odn-pc .p strong{grid-row:2;grid-column:2;margin-top:6px;font-size:32px!important;font-weight:800!important;letter-spacing:-1px!important}
+html body .odn-pc .p .u{grid-row:2;grid-column:3;font-size:19px!important;margin-left:-6px}
+html body .odn-pc .c,html body .odn-pc .s.sh{display:none!important}
+html body .odn-pc .k{grid-column:1/-1;margin-top:14px!important;height:50px!important;border-radius:12px!important;font-size:15px!important}
+html body .odn-pc .gn{grid-column:1/-1;display:block!important;margin:9px 0 0!important;font-size:12px!important;text-align:center!important;color:#6B7A8C!important;-webkit-text-fill-color:#6B7A8C!important}
+html body .odn-pc + .odts{margin-top:0!important;padding:12px 18px!important;border-radius:0 0 16px 16px!important;background:#1B3A5C!important;align-items:center!important}
+html body .odn-pc + .odts .odts-k,html body .odn-pc + .odts .odts-e,html body .odn-pc + .odts .odts-u small{display:none!important}
+html body .odn-pc + .odts .odts-t{margin:0!important;font-size:0!important;display:flex;align-items:center;gap:8px}
+html body .odn-pc + .odts .odts-t::before{content:"";width:6px;height:6px;border-radius:50%;background:#A8C8E8}
+html body .odn-pc + .odts .odts-t::after{content:"연말 타임세일 종료까지";font-size:13.5px;font-weight:600;color:#fff;-webkit-text-fill-color:#fff}
+html body .odn-pc + .odts .odts-c{align-items:baseline!important;gap:0!important}
+html body .odn-pc + .odts .odts-u{flex-direction:row!important;gap:0!important}
+html body .odn-pc + .odts .odts-u b{min-width:0!important;padding:0!important;background:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:16px!important;font-weight:800!important}
+html body .odn-pc + .odts .odts-u:first-child::after{content:"일";font-size:15px;font-weight:700;color:#fff;margin:0 6px 0 1px}
+html body .odn-pc + .odts .odts-s{color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:16px!important;font-weight:800;margin:0 1px!important;padding:0!important}
+}
+@media (min-width:768px){.odn-pc .gn{display:none!important}}</style><!-- /odm2 -->
