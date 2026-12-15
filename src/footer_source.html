@@ -5951,7 +5951,7 @@ html body .odn-pc + .odts .odts-s{color:#fff!important;-webkit-text-fill-color:#
   function fmt(v){ return Math.round(v / 100) * 100 >= 0 ? (Math.round(v / 100) * 100).toLocaleString("ko-KR") + "원" : v + "원"; }
   function count(el){
     var a = +el.getAttribute("data-ods-from"), b = +el.getAttribute("data-ods-to"), d = +el.getAttribute("data-ods-delay") || 0, fin = b.toLocaleString("ko-KR") + "원";
-    if(!a || !b || R){ el.textContent = fin; return; }
+    if(!a || !b){ el.textContent = fin; return; }
     el.textContent = fmt(a);
     setTimeout(function(){
       var t0 = 0;
