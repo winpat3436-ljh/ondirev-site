@@ -5940,3 +5940,42 @@ html body .odn-pc + .odts .odts-u:first-child::after{content:"일";font-size:15p
 html body .odn-pc + .odts .odts-s{color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:16px!important;font-weight:800;margin:0 1px!important;padding:0!important}
 }
 @media (min-width:768px){.odn-pc .gn{display:none!important}}</style><!-- /odm2 -->
+<!-- 상세 연말 세트 특가 애니메이션 (12/31까지) -->
+<script>
+/* 상세 연말 세트 특가(#od-set1231) 애니메이션: 화면에 들어올 때 재생, 화면 밖이면 반복 모션 정지. transform·opacity·텍스트만 바꿈 */
+(function(){
+  if(!/[?&]idx=1(&|#|$)/.test(location.search)) return;
+  var R = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!("IntersectionObserver" in window) || !window.requestAnimationFrame) return;
+  document.documentElement.classList.add("ods-js");
+  function fmt(v){ return Math.round(v / 100) * 100 >= 0 ? (Math.round(v / 100) * 100).toLocaleString("ko-KR") + "원" : v + "원"; }
+  function count(el){
+    var a = +el.getAttribute("data-ods-from"), b = +el.getAttribute("data-ods-to"), d = +el.getAttribute("data-ods-delay") || 0, fin = b.toLocaleString("ko-KR") + "원";
+    if(!a || !b || R){ el.textContent = fin; return; }
+    el.textContent = fmt(a);
+    setTimeout(function(){
+      var t0 = 0;
+      function f(ts){ if(!t0) t0 = ts; var k = Math.min(1, (ts - t0) / 900), e = 1 - Math.pow(1 - k, 3); el.textContent = k >= 1 ? fin : fmt(a + (b - a) * e); if(k < 1) requestAnimationFrame(f); }
+      requestAnimationFrame(f);
+    }, d);
+  }
+  function init(root){
+    if(root.__ods) return; root.__ods = 1;
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        var t = e.target;
+        if(e.isIntersecting){
+          if(!t.classList.contains("ods-go")){ t.classList.add("ods-go"); [].forEach.call(t.querySelectorAll("[data-ods-from]"), count); }
+          t.classList.remove("ods-off");
+        } else if(t.classList.contains("ods-go")) t.classList.add("ods-off");
+      });
+    }, { threshold:.18 });
+    [].forEach.call(root.querySelectorAll("[data-ods]"), function(x){ io.observe(x); });
+  }
+  var n = 0, tm = setInterval(function(){
+    var r = document.getElementById("od-set1231");
+    if(r){ init(r); clearInterval(tm); }
+    else if(++n > 400){ clearInterval(tm); document.documentElement.classList.remove("ods-js"); }
+  }, 300);
+})();
+</script>
