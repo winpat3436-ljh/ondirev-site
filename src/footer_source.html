@@ -5062,6 +5062,8 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
 </style>
 <script>
 (function(){
+  /* 연말 세트가(12/15): 아임웹 수량별 할인 2개 3,800원·3개 10,500원(합계) = 개당 1,900원·3,500원 할인 → 2개 35,800원, 3개 48,900원. Body의 예전 값(500/1,000)을 덮어씀 */
+  window.__odQA = { 2:1900, 3:3500 };
   /* 기준가 = 아임웹 실제 결제가(Body의 __odQP). 아임웹 수량별 할인 일시정지 중: 수량 할인 없이 2개부터 무료배송 (대표 결정 12/11 A안) */
   var QP = function(){ return typeof window.__odQP === "function" ? window.__odQP() : 26800; };
   /* PROMO = 아임웹 수량별 할인이 꺼져 있음(Body의 __odPromo). 12/11 일시정지 — 다시 켜면 Body의 __odPromo를 false로 */
