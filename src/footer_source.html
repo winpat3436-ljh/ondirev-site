@@ -5023,8 +5023,8 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
 </style>
 <script>
 (function(){
-  var OD_PB = { "1": ["속보습", "수분 손실량"] };   /* 상품 번호(idx): [첫째, 둘째] */
-  var OD_V2 = { "1": ["+25.15", "−12.54"] };   /* 12/16 인체적용시험 수치(한국피부과학연구원, 건성 22명, 1회 사용 직후). 없으면 예전 칩 */
+  var OD_PB = { "1": ["속보습", "수분 손실 개선"] };   /* 상품 번호(idx): [첫째, 둘째] */
+  var OD_V2 = {};   /* 12/16 인체적용시험 수치(한국피부과학연구원, 건성 22명, 1회 사용 직후). 없으면 예전 칩 */
   function idx(){ var m = /[?&]idx=(\d+)/.exec(location.search); return m ? m[1] : ""; }
   var T = OD_PB[idx()]; if(!T) return;
   var DROP = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3c3.5 4.3 6 7.6 6 10.6A6 6 0 0 1 6 13.6C6 10.6 8.5 7.3 12 3z" fill="#4B9BD8" fill-opacity=".18" stroke="#1667A8" stroke-width="1.6"/></svg>';
