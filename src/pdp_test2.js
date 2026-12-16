@@ -18,6 +18,7 @@
       + '.odt2 .odt2-tr a,.odt2 .odt2-tr div{flex:1;background:#F4F7FB;border-radius:9px;padding:8px 4px;text-align:center;font-size:11px;font-weight:600;line-height:1.35;color:#1E2A3A;text-decoration:none}'
       + '.odt2 .odt2-tr small{display:block;font-size:9.5px;font-weight:400;color:#8A97A8}'
       + '.odt2 .odinf{display:none!important}'
+      + '.odt2 .odt2-ev{margin:12px 0 0!important;padding:0!important}'
       + '.odt2 #first_review .odrs-rows,.odt2 #first_review .odrs-cta,.odt2 #first_review .odrs-en{display:none!important}'
       + '.odt2 #first_review .odrs{padding:0!important;margin:0 0 4px!important;border:0!important}'
       + '.odt2 #first_review .odrs-top{display:flex!important;align-items:center;gap:10px;flex-wrap:wrap;background:#F4F7FB;border-radius:12px;padding:12px 14px!important;margin:0!important;text-align:left!important}'
@@ -55,8 +56,8 @@
     function goTo(el){ if(!el) return; var y = el.getBoundingClientRect().top + window.pageYOffset - 90; window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); }
     function price(){
       var px = document.querySelector("header.odpx-on .odpx"); if(!px) return;
-      var pc = px.querySelector(".odn-pc"), ev = px.querySelector(".odpx-ev"), ts = px.querySelector(".odts");
-      if(pc && ev && ev.parentNode === px && pc.parentNode === px && ev.nextElementSibling !== pc) px.insertBefore(ev, pc);
+      var pc = px.querySelector(".odn-pc"), ev = px.querySelector(".odpx-ev") || (px.parentNode && [].filter.call(px.parentNode.children, function(c){ return c.classList.contains("odpx-ev"); })[0]), ts = px.querySelector(".odts");
+      if(pc && ev && pc.parentNode === px && ev.nextElementSibling !== pc){ ev.classList.add("odt2-ev"); px.insertBefore(ev, pc); }
       var anchor = ts && ts.offsetHeight ? ts : pc; if(!anchor) return;
       var mb = document.querySelector(".od-mbuy"), t = mb ? (mb.textContent || "") : "";
       var m2 = /2\s*개[\s\S]{0,40}?개당\s*([\d,]+)\s*원/.exec(t), m3 = /3\s*개[\s\S]{0,40}?개당\s*([\d,]+)\s*원/.exec(t);
