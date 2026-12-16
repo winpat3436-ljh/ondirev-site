@@ -117,7 +117,7 @@
       if(!tr){
         tr = document.createElement("div"); tr.className = "odt2-tr";
         var guest = typeof window.__odIsGuest === "function" ? window.__odIsGuest() : false;
-        tr.innerHTML = '<div>무료배송<small>3만 원 이상</small></div><a href="#" data-k="ex">교환·반품<small>안내 보기 ›</small></a>' + (guest ? '<a href="#" data-k="kk">카카오 1초 가입<small>가입 후 회원가</small></a>' : '');
+        tr.innerHTML = '<div>무료배송<small>3만 원 이상</small></div><a href="#" data-k="ex">교환·반품<small>안내 보기 ›</small></a>';
         tr.addEventListener("click", function(e){ var a = e.target.closest("a"); if(!a) return; e.preventDefault();
           if(a.getAttribute("data-k") === "ex") goTo(findText(/배송\s*·\s*교환\s*·\s*반품|교환\s*\/?\s*반품/));
           else { var k = document.querySelector('.odn-pc a.k, a.k'); if(k) k.click(); else location.href = (window.__odLoginHref ? window.__odLoginHref() : "/login"); } });
