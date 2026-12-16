@@ -3101,6 +3101,8 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
   .odrv-drow-done{ flex:1; display:flex; }
 </style>
 <script>
+window.__odNoise=function(rs){var Q=".odts,.prod-detail-benefits__timer,._doz_timesale_wrap",A="#fixed_tab,#ondBubble,#pdp-d,.ods";for(var i=0;i<rs.length;i++){var r=rs[i],e=r.target;if(e&&e.nodeType!==1)e=e.parentNode;if(!e||e.nodeType!==1||!e.closest)return false;if(e.closest(Q))continue;if(r.type==="attributes"&&e.closest(A))continue;return false}return rs.length>0};window.__odMo=function(f){return function(rs){try{if(rs&&window.__odNoise(rs))return}catch(x){}f()}};
+
 (function(){
   /* ---- 적립 기준 (여기만 고치면 문구가 함께 바뀜) ---- */
   var RV = { photo:"1000P", text:"300P", minLen:"50자 이상", days:90, payDays:"영업일 2일" };
@@ -3228,7 +3230,7 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
   var t = 0;
   function schedule(){ clearTimeout(t); t = setTimeout(run, 120); }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
-  new MutationObserver(schedule).observe(document.documentElement, { childList:true, subtree:true });
+  new MutationObserver(window.__odMo(schedule)).observe(document.documentElement, { childList:true, subtree:true });
 })();
 </script>
 <!-- ===================== /리뷰 적립 안내 ===================== -->
@@ -3498,7 +3500,7 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
   var t = 0;
   function schedule(){ clearTimeout(t); t = setTimeout(renderAll, 120); }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderAll); else renderAll();
-  new MutationObserver(schedule).observe(document.documentElement, { childList:true, subtree:true });
+  new MutationObserver(window.__odMo(schedule)).observe(document.documentElement, { childList:true, subtree:true });
   window.addEventListener("resize", schedule);
 })();
 </script>
@@ -3817,7 +3819,7 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
   var tm = 0;
   function schedule(){ clearTimeout(tm); tm = setTimeout(run, 100); }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
-  new MutationObserver(schedule).observe(document.documentElement, { childList:true, subtree:true });
+  new MutationObserver(window.__odMo(schedule)).observe(document.documentElement, { childList:true, subtree:true });
   if(LP_ON) window.addEventListener("od:kk", schedule);
 })();
 </script>
@@ -3951,7 +3953,7 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
   var tm = 0;
   function schedule(){ clearTimeout(tm); tm = setTimeout(run, 120); }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
-  new MutationObserver(schedule).observe(document.documentElement, { childList:true, subtree:true });
+  new MutationObserver(window.__odMo(schedule)).observe(document.documentElement, { childList:true, subtree:true });
 })();
 </script>
 <!-- ===================== /상품 목록 카드 ===================== -->
@@ -4097,7 +4099,7 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
   var tm = 0;
   function schedule(){ clearTimeout(tm); tm = setTimeout(run, 80); }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
-  new MutationObserver(schedule).observe(document.documentElement, { childList:true, subtree:true, characterData:true });
+  new MutationObserver(window.__odMo(schedule)).observe(document.documentElement, { childList:true, subtree:true, characterData:true });
 })();
 </script>
 <!-- ===================== /결제창 ===================== -->
@@ -4161,7 +4163,7 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
   var tm = 0;
   function schedule(){ if(tm) return; tm = setTimeout(function(){ tm = 0; run(); }, 100); }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
-  new MutationObserver(schedule).observe(document.documentElement, { childList:true, subtree:true });
+  new MutationObserver(window.__odMo(schedule)).observe(document.documentElement, { childList:true, subtree:true });
 })();
 </script>
 <!-- ===================== /메인 비주얼 테스트 카드 ===================== -->
@@ -4276,7 +4278,7 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
   var tm = 0;
   function schedule(){ if(tm) return; tm = setTimeout(function(){ tm = 0; run(); }, (window.__odWait ? window.__odWait(150) : 150)); }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
-  new MutationObserver(schedule).observe(document.documentElement, { childList:true, subtree:true, characterData:true });
+  new MutationObserver(window.__odMo(schedule)).observe(document.documentElement, { childList:true, subtree:true, characterData:true });
 })();
 </script>
 <!-- ===================== /리뷰 안내 창 ===================== -->
@@ -4573,7 +4575,7 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
   }
 
   if(window.innerWidth <= 991){
-    new MutationObserver(schedule).observe(document.body, { childList:true, subtree:true, attributes:true, attributeFilter:['class','style'] });
+    new MutationObserver(window.__odMo(schedule)).observe(document.body, { childList:true, subtree:true, attributes:true, attributeFilter:['class','style'] });
     document.addEventListener('click', function(){ setTimeout(run, 350); }, true);
     window.addEventListener('resize', schedule);
     schedule();
@@ -4812,7 +4814,7 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
   var t = null;
   function kick(){ if(t) return; t = setTimeout(function(){ t = null; run(); }, (window.__odWait ? window.__odWait(120) : 120)); }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", kick); else kick();
-  new MutationObserver(kick).observe(document.documentElement, { childList:true, subtree:true, characterData:true });
+  new MutationObserver(window.__odMo(kick)).observe(document.documentElement, { childList:true, subtree:true, characterData:true });
 })();
 </script>
 <!-- ===================== /상세페이지 구매 정보 ===================== -->
@@ -4916,7 +4918,7 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
   var t = null;
   function kick(){ if(t) return; t = setTimeout(function(){ t = null; run(); }, (window.__odWait ? window.__odWait(150) : 150)); }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", kick); else kick();
-  new MutationObserver(kick).observe(document.documentElement, { childList:true, subtree:true, attributes:true, attributeFilter:["class"], characterData:true });
+  new MutationObserver(window.__odMo(kick)).observe(document.documentElement, { childList:true, subtree:true, attributes:true, attributeFilter:["class"], characterData:true });
   window.addEventListener("resize", kick);
 })();
 </script>
@@ -5986,8 +5988,8 @@ html body .odn-pc + .odts .odts-s{color:#fff!important;-webkit-text-fill-color:#
     function sw(){
       [].forEach.call(document.querySelectorAll("img"), function(i){
         var s = (i.currentSrc || i.src || "") + " " + (i.getAttribute("data-original") || "") + " " + (i.getAttribute("data-src") || "");
-        if(s.indexOf("483b3bb47805f") > -1 && i.getAttribute("data-odt") !== "1"){
-          i.setAttribute("data-odt", "1"); i.removeAttribute("srcset"); i.src = NEW;
+        if(s.indexOf("483b3bb47805f") > -1 && i.getAttribute("data-odmi") !== "1"){
+          i.setAttribute("data-odmi", "1"); i.removeAttribute("srcset"); i.src = NEW;
         }
       });
     }
