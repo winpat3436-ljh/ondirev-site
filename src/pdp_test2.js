@@ -62,8 +62,9 @@
       var cl = px.querySelector(".odt2-ev");
       if(pc && strip && pc.parentNode === px){
         var v = strip.closest(".odv2") || strip;
-        if(!cl || cl.getAttribute("data-src") !== String(v.innerHTML.length)){
-          var nc = document.createElement("div"); nc.className = "odt2-ev"; nc.setAttribute("data-src", String(v.innerHTML.length)); nc.innerHTML = v.outerHTML;
+        if(!cl || cl.__src !== v){
+          var nc = document.createElement("div"); nc.className = "odt2-ev"; nc.__src = v; nc.innerHTML = v.outerHTML;
+          [].forEach.call(nc.querySelectorAll("[data-count]"), function(c){ var t = parseFloat(c.getAttribute("data-count")); if(isNaN(t)) return; var d = (c.getAttribute("data-count").split(".")[1] || "").length; c.textContent = (c.getAttribute("data-pre") || "") + (c.getAttribute("data-fmt") === "int" ? Math.round(t).toLocaleString("en-US") : t.toFixed(d)); });
           nc.addEventListener("click", function(e){ e.preventDefault(); strip.click(); });
           if(cl) cl.parentNode.replaceChild(nc, cl); else px.insertBefore(nc, pc); cl = nc;
         }
