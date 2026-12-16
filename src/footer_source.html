@@ -5010,6 +5010,16 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
   .odpb .d{ width:1px; height:14px; background:rgba(19,38,58,.18); }
   @media (max-width:359px){ .odpb{ right:10px; top:12px; gap:9px; padding:6px 12px 6px 8px; } .odpb b{ font-size:12.5px; } .odpb svg{ width:18px; height:18px; } }
   @media (min-width:992px){ .odpb{ right:20px; top:22px; gap:13px; padding:9px 18px 9px 12px; } .odpb b{ font-size:15.5px; } .odpb svg{ width:24px; height:24px; } .odpb .d{ height:16px; } }
+  /* v5 (12/16, 대표 선택): 원형 인증 배지 */
+.odpb.v5{right:12px;top:12px;flex-direction:column;align-items:center;gap:5px;padding:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.odpb.v5 .sl{position:relative;width:92px;height:92px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(255,255,255,.9);box-shadow:0 4px 12px rgba(19,38,58,.10);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.odpb.v5 .sl::before{content:"";position:absolute;inset:5px;border:1px dashed rgba(75,134,180,.45);border-radius:50%}
+.odpb.v5 .sl small{font-size:8px;font-weight:700;line-height:1;letter-spacing:.04em;color:#4B86B4;-webkit-text-fill-color:#4B86B4;white-space:nowrap}
+.odpb.v5 .sl b{margin-top:4px;font-size:17px;font-weight:800;line-height:1;letter-spacing:-.02em;color:#13263A;-webkit-text-fill-color:#13263A;white-space:nowrap}
+.odpb.v5 .sl b i{font-style:normal;font-size:9px;vertical-align:top;margin-left:1px}
+.odpb.v5 .sl span{margin-top:4px;font-size:8.5px;font-weight:600;line-height:1;color:#5E7189;-webkit-text-fill-color:#5E7189;white-space:nowrap}
+.odpb.v5 .fn{font-size:7px;font-weight:500;line-height:1.35;text-align:center;color:#3E5670;-webkit-text-fill-color:#3E5670;text-shadow:0 0 5px rgba(255,255,255,.9);white-space:nowrap}
+@media (min-width:992px){.odpb.v5{right:20px;top:20px;gap:7px}.odpb.v5 .sl{width:124px;height:124px}.odpb.v5 .sl::before{inset:7px}.odpb.v5 .sl small{font-size:10.5px}.odpb.v5 .sl b{font-size:23px;margin-top:6px}.odpb.v5 .sl b i{font-size:12px}.odpb.v5 .sl span{font-size:11px;margin-top:6px}.odpb.v5 .fn{font-size:9.5px}}
   /* v2 (12/16): 인체적용시험 수치 */
 .odpb.v2{right:12px;top:12px;flex-direction:column;align-items:stretch;gap:0;padding:8px 12px 7px;border-radius:14px;background:rgba(255,255,255,.88);box-shadow:0 4px 14px rgba(19,38,58,.10)}
 .odpb.v2 .h{font-size:9.5px;font-weight:700;line-height:1;letter-spacing:.06em;color:#4B86B4;-webkit-text-fill-color:#4B86B4;white-space:nowrap}
@@ -5024,7 +5034,7 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
 <script>
 (function(){
   var OD_PB = { "1": ["속보습", "수분 손실 개선"] };   /* 상품 번호(idx): [첫째, 둘째] */
-  var OD_V2 = {};   /* 12/16 인체적용시험 수치(한국피부과학연구원, 건성 22명, 1회 사용 직후). 없으면 예전 칩 */
+  var OD_V2 = { "1": ["+25.15"] };   /* 12/16 인체적용시험 수치(한국피부과학연구원, 건성 22명, 1회 사용 직후). 없으면 예전 칩 */
   function idx(){ var m = /[?&]idx=(\d+)/.exec(location.search); return m ? m[1] : ""; }
   var T = OD_PB[idx()]; if(!T) return;
   var DROP = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3c3.5 4.3 6 7.6 6 10.6A6 6 0 0 1 6 13.6C6 10.6 8.5 7.3 12 3z" fill="#4B9BD8" fill-opacity=".18" stroke="#1667A8" stroke-width="1.6"/></svg>';
@@ -5037,8 +5047,8 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
     if(!box){
       if(getComputedStyle(holder).position === "static") holder.style.position = "relative";
       var V = OD_V2[idx()];
-      box = document.createElement("div"); box.className = V ? "odpb v2" : "odpb"; box.setAttribute("aria-label", V ? "1회 사용 직후 측정, "+T[0]+" "+V[0]+"%, "+T[1]+" "+V[1]+"%, 한국피부과학연구원 인체적용시험" : T.join(", "));
-      box.innerHTML = V ? '<span class="h">CLINICAL · 1회 사용 직후</span><span class="r"><span class="c"><b>'+esc(V[0])+'<i>%*</i></b><small>'+esc(T[0])+'</small></span><span class="d"></span><span class="c"><b>'+esc(V[1])+'<i>%*</i></b><small>'+esc(T[1])+'</small></span></span><span class="f">*한국피부과학연구원 인체적용시험 · 건성 피부 22명</span>'
+      box = document.createElement("div"); box.className = V ? "odpb v5" : "odpb"; box.setAttribute("aria-label", V ? "1회 사용 직후 피부 수분량 "+V[0]+"%, 한국피부과학연구원 인체적용시험, 건성 피부 22명" : T.join(", "));
+      box.innerHTML = V ? '<span class="sl"><small>1회 사용 직후</small><b>'+esc(V[0])+'<i>%*</i></b><span>피부 수분량</span></span><span class="fn">*한국피부과학연구원<br>인체적용시험 · 건성 22명</span>'
         : '<span class="i">'+DROP+'<b>'+esc(T[0])+'</b></span><span class="d"></span><span class="i">'+KEEP+'<b>'+esc(T[1])+'</b></span>';
       holder.appendChild(box);
     }

@@ -119,3 +119,13 @@ body.shop_view img[src*="483b3bb47805f"]{content:url("https://winpat3436-ljh.git
 .odpb.v2 .d{width:1px;height:30px;margin-top:1px;background:rgba(19,38,58,.14)}
 .odpb.v2 .f{margin-top:6px;font-size:8.5px;font-weight:500;line-height:1.2;color:#8A97A8;-webkit-text-fill-color:#8A97A8;white-space:nowrap}
 @media (min-width:992px){.odpb.v2{right:20px;top:20px;padding:12px 18px 10px;border-radius:18px}.odpb.v2 .h{font-size:11.5px}.odpb.v2 .r{gap:16px;margin-top:8px}.odpb.v2 .c b{font-size:24px}.odpb.v2 .c b i{font-size:14px}.odpb.v2 .c small{font-size:13px;margin-top:6px}.odpb.v2 .d{height:40px}.odpb.v2 .f{font-size:10.5px;margin-top:8px}}
+/* 대표 사진 효능 배지 v5 (12/16, 대표 선택 5번 원형 인증 배지) */
+.odpb.v5{right:12px;top:12px;flex-direction:column;align-items:center;gap:5px;padding:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.odpb.v5 .sl{position:relative;width:92px;height:92px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(255,255,255,.9);box-shadow:0 4px 12px rgba(19,38,58,.10);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.odpb.v5 .sl::before{content:"";position:absolute;inset:5px;border:1px dashed rgba(75,134,180,.45);border-radius:50%}
+.odpb.v5 .sl small{font-size:8px;font-weight:700;line-height:1;letter-spacing:.04em;color:#4B86B4;-webkit-text-fill-color:#4B86B4;white-space:nowrap}
+.odpb.v5 .sl b{margin-top:4px;font-size:17px;font-weight:800;line-height:1;letter-spacing:-.02em;color:#13263A;-webkit-text-fill-color:#13263A;white-space:nowrap}
+.odpb.v5 .sl b i{font-style:normal;font-size:9px;vertical-align:top;margin-left:1px}
+.odpb.v5 .sl span{margin-top:4px;font-size:8.5px;font-weight:600;line-height:1;color:#5E7189;-webkit-text-fill-color:#5E7189;white-space:nowrap}
+.odpb.v5 .fn{font-size:7px;font-weight:500;line-height:1.35;text-align:center;color:#3E5670;-webkit-text-fill-color:#3E5670;text-shadow:0 0 5px rgba(255,255,255,.9);white-space:nowrap}
+@media (min-width:992px){.odpb.v5{right:20px;top:20px;gap:7px}.odpb.v5 .sl{width:124px;height:124px}.odpb.v5 .sl::before{inset:7px}.odpb.v5 .sl small{font-size:10.5px}.odpb.v5 .sl b{font-size:23px;margin-top:6px}.odpb.v5 .sl b i{font-size:12px}.odpb.v5 .sl span{font-size:11px;margin-top:6px}.odpb.v5 .fn{font-size:9.5px}}
