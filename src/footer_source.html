@@ -5978,4 +5978,20 @@ html body .odn-pc + .odts .odts-s{color:#fff!important;-webkit-text-fill-color:#
     else if(++n > 400){ clearInterval(tm); document.documentElement.classList.remove("ods-js"); }
   }, 300);
 })();
+/* 대표 이미지 테스트: ?odtest=main 붙였을 때만 동작 (일반 방문자 영향 없음) */
+(function(){
+  try{
+    if(!/[?&]odtest=main(&|$)/.test(location.search) || location.pathname.indexOf("shop_view") < 0) return;
+    var NEW = "https://winpat3436-ljh.github.io/ondirev-site/img/pdp/test_main_splash.jpg";
+    function sw(){
+      [].forEach.call(document.querySelectorAll("img"), function(i){
+        var s = (i.currentSrc || i.src || "") + " " + (i.getAttribute("data-original") || "") + " " + (i.getAttribute("data-src") || "");
+        if(s.indexOf("483b3bb47805f") > -1 && i.getAttribute("data-odt") !== "1"){
+          i.setAttribute("data-odt", "1"); i.removeAttribute("srcset"); i.src = NEW;
+        }
+      });
+    }
+    sw(); var k = 0, t = setInterval(function(){ sw(); if(++k > 40) clearInterval(t); }, 250);
+  }catch(e){}
+})();
 </script>
