@@ -138,7 +138,7 @@
         wr.addEventListener("click", function(){ var b = wrap.querySelector(".odrs-btn"); if(b) b.click(); });
         pg.parentNode.insertBefore(all, pg); pg.parentNode.insertBefore(wr, pg.nextSibling);
       }
-      if(all){ var tb = /리뷰\s*\(\s*(\d[\d,]*)\s*\)/.exec((document.querySelector(".odtab") || document.body).textContent || ""), tx = "리뷰 " + (tb ? tb[1] + "개 " : "") + "전체 보기 ›"; if(all.textContent !== tx) all.textContent = tx; }
+      if(all){ var tb = /리뷰\s*\(?\s*(\d[\d,]*)/.exec((document.querySelector(".odtab") || document.body).textContent || ""), tx = "리뷰 " + (tb ? tb[1] + "개 " : "") + "전체 보기 ›"; if(all.textContent !== tx) all.textContent = tx; }
     }
     var badge = document.createElement("div"); badge.className = "odt2-badge"; badge.textContent = "테스트 시안";
     function run(){ try{ price(); }catch(e){} try{ reviews(); }catch(e){} if(!badge.parentNode && document.body) document.body.appendChild(badge); }
