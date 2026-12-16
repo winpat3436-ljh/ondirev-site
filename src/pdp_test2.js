@@ -48,7 +48,7 @@
       + '.odt2 .odt2-all{display:block;width:100%;margin:16px 0 0;border:1px solid #1B3A5C;background:#fff;border-radius:999px;padding:12px;font-size:13px;font-weight:700;color:#1B3A5C}'
       + '.odt2 .odt2-wr{text-align:center;font-size:11px;color:#8A97A8;margin:10px 0 6px}'
       + '.odt2 .odt2-wr u{color:#5E7189}'
-      + '.odt2 .odt2-badge{position:fixed;left:10px;bottom:84px;z-index:99999;background:#1E2A3A;color:#fff;font-size:10px;padding:5px 8px;border-radius:999px;opacity:.85;pointer-events:none}';
+      + '.odt2 .odt2-badge{position:fixed;left:10px;top:64px;z-index:99999;background:#1E2A3A;color:#fff;font-size:10px;padding:5px 8px;border-radius:999px;opacity:.85;pointer-events:none}';
     var st = document.createElement("style"); st.id = "odt2-css"; st.textContent = css; (document.head || R).appendChild(st);
     function won(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
     function each(s, f){ [].forEach.call(document.querySelectorAll(s), f); }
@@ -131,7 +131,7 @@
       });
       var pg = wrap.querySelector(".paging-block"), all = wrap.querySelector(".odt2-all");
       if(pg && !all){
-        var cnt = (/(\d[\d,]*)\s*개\s*리뷰/.exec(rs ? rs.textContent : "") || [])[1] || "";
+        var cnt = (/전체\s*리뷰\s*(\d[\d,]*)/.exec(wrap.textContent || "") || /리뷰\s*\((\d[\d,]*)\)/.exec(document.body.textContent || "") || [])[1] || "";
         all = document.createElement("button"); all.type = "button"; all.className = "odt2-all"; all.textContent = "리뷰 " + (cnt ? cnt + "개 " : "") + "전체 보기 ›";
         all.addEventListener("click", function(){ R.classList.add("odt2-pg"); all.style.display = "none"; goTo(list); });
         var wr = document.createElement("div"); wr.className = "odt2-wr"; wr.innerHTML = '사용해 보셨나요? <u>리뷰 쓰고 최대 1,000P 받기</u>';
