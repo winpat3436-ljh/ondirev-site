@@ -5806,7 +5806,7 @@ var h='<div class="t"><span class="lab">'+(promo?CFG.label:"회원가")+'</span>
 '<div class="p"><strong>'+won(pay)+'</strong><span class="u">원</span>'+(promo?'<s>'+won(CFG.list)+'원</s>':'')+'</div>';
 var chips=["회원 전용 구매"];if(promo)chips.push(CFG.until);
 if(chips.length)h+='<div class="c">'+chips.map(function(c){return "<span>"+c+"</span>"}).join("")+'</div>';
-if(guest)h+='<a class="k" href="'+joinUrl()+'">'+K+'<span class="kt">카카오로 1초 가입하고 '+won(pay)+'원에 구매</span></a>'+(promo?'<p class="s gn">회원만 구매할 수 있어요</p>':'');
+if(guest)h+='<a class="k" href="'+joinUrl()+'">'+K+'<span class="kt">카카오로 1초 가입하고 '+won(pay)+'원에 구매</span></a>';
 h+='<p class="s sh">'+CFG.ship+'</p>';
 d.innerHTML=h;
 /* 상세 본문 가격 요약(pdp_in)도 같은 값으로 맞춤 */
