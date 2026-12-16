@@ -203,13 +203,14 @@ window.__odAP=function(f){var k=0;function g(){if(k++)return;try{f()}catch(e){}}
       });
       var pg = wrap.querySelector(".paging-block"), all = wrap.querySelector(".odt2-all");
       if(pg && !all){
-        var cnt = (/전체\s*리뷰\s*(\d[\d,]*)/.exec(wrap.textContent || "") || /리뷰\s*\((\d[\d,]*)\)/.exec(document.body.textContent || "") || [])[1] || "";
+        var cnt = "";
         all = document.createElement("button"); all.type = "button"; all.className = "odt2-all"; all.textContent = "리뷰 " + (cnt ? cnt + "개 " : "") + "전체 보기 ›";
         all.addEventListener("click", function(){ R.classList.add("odt2-pg"); all.style.display = "none"; goTo(list); });
         var wr = document.createElement("div"); wr.className = "odt2-wr"; wr.innerHTML = '사용해 보셨나요? <u>리뷰 쓰고 최대 1,000P 받기</u>';
         wr.addEventListener("click", function(){ var b = wrap.querySelector(".odrs-btn"); if(b) b.click(); });
         pg.parentNode.insertBefore(all, pg); pg.parentNode.insertBefore(wr, pg.nextSibling);
       }
+      if(all){ var tb = /리뷰\s*\(\s*(\d[\d,]*)\s*\)/.exec((document.querySelector(".odtab") || document.body).textContent || ""), tx = "리뷰 " + (tb ? tb[1] + "개 " : "") + "전체 보기 ›"; if(all.textContent !== tx) all.textContent = tx; }
     }
     var badge = document.createElement("div"); badge.className = "odt2-badge"; badge.textContent = "테스트 시안";
     function run(){ try{ price(); }catch(e){} try{ reviews(); }catch(e){} if(!badge.parentNode && document.body) document.body.appendChild(badge); }
