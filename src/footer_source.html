@@ -5941,7 +5941,10 @@ html body .odn-pc + .odts .odts-u b{min-width:0!important;padding:0!important;ba
 html body .odn-pc + .odts .odts-u:first-child::after{content:"일";font-size:15px;font-weight:700;color:#fff;margin:0 6px 0 1px}
 html body .odn-pc + .odts .odts-s{color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:16px!important;font-weight:800;margin:0 1px!important;padding:0!important}
 }
-@media (min-width:768px){.odn-pc .gn{display:none!important}}</style><!-- /odm2 -->
+@media (min-width:768px){.odn-pc .gn{display:none!important}}
+/* 상세페이지 대표 이미지: 기존 사진이 먼저 보이지 않게 CSS로 즉시 교체 (상품 목록·썸네일은 원본 유지) */
+body.shop_view img[src*="483b3bb47805f"]{content:url("https://winpat3436-ljh.github.io/ondirev-site/img/pdp/main_splash.jpg")}
+</style><!-- /odm2 -->
 <!-- 상세 연말 세트 특가 애니메이션 (12/31까지) -->
 <script>
 /* 상세 연말 세트 특가(#od-set1231) 애니메이션: 화면에 들어올 때 재생, 화면 밖이면 반복 모션 정지. transform·opacity·텍스트만 바꿈 */

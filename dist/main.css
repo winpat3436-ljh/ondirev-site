@@ -106,3 +106,6 @@ html body .odn-pc + .odts .odts-s{color:#fff!important;-webkit-text-fill-color:#
 }
 @media (min-width:768px){.odn-pc .gn{display:none!important}}
 /* ===== /odm2 ===== */
+
+/* 상세페이지 대표 이미지: 기존 사진이 먼저 보이지 않게 CSS로 즉시 교체 (상품 목록·썸네일은 원본 유지) */
+body.shop_view img[src*="483b3bb47805f"]{content:url("https://winpat3436-ljh.github.io/ondirev-site/img/pdp/main_splash.jpg")}

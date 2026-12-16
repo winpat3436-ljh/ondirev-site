@@ -7,7 +7,7 @@
   function get(n){ if(pre[n]) return; try{ pre[n] = fetch(d + "v2/" + n + "?v=" + v).then(function(r){ return r.ok ? r.text() : null; }).catch(function(){ return null; }); }catch(e){} }
   function img(u, m){ try{ var k = document.createElement("link"); k.rel = "preload"; k.as = "image"; k.href = b + u; if(m) k.media = m; document.head.appendChild(k); }catch(e){} }
   if(!off){
-    if(/[?&]idx=1(&|#|$)/.test(S)) get("pdp_in.html");
+    if(/[?&]idx=1(&|#|$)/.test(S)){ get("pdp_in.html"); img("img/pdp/main_splash.jpg"); }
     else if(/[?&](mode|idx)=/.test(S)){}
     else if(/^\/(home\/?)?$/.test(P)){ get("home.html"); img("img/home/hero_m.webp", "(max-width:991px)"); img("img/home/hero_pc.webp", "(min-width:992px)"); }
     else if(/^\/(service|notice|faq|one-on-one)\/?$/.test(P)) get("svc.html");
