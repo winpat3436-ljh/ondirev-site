@@ -6007,42 +6007,45 @@ body.shop_view img[src*="483b3bb47805f"]{content:url("https://winpat3436-ljh.git
     try{ var mo = new MutationObserver(sw); mo.observe(document.documentElement, { childList:true, subtree:true }); setTimeout(function(){ mo.disconnect(); }, 20000); }catch(e){}
   }catch(e){}
 })();
-/* 상세페이지 개선 테스트 시안 (모바일 전용): ?odtest=pdp2 로 들어온 사람에게만 보임. 일반 방문자에게는 아무 변화 없음.
-   끄기: ?odtest=0 */
+/* 상세페이지 모바일 개선 (12/16 적용): 가격 구간(측정 결과 위로·회원가 카드·세트 혜택·안내 칸)은 모든 모바일 방문자에게 적용.
+   리뷰 구간 압축은 ?odtest=pdp2 테스트에서만. ?odtest=0 이면 원래 화면. */
 (function(){
   try{
     if(location.pathname.indexOf("shop_view") < 0 || !/[?&]idx=1(&|#|$)/.test(location.search)) return;
     var q = /[?&]odtest=([a-z0-9]+)/i.exec(location.search);
     try{ if(q) sessionStorage.setItem("od_t2", q[1] === "pdp2" ? "1" : "0"); }catch(e){}
     var on = q ? q[1] === "pdp2" : (function(){ try{ return sessionStorage.getItem("od_t2") === "1"; }catch(e){ return false; } })();
-    if(!on) return;
+    var off = !!(q && q[1] === "0");
     if(window.innerWidth > 767) return;
-    var R = document.documentElement; R.classList.add("odt2");
+    var R = document.documentElement;
+    if(!off) R.classList.add("odp2");
+    if(on) R.classList.add("odt2");
+    if(off && !on) return;
     var css = ''
-      + '.odt2 .odt2-set{margin:10px 0 0;border:1.5px solid #4B86B4;border-radius:12px;background:#fff;padding:11px 12px 11px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}'
-      + '.odt2 .odt2-set .a{font-size:13px;font-weight:700;color:#1B3A5C;line-height:1.35}'
-      + '.odt2 .odt2-set .a span{display:block;font-size:11px;font-weight:500;color:#5E7189;margin-top:2px}'
-      + '.odt2 .odt2-set .go{flex:none;font-size:11.5px;font-weight:700;color:#fff;background:#1B3A5C;border:0;padding:8px 12px;border-radius:999px}'
-      + '.odt2 .odt2-tr{display:flex;gap:6px;margin:10px 0 4px}'
-      + '.odt2 .odt2-tr a,.odt2 .odt2-tr div{flex:1;background:#F4F7FB;border-radius:9px;padding:8px 4px;text-align:center;font-size:11px;font-weight:600;line-height:1.35;color:#1E2A3A;text-decoration:none}'
-      + '.odt2 .odt2-tr small{display:block;font-size:9.5px;font-weight:400;color:#8A97A8}'
-      + '.odt2 .odinf{height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important;opacity:0!important}'
-      + '.odt2 .odt2-ev{margin:12px 0 0}'
-      + '.odt2 .odt2-hide{display:none!important}'
-      + 'html.odt2 body .odt2-z,html.odt2 body header.odpx-on .odts.odt2-z,html.odt2 body header.odpx-on .odn-pc.odt2-z{height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important;opacity:0!important}'
-      + '.odt2 .odt2-pc{margin:12px 0 0;border:1px solid #D6E1EC;border-radius:16px;overflow:hidden;background:#F4F8FC}'
-      + '.odt2 .odt2-pc .m{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px 12px}'
-      + '.odt2 .odt2-pc .k{font-size:14px;font-weight:700;color:#1B3A5C;line-height:1.3}'
-      + '.odt2 .odt2-pc .k small{display:block;font-size:11.5px;font-weight:500;color:#5E7189;margin-top:3px}'
-      + '.odt2 .odt2-pc .pr{text-align:right;line-height:1.1}'
-      + '.odt2 .odt2-pc .pr em{font-style:normal;font-size:16px;font-weight:800;color:#D93A3A;margin-right:6px}'
-      + '.odt2 .odt2-pc .pr b{font-size:27px;font-weight:800;color:#1E2A3A;font-variant-numeric:tabular-nums}'
-      + '.odt2 .odt2-pc .pr b small{font-size:15px;font-weight:700;margin-left:1px}'
-      + '.odt2 .odt2-pc .pr s{display:block;font-size:12px;font-weight:500;color:#8A97A8;margin-top:4px}'
-      + '.odt2 .odt2-pc .ft{padding:0 16px 14px}'
-      + '.odt2 .odt2-pc .kk{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:12px;background:#FEE500;color:#191919!important;-webkit-text-fill-color:#191919;font-size:14.5px;font-weight:700;text-decoration:none}'
-      + '.odt2 .odt2-pc .tm{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;background:#fff;border-top:1px solid #E9EFF5;font-size:12px;font-weight:600;color:#5E7189}'
-      + '.odt2 .odt2-pc .tm b{font-size:13px;font-weight:800;color:#1B3A5C;font-variant-numeric:tabular-nums}'
+      + '.odp2 .odt2-set{margin:10px 0 0;border:1.5px solid #4B86B4;border-radius:12px;background:#fff;padding:11px 12px 11px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}'
+      + '.odp2 .odt2-set .a{font-size:13px;font-weight:700;color:#1B3A5C;line-height:1.35}'
+      + '.odp2 .odt2-set .a span{display:block;font-size:11px;font-weight:500;color:#5E7189;margin-top:2px}'
+      + '.odp2 .odt2-set .go{flex:none;font-size:11.5px;font-weight:700;color:#fff;background:#1B3A5C;border:0;padding:8px 12px;border-radius:999px}'
+      + '.odp2 .odt2-tr{display:flex;gap:6px;margin:10px 0 4px}'
+      + '.odp2 .odt2-tr a,.odp2 .odt2-tr div{flex:1;background:#F4F7FB;border-radius:9px;padding:8px 4px;text-align:center;font-size:11px;font-weight:600;line-height:1.35;color:#1E2A3A;text-decoration:none}'
+      + '.odp2 .odt2-tr small{display:block;font-size:9.5px;font-weight:400;color:#8A97A8}'
+      + '.odp2 .odinf{height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important;opacity:0!important}'
+      + '.odp2 .odt2-ev{margin:12px 0 0}'
+      + '.odp2 .odt2-hide{display:none!important}'
+      + 'html.odp2 body .odt2-z,html.odp2 body header.odpx-on .odts.odt2-z,html.odp2 body header.odpx-on .odn-pc.odt2-z{height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important;opacity:0!important}'
+      + '.odp2 .odt2-pc{margin:12px 0 0;border:1px solid #D6E1EC;border-radius:16px;overflow:hidden;background:#F4F8FC}'
+      + '.odp2 .odt2-pc .m{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px 12px}'
+      + '.odp2 .odt2-pc .k{font-size:14px;font-weight:700;color:#1B3A5C;line-height:1.3}'
+      + '.odp2 .odt2-pc .k small{display:block;font-size:11.5px;font-weight:500;color:#5E7189;margin-top:3px}'
+      + '.odp2 .odt2-pc .pr{text-align:right;line-height:1.1}'
+      + '.odp2 .odt2-pc .pr em{font-style:normal;font-size:16px;font-weight:800;color:#D93A3A;margin-right:6px}'
+      + '.odp2 .odt2-pc .pr b{font-size:27px;font-weight:800;color:#1E2A3A;font-variant-numeric:tabular-nums}'
+      + '.odp2 .odt2-pc .pr b small{font-size:15px;font-weight:700;margin-left:1px}'
+      + '.odp2 .odt2-pc .pr s{display:block;font-size:12px;font-weight:500;color:#8A97A8;margin-top:4px}'
+      + '.odp2 .odt2-pc .ft{padding:0 16px 14px}'
+      + '.odp2 .odt2-pc .kk{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:12px;background:#FEE500;color:#191919!important;-webkit-text-fill-color:#191919;font-size:14.5px;font-weight:700;text-decoration:none}'
+      + '.odp2 .odt2-pc .tm{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;background:#fff;border-top:1px solid #E9EFF5;font-size:12px;font-weight:600;color:#5E7189}'
+      + '.odp2 .odt2-pc .tm b{font-size:13px;font-weight:800;color:#1B3A5C;font-variant-numeric:tabular-nums}'
       + '.odt2 #first_review .odrs-rows,.odt2 #first_review .odrs-cta,.odt2 #first_review .odrs-en{display:none!important}'
       + '.odt2 #first_review .odrs{padding:0!important;margin:0 0 4px!important;border:0!important}'
       + '.odt2 #first_review .odrs-top{background:#F4F7FB;border-radius:12px;padding:14px 14px 12px!important;margin:0!important}'
@@ -6090,9 +6093,8 @@ body.shop_view img[src*="483b3bb47805f"]{content:url("https://winpat3436-ljh.git
           var nc = document.createElement("div"); nc.className = "odt2-ev"; nc.__src = v; nc.innerHTML = v.outerHTML;
           [].forEach.call(nc.querySelectorAll("[data-count]"), function(c){ var t = parseFloat(c.getAttribute("data-count")); if(isNaN(t)) return; var d = (c.getAttribute("data-count").split(".")[1] || "").length; c.textContent = (c.getAttribute("data-pre") || "") + (c.getAttribute("data-fmt") === "int" ? Math.round(t).toLocaleString("en-US") : t.toFixed(d)); });
           nc.addEventListener("click", function(e){ e.preventDefault(); strip.click(); });
-          if(cl) cl.parentNode.replaceChild(nc, cl); else px.insertBefore(nc, pc); cl = nc;
+          if(cl && cl.parentNode) cl.parentNode.replaceChild(nc, cl); cl = nc;
         }
-        if(cl.nextElementSibling !== pc) px.insertBefore(cl, pc);
         v.classList.add("odt2-hide");
       }
       var card = px.querySelector(".odt2-pc");
@@ -6108,11 +6110,10 @@ body.shop_view img[src*="483b3bb47805f"]{content:url("https://winpat3436-ljh.git
             + '<div class="tm"><span>연말 타임세일 종료까지</span><b class="odt2-tmv"></b></div>';
           var ka = card.querySelector("a.kk"); if(ka) ka.addEventListener("click", function(e){ var o = document.querySelector("header.odpx-on .odn-pc a.k"); if(o){ e.preventDefault(); o.click(); } });
         }
-        if(pc.previousElementSibling !== card) px.insertBefore(card, pc);
         pc.classList.add("odt2-z"); if(ts) ts.classList.add("odt2-z");
         tmv();
       }
-      var anchor = card || pc; if(!anchor) return;
+      if(!pc) return;
       var mb = document.querySelector(".od-mbuy"), t = mb ? (mb.textContent || "") : "";
       var m2 = /2\s*개[\s\S]{0,40}?개당\s*([\d,]+)\s*원/.exec(t), m3 = /3\s*개[\s\S]{0,40}?개당\s*([\d,]+)\s*원/.exec(t);
       var box = px.querySelector(".odt2-set");
@@ -6121,7 +6122,6 @@ body.shop_view img[src*="483b3bb47805f"]{content:url("https://winpat3436-ljh.git
         box.innerHTML = '<div class="a">2개 담으면 개당 ' + m2[1] + '원 · 무료배송' + (m3 ? '<span>3개는 개당 ' + m3[1] + '원</span>' : '') + '</div><button type="button" class="go">세트 보기 ↓</button>';
         box.querySelector(".go").addEventListener("click", function(){ goTo(document.querySelector(".od-mbuy")); });
       }
-      if(box && anchor.nextElementSibling !== box) anchor.parentNode.insertBefore(box, anchor.nextSibling);
       var tr = px.querySelector(".odt2-tr");
       if(!tr){
         tr = document.createElement("div"); tr.className = "odt2-tr";
@@ -6131,7 +6131,7 @@ body.shop_view img[src*="483b3bb47805f"]{content:url("https://winpat3436-ljh.git
           if(a.getAttribute("data-k") === "ex") goTo(findText(/배송\s*·\s*교환\s*·\s*반품|교환\s*\/?\s*반품/));
           else { var k = document.querySelector('.odn-pc a.k, a.k'); if(k) k.click(); else location.href = (window.__odLoginHref ? window.__odLoginHref() : "/login"); } });
       }
-      if(box && box.nextElementSibling !== tr) box.parentNode.insertBefore(tr, box.nextSibling);
+      if(pc && pc.parentNode === px){ var seq = [cl, card, box, tr].filter(function(x){ return !!x; }), ref = pc; for(var i = seq.length - 1; i >= 0; i--){ if(seq[i].nextElementSibling !== ref || seq[i].parentNode !== px) px.insertBefore(seq[i], ref); ref = seq[i]; } }
     }
     function reviews(){
       var fr = document.querySelector("#first_review"); if(!fr) return;
@@ -6183,10 +6183,10 @@ body.shop_view img[src*="483b3bb47805f"]{content:url("https://winpat3436-ljh.git
       if(all){ var tb = /리뷰\s*\(?\s*(\d[\d,]*)/.exec((document.querySelector(".odtab") || document.body).textContent || ""), tx = "리뷰 " + (tb ? tb[1] + "개 " : "") + "전체 보기 ›"; if(all.textContent !== tx) all.textContent = tx; }
     }
     var badge = document.createElement("div"); badge.className = "odt2-badge"; badge.textContent = "테스트 시안";
-    function run(){ try{ price(); }catch(e){} try{ reviews(); }catch(e){} if(!badge.parentNode && document.body) document.body.appendChild(badge); }
+    function run(){ if(R.classList.contains("odp2")) try{ price(); }catch(e){} if(!on) return; try{ reviews(); }catch(e){} if(!badge.parentNode && document.body) document.body.appendChild(badge); }
     var tm = 0; function kick(){ if(tm) return; tm = setTimeout(function(){ tm = 0; run(); }, 150); }
     if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
-    try{ new MutationObserver(function(rs){ for(var i = 0; i < rs.length; i++){ var t = rs[i].target; if(t.nodeType !== 1 || !t.closest || !t.closest(".odt2-set,.odt2-tr,.odt2-chips,.odt2-ph,.odt2-all,.odt2-pc,.odts,.odrs-avg,.odrs-cnt")){ kick(); return; } } }).observe(document.documentElement, { childList:true, subtree:true }); }catch(e){}
+    try{ new MutationObserver(function(rs){ if(R.classList.contains("odp2")) try{ price(); }catch(e){} for(var i = 0; i < rs.length; i++){ var t = rs[i].target; if(t.nodeType !== 1 || !t.closest || !t.closest(".odt2-set,.odt2-tr,.odt2-chips,.odt2-ph,.odt2-all,.odt2-pc,.odts,.odrs-avg,.odrs-cnt")){ kick(); return; } } }).observe(document.documentElement, { childList:true, subtree:true }); }catch(e){}
     var k = 0, iv = setInterval(function(){ run(); if(++k > 40) clearInterval(iv); }, 500);
   }catch(e){}
 })();
