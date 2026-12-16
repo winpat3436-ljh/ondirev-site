@@ -294,9 +294,11 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
   function runDetail(){
     var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,list=[];
     while((n=w.nextNode())){
-      var el=n.parentElement; if(!el || /^(SCRIPT|STYLE|TITLE)$/.test(el.tagName) || el.closest("nav,.mobile_slide_menu_container,.od-ptags,.od-buybar,.od-mbuy,.ondirev-root,.odpx,.odpx-ev,.odv2")) continue;
+      /* 글자 먼저 확인(가벼움) → 맞을 때만 위치 확인 */
       var t=n.nodeValue.trim(); if(!t || t.length>40) continue;
-      var rule=null; TAGS.forEach(function(r){ if(r.match.test(t)) rule=r; }); if(!rule || !shown(el)) continue;
+      var rule=null; TAGS.forEach(function(r){ if(r.match.test(t)) rule=r; }); if(!rule) continue;
+      var el=n.parentElement; if(!el || /^(SCRIPT|STYLE|TITLE)$/.test(el.tagName) || el.closest("nav,.mobile_slide_menu_container,.od-ptags,.od-buybar,.od-mbuy,.ondirev-root,.odpx,.odpx-ev,.odv2")) continue;
+      if(!shown(el)) continue;
       list.push({el:el, rule:rule, top:el.getBoundingClientRect().top+window.scrollY});
     }
     if(!list.length) return 0;
@@ -1244,7 +1246,9 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
     }
   }
 
-  var t=null;
+  var t=null, dirty13=1, OWN13=".odst, .odrs, .odrv, .odrf, .odtab, #od-kakao, .odrv-view, .odv2, .owl-carousel, #doz_header_wrap, .od-buybar, .od-mbuy, .odpx, .odinf, .odqa";
+  /* 우리 요소(별점·탭·사진 넘김·헤더·구매영역) 안에서만 생긴 변화는 다시 점검할 필요 없음 */
+  function rel13(muts){ for(var i=0;i<muts.length;i++){ var x=muts[i].target; if(x && x.nodeType!==1) x=x.parentNode; if(!x || !x.closest || !x.closest(OWN13)) return true; } return false; }
   function tick(){ try{ if(isDetail) runDetail(); if(isList) runList(); }catch(e){} }
   new MutationObserver(function(muts){if(window.__odNoise&&arguments[0]&&window.__odNoise(arguments[0]))return;
     /* 새로 생기거나 보이게 된 별은 화면에 그려지기 전에 바로 교체 → 빨간 별 깜빡임 없음 */
@@ -1261,11 +1265,13 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
         var gs=[]; roots.forEach(function(r){ try{ gs=gs.concat(findGroups(r)); }catch(e){} }); gs.forEach(function(g){ try{ restyle(g); }catch(e){} }); try{ cleanDropdown(); }catch(e){}
       }
     }
-    if(t) return; t=setTimeout(function(){ t=null; tick(); }, (window.__odWait ? window.__odWait(200) : 200));
+    if(!rel13(muts)) return; dirty13=1;
+    if(t) return; t=setTimeout(function(){ t=null; dirty13=0; tick(); }, (window.__odWait ? window.__odWait(200) : 200));
   }).observe(document.documentElement,{childList:true, subtree:true, attributes:true, attributeFilter:["style","class"]});
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", tick); else tick();
   /* 처음 4초는 0.5초마다, 그 뒤 16초는 2초마다 (화면 변화가 있으면 위 감시 코드가 따로 다시 돌림) */
-  var k=0; (function again(){ tick(); if(++k>16) return; setTimeout(again, k<8 ? 500 : 2000); })();
+  /* 처음 3초는 항상, 그 뒤는 화면 변화가 있었을 때만 다시 점검 */
+  var k=0; (function again(){ if(k<6 || dirty13){ dirty13=0; tick(); } if(++k>16) return; setTimeout(again, k<8 ? 500 : 2000); })();
 })();
 </script>
 
