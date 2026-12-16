@@ -89,7 +89,7 @@ window.__odAP=function(f){var k=0;function g(){if(k++)return;try{f()}catch(e){}}
       + '.odt2 .odt2-tr{display:flex;gap:6px;margin:10px 0 4px}'
       + '.odt2 .odt2-tr a,.odt2 .odt2-tr div{flex:1;background:#F4F7FB;border-radius:9px;padding:8px 4px;text-align:center;font-size:11px;font-weight:600;line-height:1.35;color:#1E2A3A;text-decoration:none}'
       + '.odt2 .odt2-tr small{display:block;font-size:9.5px;font-weight:400;color:#8A97A8}'
-      + '.odt2 .odinf{display:none!important}'
+      + '.odt2 .odinf{height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important;opacity:0!important}'
       + '.odt2 .odt2-ev{margin:12px 0 0}'
       + '.odt2 .odt2-hide{display:none!important}'
       + '.odt2 #first_review .odrs-rows,.odt2 #first_review .odrs-cta,.odt2 #first_review .odrs-en{display:none!important}'
