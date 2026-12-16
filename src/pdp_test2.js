@@ -77,7 +77,7 @@
       + 'html.odrl #first_review .odrs-cnt{grid-column:2;grid-row:2;margin:0!important;font-size:12px!important;color:#5E7189!important;text-align:left!important;white-space:nowrap}'
       + 'html.odrl #first_review .odrs-cnt b{color:#1B3A5C!important}'
       + 'html.odrl #first_review .odrl-w{grid-column:3;grid-row:1/3;border:1px solid #CFDCEA;background:#fff;border-radius:999px;padding:7px 11px;font-size:11px;font-weight:600;color:#4B86B4;white-space:nowrap}'
-      + 'html.odrl #first_review ul.list_review_wrap>li:not(.odrl-op){position:relative;padding:14px 84px 14px 0!important;min-height:100px;cursor:pointer}'
+      + 'html.odrl #first_review ul.list_review_wrap>li:not(.odrl-op){position:relative;padding:14px 84px 14px 0!important;min-height:124px;cursor:pointer}'
       + 'html.odrl #first_review ul.list_review_wrap>li.odrl-np:not(.odrl-op){padding-right:0!important;min-height:0}'
       + 'html.odrl #first_review li:not(.odrl-op) .txt_wrap>.tw-flex{display:inline-flex!important;vertical-align:middle}'
       + 'html.odrl #first_review li:not(.odrl-op) .use_summary{display:inline-block!important;vertical-align:middle;margin:0 0 0 6px!important;font-size:11px!important}'
