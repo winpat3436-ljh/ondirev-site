@@ -92,7 +92,7 @@ window.__odAP=function(f){var k=0;function g(){if(k++)return;try{f()}catch(e){}}
       + '.odt2 .odinf{height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important;opacity:0!important}'
       + '.odt2 .odt2-ev{margin:12px 0 0}'
       + '.odt2 .odt2-hide{display:none!important}'
-      + '.odt2 .odt2-z{height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important;opacity:0!important}'
+      + 'html.odt2 body .odt2-z,html.odt2 body header.odpx-on .odts.odt2-z,html.odt2 body header.odpx-on .odn-pc.odt2-z{height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important;opacity:0!important}'
       + '.odt2 .odt2-pc{margin:12px 0 0;border:1px solid #D6E1EC;border-radius:16px;overflow:hidden;background:#F4F8FC}'
       + '.odt2 .odt2-pc .m{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px 12px}'
       + '.odt2 .odt2-pc .k{font-size:14px;font-weight:700;color:#1B3A5C;line-height:1.3}'
