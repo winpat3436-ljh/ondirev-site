@@ -6029,6 +6029,20 @@ body.shop_view img[src*="483b3bb47805f"]{content:url("https://winpat3436-ljh.git
       + '.odt2 .odinf{height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important;opacity:0!important}'
       + '.odt2 .odt2-ev{margin:12px 0 0}'
       + '.odt2 .odt2-hide{display:none!important}'
+      + '.odt2 .odt2-z{height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important;opacity:0!important}'
+      + '.odt2 .odt2-pc{margin:12px 0 0;border:1px solid #D6E1EC;border-radius:16px;overflow:hidden;background:#F4F8FC}'
+      + '.odt2 .odt2-pc .m{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px 12px}'
+      + '.odt2 .odt2-pc .k{font-size:14px;font-weight:700;color:#1B3A5C;line-height:1.3}'
+      + '.odt2 .odt2-pc .k small{display:block;font-size:11.5px;font-weight:500;color:#5E7189;margin-top:3px}'
+      + '.odt2 .odt2-pc .pr{text-align:right;line-height:1.1}'
+      + '.odt2 .odt2-pc .pr em{font-style:normal;font-size:16px;font-weight:800;color:#D93A3A;margin-right:6px}'
+      + '.odt2 .odt2-pc .pr b{font-size:27px;font-weight:800;color:#1E2A3A;font-variant-numeric:tabular-nums}'
+      + '.odt2 .odt2-pc .pr b small{font-size:15px;font-weight:700;margin-left:1px}'
+      + '.odt2 .odt2-pc .pr s{display:block;font-size:12px;font-weight:500;color:#8A97A8;margin-top:4px}'
+      + '.odt2 .odt2-pc .ft{padding:0 16px 14px}'
+      + '.odt2 .odt2-pc .kk{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:12px;background:#FEE500;color:#191919!important;-webkit-text-fill-color:#191919;font-size:14.5px;font-weight:700;text-decoration:none}'
+      + '.odt2 .odt2-pc .tm{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;background:#fff;border-top:1px solid #E9EFF5;font-size:12px;font-weight:600;color:#5E7189}'
+      + '.odt2 .odt2-pc .tm b{font-size:13px;font-weight:800;color:#1B3A5C;font-variant-numeric:tabular-nums}'
       + '.odt2 #first_review .odrs-rows,.odt2 #first_review .odrs-cta,.odt2 #first_review .odrs-en{display:none!important}'
       + '.odt2 #first_review .odrs{padding:0!important;margin:0 0 4px!important;border:0!important}'
       + '.odt2 #first_review .odrs-top{background:#F4F7FB;border-radius:12px;padding:14px 14px 12px!important;margin:0!important}'
@@ -6059,6 +6073,8 @@ body.shop_view img[src*="483b3bb47805f"]{content:url("https://winpat3436-ljh.git
       + '.odt2 .odt2-wr u{color:#5E7189}'
       + '.odt2 .odt2-badge{position:fixed;left:10px;top:64px;z-index:99999;background:#1E2A3A;color:#fff;font-size:10px;padding:5px 8px;border-radius:999px;opacity:.85;pointer-events:none}';
     var st = document.createElement("style"); st.id = "odt2-css"; st.textContent = css; (document.head || R).appendChild(st);
+    function tmv(){ var v = document.querySelector(".odt2-tmv"), ts = document.querySelector("header.odpx-on .odts"); if(!v || !ts) return; var u = ts.querySelectorAll(".odts-u b"), t = u.length >= 4 ? u[0].textContent + "일 " + u[1].textContent + ":" + u[2].textContent + ":" + u[3].textContent : (ts.querySelector(".odts-c") || ts).textContent.replace(/\s+/g, " ").trim(); if(v.textContent !== t) v.textContent = t; }
+    setInterval(tmv, 1000);
     function won(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
     function each(s, f){ [].forEach.call(document.querySelectorAll(s), f); }
     function findText(re, root){ var w = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT), n; while((n = w.nextNode())){ if(re.test(n.nodeValue) && n.parentElement && n.parentElement.offsetParent !== null) return n.parentElement; } return null; }
@@ -6079,7 +6095,24 @@ body.shop_view img[src*="483b3bb47805f"]{content:url("https://winpat3436-ljh.git
         if(cl.nextElementSibling !== pc) px.insertBefore(cl, pc);
         v.classList.add("odt2-hide");
       }
-      var anchor = ts && ts.offsetHeight ? ts : pc; if(!anchor) return;
+      var card = px.querySelector(".odt2-pc");
+      if(pc){
+        var off = pc.querySelector(".off"), pr = pc.querySelector(".p strong"), was = pc.querySelector(".p s"), cs = pc.querySelectorAll(".c span"), kk = pc.querySelector("a.k");
+        var pct = off ? (off.getAttribute("data-p") || (off.textContent || "").replace(/\s*OFF/i, "")) : "", until = cs.length ? cs[cs.length - 1].textContent : "";
+        var key = [pct, pr ? pr.textContent : "", was ? was.textContent : "", until, kk ? kk.getAttribute("href") + "|" + kk.textContent : ""].join("~");
+        if(!card){ card = document.createElement("div"); card.className = "odt2-pc"; }
+        if(card.__k !== key){
+          card.__k = key;
+          card.innerHTML = '<div class="m"><span class="k">카카오 회원가<small>연말 한정 · ' + until + '</small></span><span class="pr">' + (pct ? '<em>' + pct + '</em>' : '') + '<b>' + (pr ? pr.textContent : "") + '<small>원</small></b>' + (was ? '<s>' + was.textContent + '</s>' : '') + '</span></div>'
+            + (kk ? '<div class="ft"><a class="kk" href="' + kk.getAttribute("href") + '">' + (kk.querySelector("svg") ? kk.querySelector("svg").outerHTML : "") + '<span>' + (kk.textContent || "").trim() + '</span></a></div>' : '')
+            + '<div class="tm"><span>연말 타임세일 종료까지</span><b class="odt2-tmv"></b></div>';
+          var ka = card.querySelector("a.kk"); if(ka) ka.addEventListener("click", function(e){ var o = document.querySelector("header.odpx-on .odn-pc a.k"); if(o){ e.preventDefault(); o.click(); } });
+        }
+        if(pc.previousElementSibling !== card) px.insertBefore(card, pc);
+        pc.classList.add("odt2-z"); if(ts) ts.classList.add("odt2-z");
+        tmv();
+      }
+      var anchor = card || pc; if(!anchor) return;
       var mb = document.querySelector(".od-mbuy"), t = mb ? (mb.textContent || "") : "";
       var m2 = /2\s*개[\s\S]{0,40}?개당\s*([\d,]+)\s*원/.exec(t), m3 = /3\s*개[\s\S]{0,40}?개당\s*([\d,]+)\s*원/.exec(t);
       var box = px.querySelector(".odt2-set");
@@ -6153,7 +6186,7 @@ body.shop_view img[src*="483b3bb47805f"]{content:url("https://winpat3436-ljh.git
     function run(){ try{ price(); }catch(e){} try{ reviews(); }catch(e){} if(!badge.parentNode && document.body) document.body.appendChild(badge); }
     var tm = 0; function kick(){ if(tm) return; tm = setTimeout(function(){ tm = 0; run(); }, 150); }
     if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
-    try{ new MutationObserver(function(rs){ for(var i = 0; i < rs.length; i++){ var t = rs[i].target; if(t.nodeType !== 1 || !t.closest || !t.closest(".odt2-set,.odt2-tr,.odt2-chips,.odt2-ph,.odt2-all,.odts,.odrs-avg,.odrs-cnt")){ kick(); return; } } }).observe(document.documentElement, { childList:true, subtree:true }); }catch(e){}
+    try{ new MutationObserver(function(rs){ for(var i = 0; i < rs.length; i++){ var t = rs[i].target; if(t.nodeType !== 1 || !t.closest || !t.closest(".odt2-set,.odt2-tr,.odt2-chips,.odt2-ph,.odt2-all,.odt2-pc,.odts,.odrs-avg,.odrs-cnt")){ kick(); return; } } }).observe(document.documentElement, { childList:true, subtree:true }); }catch(e){}
     var k = 0, iv = setInterval(function(){ run(); if(++k > 40) clearInterval(iv); }, 500);
   }catch(e){}
 })();
