@@ -98,9 +98,7 @@
       + 'html.odrl #first_review li:not(.odrl-op) .odrl-n{display:block;position:absolute;right:4px;bottom:4px;background:rgba(30,42,58,.72);color:#fff;font-size:10px;font-weight:600;line-height:1.4;border-radius:5px;padding:1px 5px;pointer-events:none}'
       + 'html.odrl #first_review .odrl-cl{display:none}'
       + 'html.odrl #first_review li.odrl-op .odrl-cl{display:block;margin:10px 0 0;border:0;background:none;padding:0;font-size:12px;font-weight:600;color:#4B86B4}'
-      + 'html.odrl:not(.odrl-pg) #first_review ._review_wrap:not(.odrf-on)>nav.paging-block{display:none!important}'
-      + 'html.odrl #first_review .odrl-all{display:flex;align-items:center;justify-content:center;width:100%;height:46px;margin:16px 0 4px;border:1.4px solid #1B3A5C;background:#fff;border-radius:12px;font-size:13.5px;font-weight:700;color:#1B3A5C}'
-      + 'html.odrl.odrl-pg #first_review .odrl-all,html.odrl #first_review ._review_wrap.odrf-on .odrl-all{display:none}'
+      + 'html.odrl #first_review ._review_wrap>ul.list_review_wrap:not(.odrf-list)>li:nth-child(n+4){display:none!important}'
       + '.odt2 .odt2-badge{position:fixed;left:10px;top:64px;z-index:99999;background:#1E2A3A;color:#fff;font-size:10px;padding:5px 8px;border-radius:999px;opacity:.85;pointer-events:none}';
     var st = document.createElement("style"); st.id = "odt2-css"; st.textContent = css; (document.head || R).appendChild(st);
     function tmv(){ var v = document.querySelector(".odt2-tmv"), ts = document.querySelector("header.odpx-on .odts"); if(!v || !ts) return; var u = ts.querySelectorAll(".odts-u b"), t = u.length >= 4 ? u[0].textContent + "일 " + u[1].textContent + ":" + u[2].textContent + ":" + u[3].textContent : (ts.querySelector(".odts-c") || ts).textContent.replace(/\s+/g, " ").trim(); if(v.textContent !== t) v.textContent = t; }
@@ -248,13 +246,6 @@
           li.classList.add("odrl-op");
         }, true);
       }
-      var pg = wrap.querySelector(":scope > nav.paging-block"), all = wrap.querySelector(".odrl-all");
-      if(pg && !all){
-        all = document.createElement("button"); all.type = "button"; all.className = "odrl-all";
-        all.addEventListener("click", function(){ R.classList.add("odrl-pg"); });
-        pg.parentNode.insertBefore(all, pg);
-      }
-      if(all){ var tb = /리뷰\s*\(?\s*(\d[\d,]*)/.exec((document.querySelector(".odtab") || document.body).textContent || ""), txa = "리뷰 " + (tb ? tb[1] + "개 " : "") + "전체 보기 ›"; if(all.textContent !== txa) all.textContent = txa; }
     }
     var badge = document.createElement("div"); badge.className = "odt2-badge"; badge.textContent = "테스트 시안";
     function run(){ if(R.classList.contains("odp2")) try{ price(); }catch(e){} if(R.classList.contains("odrl")) try{ list5(); }catch(e){} if(!on) return; try{ reviews(); }catch(e){} if(!badge.parentNode && document.body) document.body.appendChild(badge); }
