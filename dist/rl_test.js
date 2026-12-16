@@ -17,7 +17,8 @@
       + 'html.odrl #first_review li:not(.odrl-op) .use_summary .review_tools{display:none!important}'
       + 'html.odrl #first_review li:not(.odrl-op) .odrv-view{margin:6px 0 5px!important}'
       + 'html.odrl #first_review li:not(.odrl-op) .odrv-view .it:not(.skin){display:none!important}'
-      + 'html.odrl #first_review li:not(.odrl-op) .odrv-view .it.skin>b{display:none!important}'
+      + 'html.odrl #first_review li:not(.odrl-op) .odrv-view .it.skin>b,html.odrl #first_review li:not(.odrl-op) .odrv-view .it.skin::before{display:none!important}'
+      + 'html.odrl #first_review ._review_top{margin-top:10px!important}'
       + 'html.odrl #first_review li:not(.odrl-op) .odrv-view .sk i:nth-child(n+4){display:none!important}'
       + 'html.odrl #first_review li:not(.odrl-op) ._review_body{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden!important;max-height:3.3em;font-size:13px!important;line-height:1.62!important}'
       + 'html.odrl #first_review li:not(.odrl-op) ._review_body .dummy{display:none!important}'
@@ -72,7 +73,7 @@ var st=document.createElement('style');st.textContent=css;document.head.appendCh
           if(li.classList.contains("odrl-op")) return;
           if(t.closest(".thumb_img_wrap, a, button, input, select, textarea")) return;
           li.classList.add("odrl-op");
-        });
+        }, true);
       }
       var pg = wrap.querySelector(":scope > nav.paging-block"), all = wrap.querySelector(".odrl-all");
       if(pg && !all){
