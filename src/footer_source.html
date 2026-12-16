@@ -1266,7 +1266,7 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
       }
     }
     if(!rel13(muts)) return; dirty13=1;
-    if(t) return; t=setTimeout(function(){ t=null; dirty13=0; tick(); }, (window.__odWait ? window.__odWait(200) : 200));
+    if(t) return; t=setTimeout(function(){ __odAP(function(){ t=null; dirty13=0; tick(); }); }, (window.__odWait ? window.__odWait(200) : 200));
   }).observe(document.documentElement,{childList:true, subtree:true, attributes:true, attributeFilter:["style","class"]});
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", tick); else tick();
   /* 처음 4초는 0.5초마다, 그 뒤 16초는 2초마다 (화면 변화가 있으면 위 감시 코드가 따로 다시 돌림) */
@@ -2687,7 +2687,7 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
     try{ collapse(); }catch(e){}
   }
   var t=null;
-  new MutationObserver(function(){if(window.__odNoise&&arguments[0]&&window.__odNoise(arguments[0]))return; if(t) return; t=setTimeout(function(){ t=null; run(); }, (window.__odWait ? window.__odWait(120) : 120)); }).observe(document.documentElement,{childList:true, subtree:true});
+  new MutationObserver(function(){if(window.__odNoise&&arguments[0]&&window.__odNoise(arguments[0]))return; if(t) return; t=setTimeout(function(){ __odAP(function(){ t=null; run(); }); }, (window.__odWait ? window.__odWait(120) : 120)); }).observe(document.documentElement,{childList:true, subtree:true});
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", run); else run();
   window.addEventListener("load", run);
   var c=0, iv=setInterval(function(){ run(); if(++c>=10) clearInterval(iv); }, 500);   /* 늦게 그려지는 경우 대비 5초간 */
@@ -3108,7 +3108,7 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
   .odrv-drow-done{ flex:1; display:flex; }
 </style>
 <script>
-window.__odNoise=function(rs){var Q=".odts,.prod-detail-benefits__timer,._doz_timesale_wrap,.odrs-avg,.odrs-cnt,.odrs-row,.odrs-bigstars,[data-ods-from]",A="#fixed_tab,#fixed_tab_mobile,#ondBubble,#pdp-d,.ods,.od-buybar";for(var i=0;i<rs.length;i++){var r=rs[i],e=r.target;if(e&&e.nodeType!==1)e=e.parentNode;if(!e||e.nodeType!==1||!e.closest)return false;if(e.closest(Q))continue;if(r.type==="attributes"&&e.closest(A))continue;return false}return rs.length>0};window.__odMo=function(f){return function(rs){try{if(rs&&window.__odNoise(rs))return}catch(x){}f()}};
+/* 화면을 그린 직후(레이아웃 계산이 끝난 시점)에 실행 → 강제 재계산 방지 */window.__odAP=function(f){var k=0;function g(){if(k++)return;try{f()}catch(e){}}try{requestAnimationFrame(function(){setTimeout(g,0)})}catch(e){}setTimeout(g,250)};window.__odNoise=function(rs){var Q=".odts,.prod-detail-benefits__timer,._doz_timesale_wrap,.odrs-avg,.odrs-cnt,.odrs-row,.odrs-bigstars,[data-ods-from]",A="#fixed_tab,#fixed_tab_mobile,#ondBubble,#pdp-d,.ods,.od-buybar";for(var i=0;i<rs.length;i++){var r=rs[i],e=r.target;if(e&&e.nodeType!==1)e=e.parentNode;if(!e||e.nodeType!==1||!e.closest)return false;if(e.closest(Q))continue;if(r.type==="attributes"&&e.closest(A))continue;return false}return rs.length>0};window.__odMo=function(f){return function(rs){try{if(rs&&window.__odNoise(rs))return}catch(x){}f()}};
 
 (function(){
   /* ---- 적립 기준 (여기만 고치면 문구가 함께 바뀜) ---- */
@@ -4923,7 +4923,7 @@ window.__odNoise=function(rs){var Q=".odts,.prod-detail-benefits__timer,._doz_ti
     dbg("적용 완료 · 공유 " + !!share + "\n" + info);
   }
   var t = null;
-  function kick(){ if(t) return; t = setTimeout(function(){ t = null; run(); }, (window.__odWait ? window.__odWait(150) : 150)); }
+  function kick(){ if(t) return; t = setTimeout(function(){ __odAP(function(){ t = null; run(); }); }, (window.__odWait ? window.__odWait(150) : 150)); }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", kick); else kick();
   new MutationObserver(window.__odMo(kick)).observe(document.documentElement, { childList:true, subtree:true, attributes:true, attributeFilter:["class"], characterData:true });
   window.addEventListener("resize", kick);
