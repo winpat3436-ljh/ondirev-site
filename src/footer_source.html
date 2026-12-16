@@ -5978,11 +5978,11 @@ html body .odn-pc + .odts .odts-s{color:#fff!important;-webkit-text-fill-color:#
     else if(++n > 400){ clearInterval(tm); document.documentElement.classList.remove("ods-js"); }
   }, 300);
 })();
-/* 대표 이미지 테스트: ?odtest=main 붙였을 때만 동작 (일반 방문자 영향 없음) */
+/* 상세페이지 대표 이미지 교체 (상품 목록·썸네일은 아임웹 원본 유지) */
 (function(){
   try{
-    if(!/[?&]odtest=main(&|$)/.test(location.search) || location.pathname.indexOf("shop_view") < 0) return;
-    var NEW = "https://winpat3436-ljh.github.io/ondirev-site/img/pdp/test_main_splash.jpg";
+    if(location.pathname.indexOf("shop_view") < 0) return;
+    var NEW = "https://winpat3436-ljh.github.io/ondirev-site/img/pdp/main_splash.jpg"; try{ var pl = new Image(); pl.src = NEW; }catch(e){}
     function sw(){
       [].forEach.call(document.querySelectorAll("img"), function(i){
         var s = (i.currentSrc || i.src || "") + " " + (i.getAttribute("data-original") || "") + " " + (i.getAttribute("data-src") || "");
@@ -5991,7 +5991,8 @@ html body .odn-pc + .odts .odts-s{color:#fff!important;-webkit-text-fill-color:#
         }
       });
     }
-    sw(); var k = 0, t = setInterval(function(){ sw(); if(++k > 40) clearInterval(t); }, 250);
+    sw(); var k = 0, t = setInterval(function(){ sw(); if(++k > 80) clearInterval(t); }, 250);
+    try{ var mo = new MutationObserver(sw); mo.observe(document.documentElement, { childList:true, subtree:true }); setTimeout(function(){ mo.disconnect(); }, 20000); }catch(e){}
   }catch(e){}
 })();
 </script>
