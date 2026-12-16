@@ -2876,7 +2876,7 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
   function bgUrl(el){ var m=/url\(["']?([^"')]+)["']?\)/.exec(el.style.backgroundImage || el.style.background || getComputedStyle(el).backgroundImage); return m?m[1]:""; }
   function big(u){ return u.replace(/([?&])w=\d+/, "$1w=1250"); }
   function photosOf(li){
-    var list=[].map.call(li.querySelectorAll(".thumb_detail_img_wrap img"),function(i){ return i.getAttribute("src")||""; }).filter(Boolean);
+    var list=[].map.call(li.querySelectorAll(".thumb_detail_img_wrap img"),function(i){ return i.getAttribute("data-od-lz")||i.getAttribute("src")||""; }).filter(Boolean);
     if(!list.length) list=[].map.call(li.querySelectorAll(".thumb_img_wrap .board_thumb"),function(b){ return big(bgUrl(b)); }).filter(Boolean);
     return list;
   }

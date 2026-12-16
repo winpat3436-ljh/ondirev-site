@@ -2,6 +2,17 @@
 (function(){
   var b = "https://winpat3436-ljh.github.io/ondirev-site/", d = b + "dist/", v = Math.floor(Date.now() / 180000), P = location.pathname, S = location.search, off = false;
   try{ var q = /[?&]od_fresh=([01])/.exec(S); if(q) localStorage.setItem("od_fresh", q[1]); if(localStorage.getItem("od_fresh") === "1") v = Date.now(); if(window.__odV) v = window.__odV; off = localStorage.getItem("od_v2") === "0" || /[?&]od_v2=0/.test(S); }catch(e){}
+  /* 0) 리뷰 본문 사진(펼치기 전엔 안 보이는 원본 크기 사진)이 처음부터 수십 장 받아지지 않게: 화면에 보일 때만 받기 */
+  try{ (function(){
+    var RE = /prod_review_pc_html\.cm/, PH = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+    function rw(t){ if(typeof t !== "string" || t.indexOf("w=1250") < 0) return t; return t.replace(/<img\b([^>]*?)\ssrc=(["'])([^"']*?[?&]w=1250[^"']*)\2/gi, function(m, a, q, u){ return "<img" + a + " src=" + q + PH + q + " data-od-lz=" + q + u + q; }); }
+    var X = XMLHttpRequest.prototype, op = X.open, dt = Object.getOwnPropertyDescriptor(X, "responseText"), dr = Object.getOwnPropertyDescriptor(X, "response");
+    if(dt && dt.get) X.open = function(m, u){ try{ if(RE.test(String(u))){ var x = this; Object.defineProperty(x, "responseText", { configurable:true, get:function(){ return rw(dt.get.call(x)); } }); if(dr && dr.get) Object.defineProperty(x, "response", { configurable:true, get:function(){ var v = dr.get.call(x); return typeof v === "string" ? rw(v) : v; } }); } }catch(e){} return op.apply(this, arguments); };
+    var F = window.fetch; if(F && window.Response) window.fetch = function(i){ var p = F.apply(this, arguments), u = ""; try{ u = typeof i === "string" ? i : (i && i.url) || ""; }catch(e){} if(!RE.test(u)) return p; return p.then(function(r){ if(!r || !r.ok) return r; return r.clone().text().then(function(t){ return new Response(rw(t), { status:r.status, statusText:r.statusText, headers:r.headers }); }, function(){ return r; }); }); };
+    var io = "IntersectionObserver" in window ? new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; var im = e.target, s = im.getAttribute("data-od-lz"); if(s){ im.src = s; im.removeAttribute("data-od-lz"); } io.unobserve(im); }); }, { rootMargin:"800px 0px" }) : null;
+    var tq = 0; function scan(){ tq = 0; [].forEach.call(document.querySelectorAll("img[data-od-lz]:not([data-od-lzo])"), function(im){ im.setAttribute("data-od-lzo", "1"); if(io) io.observe(im); else { im.src = im.getAttribute("data-od-lz"); im.removeAttribute("data-od-lz"); } }); }
+    new MutationObserver(function(){ if(!tq) tq = setTimeout(scan, 60); }).observe(document.documentElement, { childList:true, subtree:true });
+  })(); }catch(e){}
   /* 1) 이 페이지에 필요한 새 디자인 묶음과 첫 화면 사진을 본 코드보다 먼저, 동시에 받기 시작 */
   var pre = window.__odPre = window.__odPre || {};
   function get(n){ if(pre[n]) return; try{ pre[n] = fetch(d + "v2/" + n + "?v=" + v).then(function(r){ return r.ok ? r.text() : null; }).catch(function(){ return null; }); }catch(e){} }
