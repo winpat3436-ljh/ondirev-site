@@ -4,6 +4,8 @@
   var U = "https://www.ftc.go.kr/bizCommPop.do?wrkr_no=4982402235";
   function add(){
     var p = document.getElementById("footer-company-info-line"); if(!p) return false;
+    var nat = document.querySelectorAll('#doz_footer a[href*="bizCommPop"]');
+    for(var k = 0; k < nat.length; k++){ if(!nat[k].closest("[data-od-biz]")){ var o = p.querySelector("[data-od-biz]"); if(o) o.parentNode.removeChild(o); return true; } }
     if(p.querySelector("[data-od-biz]")) return true;
     var it = p.querySelectorAll(".footer-company-info__item"), t = null;
     for(var i = 0; i < it.length; i++){ if(it[i].textContent.indexOf("사업자등록번호") > -1){ t = it[i]; break; } }
