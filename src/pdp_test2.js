@@ -130,7 +130,7 @@
         if(!card){ card = document.createElement("div"); card.className = "odt2-pc"; }
         if(card.__k !== key){
           card.__k = key;
-          card.innerHTML = '<div class="m"><span class="k">카카오 회원가<small>연말 한정 · ' + until + '</small></span><span class="pr">' + (pct ? '<em>' + pct + '</em>' : '') + '<b>' + (pr ? pr.textContent : "") + '<small>원</small></b>' + (was ? '<s>' + was.textContent + '</s>' : '') + '</span></div>'
+          card.innerHTML = '<div class="m"><span class="k">연말 특가<small>' + until + '</small></span><span class="pr">' + (pct ? '<em>' + pct + '</em>' : '') + '<b>' + (pr ? pr.textContent : "") + '<small>원</small></b>' + (was ? '<s>' + was.textContent + '</s>' : '') + '</span></div>'
             + (kk ? '<div class="ft"><a class="kk" href="' + kk.getAttribute("href") + '">' + (kk.querySelector("svg") ? kk.querySelector("svg").outerHTML : "") + '<span>' + (kk.textContent || "").trim() + '</span></a></div>' : '')
             + '<div class="tm"><span>연말 타임세일 종료까지</span><b class="odt2-tmv"></b></div>';
           var ka = card.querySelector("a.kk"); if(ka) ka.addEventListener("click", function(e){ var o = document.querySelector("header.odpx-on .odn-pc a.k"); if(o){ e.preventDefault(); o.click(); } });

@@ -166,7 +166,7 @@ html:not(.odv2-off) body._body_menu_m2026091638f0a89638c2b:not(.shop_view) .sect
       /* 위 '32,000원'보다 아주 살짝 크게 (+1px) */
       var fs=parseFloat(getComputedStyle(el).fontSize)||14;
       tag.style.cssText='font-size:'+(fs+1)+'px;line-height:1.4;margin-top:4px;letter-spacing:-.01em;';
-      tag.innerHTML='<span style="color:#E03131;font-weight:700">16%</span> <span style="color:#111111;font-weight:700">26,800원</span> <span style="color:#1B3A5C;font-weight:500">회원가</span>';
+      tag.innerHTML='<span style="color:#E03131;font-weight:700">16%</span> <span style="color:#111111;font-weight:700">26,800원</span> <span style="color:#1B3A5C;font-weight:500">할인가</span>';
       el.insertAdjacentElement('afterend',tag);
       done++;
     }
@@ -3727,7 +3727,7 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
     if(mem && mem < sale){
       var pct = Math.floor((1 - mem / sale) * 100);
       h += '<div class="odpx-st">'+won(sale)+'</div>' +
-           '<div class="odpx-mn"><span class="odpx-pc">'+pct+'%</span><span class="odpx-pv">'+won(mem)+'</span><span class="odpx-lb">회원가</span></div>' +
+           '<div class="odpx-mn"><span class="odpx-pc">'+pct+'%</span><span class="odpx-pv">'+won(mem)+'</span><span class="odpx-lb">할인가</span></div>' +
            '<div class="odpx-gs">'+(logged ? '회원가로 적용돼요' : '비회원 '+won(sale)+' · 카카오 1초 가입하면 회원가 적용')+'</div>';
       if(LP_ON && C.lp && mem > C.lp.coupon) h += lpHTML(C.lp, mem, logged);
     } else {
@@ -3931,7 +3931,7 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
     var sale = Math.max.apply(null, amts), mem = Math.min.apply(null, amts);
     if(mem >= sale) mem = 0;
     var h = (mem && mem < sale)
-      ? '<div class="st">' + won(sale) + '</div><div class="mn"><span class="p">' + Math.floor((1 - mem / sale) * 100) + '%</span><span class="v">' + won(mem) + '</span><span class="l">회원가</span></div>'
+      ? '<div class="st">' + won(sale) + '</div><div class="mn"><span class="p">' + Math.floor((1 - mem / sale) * 100) + '%</span><span class="v">' + won(mem) + '</span><span class="l">할인가</span></div>'
       : '<div class="mn"><span class="v">' + won(sale) + '</span></div>';
     var pr = det.querySelector(":scope > .odl-pr");
     if(!pr){ pr = document.createElement("div"); pr.className = "odl-pr"; det.appendChild(pr); }
@@ -5946,7 +5946,7 @@ html body .odts{margin-top:10px!important;padding:11px 14px!important;border-rad
 html body .odn-pc{display:grid!important;grid-template-columns:auto auto 1fr auto;align-items:baseline;column-gap:8px;margin-top:14px!important;padding:18px 18px 16px!important;background:#FFFFFF!important;border:1px solid rgba(30,42,58,.10)!important;border-bottom:0!important;border-radius:16px 16px 0 0!important;box-shadow:0 6px 20px rgba(27,58,92,.07)}
 html body .odn-pc .t,html body .odn-pc .p{display:contents!important}
 html body .odn-pc .lab{grid-row:1;grid-column:1/4;font-size:0!important}
-html body .odn-pc .lab::before{content:"연말 회원가";font-size:13px;font-weight:600;color:#4A5767;-webkit-text-fill-color:#4A5767}
+html body .odn-pc .lab::before{content:"연말 특가";font-size:13px;font-weight:600;color:#4A5767;-webkit-text-fill-color:#4A5767}
 html body .odn-pc .p s{grid-row:1;grid-column:4;justify-self:end;margin:0!important;font-size:13px!important;color:#8494A7!important;-webkit-text-fill-color:#8494A7!important}
 html body .odn-pc .off{grid-row:2;grid-column:1;margin-top:6px;padding:0!important;background:none!important;border-radius:0!important;font-size:0!important}
 html body .odn-pc .off::before{content:attr(data-p);font-size:28px;font-weight:800;letter-spacing:-.5px;color:#D6453D;-webkit-text-fill-color:#D6453D}
@@ -5955,8 +5955,8 @@ html body .odn-pc .p .u{grid-row:2;grid-column:3;font-size:19px!important;margin
 html body .odn-pc .c,html body .odn-pc .s.sh{display:none!important}
 html body .odn-pc .k{grid-column:1/-1;margin-top:14px!important;height:50px!important;border-radius:12px!important;font-size:15px!important}
 html body .odn-pc .gn{grid-column:1/-1;display:block!important;margin:9px 0 0!important;font-size:12px!important;text-align:center!important;color:#6B7A8C!important;-webkit-text-fill-color:#6B7A8C!important}
-html body .odn-pc:has(.off) .lab::before{content:"연말 회원가 · 12월 31일 종료"}
-html body .odn-pc:not(:has(.off)) .lab::before{content:"회원가"}
+html body .odn-pc:has(.off) .lab::before{content:"연말 특가 · 12월 31일 종료"}
+html body .odn-pc:not(:has(.off)) .lab::before{content:"할인가"}
 html body .odn-pc .p s::before{content:"이전가";display:inline-block;margin-right:4px;text-decoration:none}
 html body .odn-pc .p s{white-space:nowrap}
 @media (max-width:350px){html body .odn-pc .lab::before,html body .odn-pc .p s{font-size:12px!important}}
@@ -6162,7 +6162,7 @@ body.shop_view img[src*="483b3bb47805f"]{content:url("https://winpat3436-ljh.git
         if(!card){ card = document.createElement("div"); card.className = "odt2-pc"; }
         if(card.__k !== key){
           card.__k = key;
-          card.innerHTML = '<div class="m"><span class="k">카카오 회원가<small>연말 한정 · ' + until + '</small></span><span class="pr">' + (pct ? '<em>' + pct + '</em>' : '') + '<b>' + (pr ? pr.textContent : "") + '<small>원</small></b>' + (was ? '<s>' + was.textContent + '</s>' : '') + '</span></div>'
+          card.innerHTML = '<div class="m"><span class="k">연말 특가<small>' + until + '</small></span><span class="pr">' + (pct ? '<em>' + pct + '</em>' : '') + '<b>' + (pr ? pr.textContent : "") + '<small>원</small></b>' + (was ? '<s>' + was.textContent + '</s>' : '') + '</span></div>'
             + (kk ? '<div class="ft"><a class="kk" href="' + kk.getAttribute("href") + '">' + (kk.querySelector("svg") ? kk.querySelector("svg").outerHTML : "") + '<span>' + (kk.textContent || "").trim() + '</span></a></div>' : '')
             + '<div class="tm"><span>연말 타임세일 종료까지</span><b class="odt2-tmv"></b></div>';
           var ka = card.querySelector("a.kk"); if(ka) ka.addEventListener("click", function(e){ var o = document.querySelector("header.odpx-on .odn-pc a.k"); if(o){ e.preventDefault(); o.click(); } });

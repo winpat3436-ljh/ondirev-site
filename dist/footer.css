@@ -79,7 +79,7 @@ html body .odts{margin-top:10px!important;padding:11px 14px!important;border-rad
 html body .odn-pc{display:grid!important;grid-template-columns:auto auto 1fr auto;align-items:baseline;column-gap:8px;margin-top:14px!important;padding:18px 18px 16px!important;background:#FFFFFF!important;border:1px solid rgba(30,42,58,.10)!important;border-bottom:0!important;border-radius:16px 16px 0 0!important;box-shadow:0 6px 20px rgba(27,58,92,.07)}
 html body .odn-pc .t,html body .odn-pc .p{display:contents!important}
 html body .odn-pc .lab{grid-row:1;grid-column:1/4;font-size:0!important}
-html body .odn-pc .lab::before{content:"연말 회원가";font-size:13px;font-weight:600;color:#4A5767;-webkit-text-fill-color:#4A5767}
+html body .odn-pc .lab::before{content:"연말 특가";font-size:13px;font-weight:600;color:#4A5767;-webkit-text-fill-color:#4A5767}
 html body .odn-pc .p s{grid-row:1;grid-column:4;justify-self:end;margin:0!important;font-size:13px!important;color:#8494A7!important;-webkit-text-fill-color:#8494A7!important}
 html body .odn-pc .off{grid-row:2;grid-column:1;margin-top:6px;padding:0!important;background:none!important;border-radius:0!important;font-size:0!important}
 html body .odn-pc .off::before{content:attr(data-p);font-size:28px;font-weight:800;letter-spacing:-.5px;color:#D6453D;-webkit-text-fill-color:#D6453D}
@@ -88,8 +88,8 @@ html body .odn-pc .p .u{grid-row:2;grid-column:3;font-size:19px!important;margin
 html body .odn-pc .c,html body .odn-pc .s.sh{display:none!important}
 html body .odn-pc .k{grid-column:1/-1;margin-top:14px!important;height:50px!important;border-radius:12px!important;font-size:15px!important}
 html body .odn-pc .gn{grid-column:1/-1;display:block!important;margin:9px 0 0!important;font-size:12px!important;text-align:center!important;color:#6B7A8C!important;-webkit-text-fill-color:#6B7A8C!important}
-html body .odn-pc:has(.off) .lab::before{content:"연말 회원가 · 12월 31일 종료"}
-html body .odn-pc:not(:has(.off)) .lab::before{content:"회원가"}
+html body .odn-pc:has(.off) .lab::before{content:"연말 특가 · 12월 31일 종료"}
+html body .odn-pc:not(:has(.off)) .lab::before{content:"할인가"}
 html body .odn-pc .p s::before{content:"이전가";display:inline-block;margin-right:4px;text-decoration:none}
 html body .odn-pc .p s{white-space:nowrap}
 @media (max-width:350px){html body .odn-pc .lab::before,html body .odn-pc .p s{font-size:12px!important}}
@@ -129,3 +129,5 @@ body.shop_view img[src*="483b3bb47805f"]{content:url("https://winpat3436-ljh.git
 .odpb.v5 .sl span{margin-top:4px;font-size:8.5px;font-weight:600;line-height:1;color:#5E7189;-webkit-text-fill-color:#5E7189;white-space:nowrap}
 .odpb.v5 .fn{font-size:7px;font-weight:500;line-height:1.35;text-align:center;color:#3E5670;-webkit-text-fill-color:#3E5670;text-shadow:0 0 5px rgba(255,255,255,.9);white-space:nowrap}
 @media (min-width:992px){.odpb.v5{right:20px;top:20px;gap:7px}.odpb.v5 .sl{width:124px;height:124px}.odpb.v5 .sl::before{inset:7px}.odpb.v5 .sl small{font-size:10.5px}.odpb.v5 .sl b{font-size:23px;margin-top:6px}.odpb.v5 .sl b i{font-size:12px}.odpb.v5 .sl span{font-size:11px;margin-top:6px}.odpb.v5 .fn{font-size:9.5px}}
+
+/* od 12/17: 비회원 구매 허용 — 가입 유도 차액 줄 숨김 */.odqa-k{display:none!important}
