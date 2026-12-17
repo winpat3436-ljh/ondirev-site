@@ -1,4 +1,22 @@
 /* ONDIREV 로더 (Header Code 상단의 조기 예약 __odV·__odPre를 그대로 이어 씀): 3분마다 새 주소로 불러와서, 수정하면 몇 분 안에 반영됨 (?od_fresh=1 을 붙이면 그 브라우저는 항상 최신) */
+/* 하단 푸터: 공정거래위원회 사업자정보확인 링크 (톡체크아웃·PG 심사 필수 항목). 사업자등록번호 바로 뒤에 붙임 */
+(function(){ try{
+  var U = "https://www.ftc.go.kr/bizCommPop.do?wrkr_no=4982402235";
+  function add(){
+    var p = document.getElementById("footer-company-info-line"); if(!p) return false;
+    if(p.querySelector("[data-od-biz]")) return true;
+    var it = p.querySelectorAll(".footer-company-info__item"), t = null;
+    for(var i = 0; i < it.length; i++){ if(it[i].textContent.indexOf("사업자등록번호") > -1){ t = it[i]; break; } }
+    var s = document.createElement("span"); s.className = "footer-company-info__item"; s.setAttribute("data-od-biz", "1");
+    var a = document.createElement("a"); a.href = U; a.target = "_blank"; a.rel = "noopener"; a.textContent = "사업자정보확인";
+    a.style.cssText = "color:inherit;text-decoration:underline;text-underline-offset:2px";
+    s.appendChild(a);
+    if(t && t.nextSibling) p.insertBefore(s, t.nextSibling); else p.appendChild(s);
+    return true;
+  }
+  if(!add()){ var n = 0, iv = setInterval(function(){ if(add() || ++n > 60) clearInterval(iv); }, 250); }
+  document.addEventListener("DOMContentLoaded", add); window.addEventListener("load", add);
+}catch(e){} })();
 (function(){
   var b = "https://winpat3436-ljh.github.io/ondirev-site/", d = b + "dist/", v = Math.floor(Date.now() / 180000), P = location.pathname, S = location.search, off = false;
   try{ var q = /[?&]od_fresh=([01])/.exec(S); if(q) localStorage.setItem("od_fresh", q[1]); if(localStorage.getItem("od_fresh") === "1") v = Date.now(); if(window.__odV) v = window.__odV; off = localStorage.getItem("od_v2") === "0" || /[?&]od_v2=0/.test(S); }catch(e){}
