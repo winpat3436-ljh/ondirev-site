@@ -129,5 +129,14 @@ body.shop_view img[src*="483b3bb47805f"]{content:url("https://winpat3436-ljh.git
 .odpb.v5 .sl span{margin-top:4px;font-size:8.5px;font-weight:600;line-height:1;color:#5E7189;-webkit-text-fill-color:#5E7189;white-space:nowrap}
 .odpb.v5 .fn{font-size:7px;font-weight:500;line-height:1.35;text-align:center;color:#3E5670;-webkit-text-fill-color:#3E5670;text-shadow:0 0 5px rgba(255,255,255,.9);white-space:nowrap}
 @media (min-width:992px){.odpb.v5{right:20px;top:20px;gap:7px}.odpb.v5 .sl{width:124px;height:124px}.odpb.v5 .sl::before{inset:7px}.odpb.v5 .sl small{font-size:10.5px}.odpb.v5 .sl b{font-size:23px;margin-top:6px}.odpb.v5 .sl b i{font-size:12px}.odpb.v5 .sl span{font-size:11px;margin-top:6px}.odpb.v5 .fn{font-size:9.5px}}
+.odpb.v5 .rw{display:flex;gap:5px}
+.odpb.v5.v6 .sl{width:80px;height:80px}
+.odpb.v5.v6 .sl::before{inset:4px}
+.odpb.v5.v6 .sl small{font-size:7.5px}
+.odpb.v5.v6 .sl b{margin-top:3px;font-size:15px}
+.odpb.v5.v6 .sl b i{font-size:8px}
+.odpb.v5.v6 .sl span{margin-top:3px;font-size:8px}
+@media (max-width:374px){.odpb.v5.v6{right:8px;top:8px}.odpb.v5.v6 .rw{gap:4px}.odpb.v5.v6 .sl{width:72px;height:72px}.odpb.v5.v6 .sl small{font-size:7px}.odpb.v5.v6 .sl b{font-size:13.5px}.odpb.v5.v6 .sl b i{font-size:7.5px}.odpb.v5.v6 .sl span{font-size:7.5px}}
+@media (min-width:992px){.odpb.v5 .rw{gap:8px}.odpb.v5.v6 .sl{width:106px;height:106px}.odpb.v5.v6 .sl::before{inset:6px}.odpb.v5.v6 .sl small{font-size:9.5px}.odpb.v5.v6 .sl b{font-size:20px;margin-top:5px}.odpb.v5.v6 .sl b i{font-size:10.5px}.odpb.v5.v6 .sl span{font-size:10px;margin-top:5px}}
 
 /* od 12/17: 비회원 구매 허용 — 가입 유도 차액 줄 숨김 */.odqa-k{display:none!important}
