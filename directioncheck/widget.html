@@ -335,6 +335,25 @@ body.odv-intro-on #od-kakao{bottom:118px !important}
 .odv-root .dill svg{border-radius:12px;overflow:hidden;box-shadow:0 6px 16px -10px rgba(27,58,92,.35)}
 .odv-root .dill .dno{left:26px;top:10px;font-size:11.5px;background:#fff;padding:4px 10px}
 .odv-root .dill .dl1{right:34px;top:calc(18px + (100% - 36px) * .55 - 18px);font-size:11.5px}
+/* 결과 하단 쿠폰 카드 */
+.odv-root .cpn{padding:22px 18px 20px}
+.odv-root .cpn-eb{display:inline-block;font-size:12px;font-weight:700;color:#3C1E1E;background:#FEE500;border-radius:99px;padding:4px 10px}
+.odv-root .cpn-hd h3{display:block;margin-top:10px !important;font-size:19px !important;line-height:1.4;word-break:keep-all}
+.odv-root .cpn-tk{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);margin-top:16px;background:linear-gradient(135deg,#1B3A5C,#2D5A86);border-radius:16px;color:#fff;overflow:hidden}
+.odv-root .cpn-tk::before,.odv-root .cpn-tk::after{content:"";position:absolute;left:111px;width:14px;height:14px;border-radius:50%;background:var(--paper,#fff)}
+.odv-root .cpn-tk::before{top:-7px}.odv-root .cpn-tk::after{bottom:-7px}
+.odv-root .cpn-l{padding:18px 0 16px 15px;border-right:1.5px dashed rgba(255,255,255,.35)}
+.odv-root .cpn-l small{display:block;font-size:10.5px;letter-spacing:.2em;opacity:.7;font-weight:700}
+.odv-root .cpn-l b{display:block;font-size:27px;font-weight:900;letter-spacing:-.02em;line-height:1.15;margin-top:4px}
+.odv-root .cpn-l b i{font-style:normal;font-size:15px;font-weight:700;margin-left:2px}
+.odv-root .cpn-r{padding:16px 14px 16px 18px;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0}
+.odv-root .cpn-r strong{font-size:14.5px;font-weight:700}
+.odv-root .cpn-r span{font-size:12.5px;opacity:.82;line-height:1.45}
+.odv-root .cpn-st{list-style:none;margin:16px 0 14px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;counter-reset:none}
+.odv-root .cpn-st li{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink)}
+.odv-root .cpn-st li b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#EEF3F8;color:var(--navy);font-size:12.5px;font-weight:800}
+.odv-root .cpn-st li:not(:last-child)::after{content:"";position:absolute;top:13px;left:calc(50% + 18px);right:calc(-50% + 18px);height:1.5px;background:#D6E1EC}
+.odv-root .cpn-n{margin:12px 0 0;text-align:center;font-size:12.5px;color:var(--soft)}
 </style>
 <div class="odv-root"><main id="odv-app" aria-live="polite"></main></div>
 <script>
@@ -1129,10 +1148,15 @@ function nextCard(){
   const saved = `<p class="svd"><i>✓</i><span>결과가 이 기기에 저장됐어요</span>${guest ? "" : `<a data-what="mydir" href="${odSite()}/shop_mypage/?m2=order#mydir">내 방향 기록 보기 ›</a>`}</p>`;
   if(!guest) return saved;
   if(name==="IN") return saved + `
-  <div class="card nxc"><div class="nxe">카카오 채널 혜택</div>
-    <h3>채널 친구 추가하면 2,000원 쿠폰</h3>
-    <p class="p m">20,000원 이상 구매 시 바로 쓸 수 있어요.</p>
-    <a class="cta kk" data-what="ch_coupon" href="${tagged(NOTIFY_URL, name, "ch_coupon")}" target="_blank" rel="noopener"><span class="kic">K</span>카카오 채널 추가하고 쿠폰 받기</a></div>`;
+  <div class="card cpn">
+    <div class="cpn-hd"><span class="cpn-eb">카카오 채널 친구 혜택</span><h3>내 방향 IN, 쿠폰 받고 시작해요</h3></div>
+    <div class="cpn-tk">
+      <div class="cpn-l"><small>COUPON</small><b>2,000<i>원</i></b></div>
+      <div class="cpn-r"><strong>채널 친구 전용 할인</strong><span>20,000원 이상 구매 시 사용</span><span>IN 세럼 2개 구성부터 적용</span></div>
+    </div>
+    <ol class="cpn-st"><li><b>1</b>채널 추가</li><li><b>2</b>쿠폰 받기</li><li><b>3</b>결제 때 적용</li></ol>
+    <a class="cta kk" data-what="ch_coupon" href="${tagged(NOTIFY_URL, name, "ch_coupon")}" target="_blank" rel="noopener"><span class="kic">K</span>카카오 채널 추가하고 쿠폰 받기</a>
+    <p class="cpn-n">새 방향 제품 출시 소식도 카카오톡으로 먼저 알려드려요</p></div>`;
   return saved + `
   <div class="card nxc"><div class="nxe">${name} 제품 출시 알림</div>
     <h3>${lbl(dir)} 방향 제품, 나오면 먼저 알려드릴게요</h3>
