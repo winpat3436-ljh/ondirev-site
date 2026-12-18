@@ -126,6 +126,38 @@ body.odv-intro-on #od-kakao{bottom:118px !important}
 .odv-root .card h3 .k{font-size:11.5px;font-weight:700;color:var(--navy);background:var(--tint);border-radius:999px;padding:3px 9px;letter-spacing:0}
 .odv-root .card .p{margin:10px 0 0;font-size:14.5px;line-height:1.8;color:var(--ink)}
 .odv-root .card .p.m{color:var(--mute);font-size:14px}
+.odv-root .stype .stn{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin-top:10px}
+.odv-root .stype .stn strong{font-size:26px;font-weight:800;color:var(--navy);letter-spacing:-.4px}
+.odv-root .stype .stn em{font-style:normal;font-size:12.5px;font-weight:700;color:#B4532A;background:#FBEDE6;border-radius:999px;padding:4px 10px}
+.odv-root .stype .stn em.cl{color:var(--navy);background:#EAF1F8}
+.odv-root .stype .sbars{display:grid;gap:9px;margin:14px 0 4px}
+.odv-root .stype .sbars>div{display:grid;grid-template-columns:64px minmax(0,1fr) 60px;align-items:center;gap:10px;font-size:13.5px;color:#4A5D73}
+.odv-root .stype .sbars i{display:flex;gap:4px}
+.odv-root .stype .sbars i b{flex:1;height:8px;border-radius:4px;background:#E6EDF4}
+.odv-root .stype .sbars i b.on{background:var(--navy)}
+.odv-root .stype .sbars span{font-size:12.5px;text-align:right;color:#6B7E93}
+.odv-root .dstrip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:10px 0 2px}
+.odv-root .dstrip>div{text-align:center;font-size:10.5px;font-weight:700;letter-spacing:.06em;color:#9AA9B9;transition:color .3s}
+.odv-root .dstrip .il{border-radius:8px;overflow:hidden;background:#F8FAFD;border:1px solid #E4EBF2;margin-bottom:4px;aspect-ratio:3/2;opacity:.5;transition:opacity .3s,box-shadow .3s,border-color .3s,transform .3s}
+.odv-root .dstrip .on{color:var(--navy)}
+.odv-root .dstrip .on .il{opacity:1;border-color:var(--navy);box-shadow:0 0 0 1px var(--navy) inset;transform:translateY(-2px)}
+.odv-root .dhero{width:100%;max-width:320px;margin-top:4px;border-radius:20px;overflow:hidden;background:#F8FAFD;border:1px solid #E4EBF2;aspect-ratio:3/2}
+.odv-root .dhero svg{display:block;width:100%;height:100%}
+.odv-root .dhero .mv{animation:odvMv 2.4s ease-in-out infinite}
+@keyframes odvMv{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){.odv-root .dhero .mv{animation:none}}
+.odv-root .dcard{width:100%;background:#fff;border:1px solid #E4EBF2;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(27,58,92,.07)}
+.odv-root .dill{position:relative;aspect-ratio:16/10;background:#F8FAFD}
+.odv-root .dill svg{display:block;width:100%;height:100%}
+.odv-root .dill .dno{position:absolute;left:14px;top:12px;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--navy);background:rgba(255,255,255,.85);border-radius:99px;padding:4px 9px}
+.odv-root .dill .dl1{position:absolute;right:14px;top:calc(55% - 20px);font-size:10.5px;font-weight:600;color:#5A7896;letter-spacing:.04em}
+.odv-root .dtx{padding:16px 18px 18px;text-align:center}
+.odv-root .dtx .lab{margin-top:0}
+.odv-root .dchips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:14px}
+.odv-root .dchips>div{background:#F3F7FB;border-radius:12px;padding:9px 6px}
+.odv-root .dchips b{display:block;font-size:10.5px;font-weight:600;color:#6B7E93}
+.odv-root .dchips span{display:block;font-size:14px;font-weight:800;color:var(--navy);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.odv-root .hero .dstrip{width:100%;margin-top:12px}
 .odv-root .glance{display:grid;gap:0}
 .odv-root .glance>div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.55;align-items:baseline}
 .odv-root .glance>div:last-child{border-bottom:0;padding-bottom:0}
@@ -277,6 +309,35 @@ body.odv-intro-on #od-kakao{bottom:118px !important}
 .odv-root .refs li span{word-break:break-word}
 .odv-root .disc{margin-top:16px;font-size:12px;line-height:1.75;color:var(--soft)}
 .odv-root .ic{stroke:currentColor}
+/* 12/18 가독성: 글자 한 단계 키우고 회색을 진하게 */
+.odv-root{--mute:#33475F;--soft:#55687E}
+.odv-root .hero .lab{font-size:14px}
+.odv-root .hero .q{font-size:15.5px;line-height:1.75;color:#33475F}
+.odv-root #odv-app.rs .card h3{font-size:18px}
+.odv-root #odv-app.rs .card .p{font-size:15px;line-height:1.75}
+.odv-root #odv-app.rs .card .p.m{font-size:14px;line-height:1.7}
+.odv-root #odv-app.rs .glance>div{font-size:15px;line-height:1.6}
+.odv-root #odv-app.rs .glance b{font-size:13px}
+.odv-root #odv-app.rs .rank>div{font-size:15px}
+.odv-root #odv-app.rs .rank b,.odv-root #odv-app.rs .tl b{font-size:13px}
+.odv-root #odv-app.rs .avoid li{font-size:14.5px;line-height:1.6}
+.odv-root #odv-app.rs .slot{font-size:14px;line-height:1.6}
+.odv-root #odv-app.rs .legend span{font-size:13px}
+.odv-root #odv-app.rs .rtop,.odv-root #odv-app.rs .rph em,.odv-root #odv-app.rs .alsoin p,.odv-root #odv-app.rs .rgo-tx small{font-size:13px}
+.odv-root .qcard .hint{font-size:14px;line-height:1.65}
+.odv-root .lean{font-size:15px}
+.odv-root .lean small{font-size:13px}
+.odv-root .dstrip>div{font-size:11.5px;color:#7D8EA1}
+.odv-root .dstrip .on{color:var(--navy)}
+.odv-root .dchips b{font-size:12px;color:#55687E}
+.odv-root .dchips span{font-size:15px}
+.odv-root .stype .sbars>div{font-size:14px}
+.odv-root .stype .sbars span{font-size:13px;color:#55687E}
+/* 결과 맨 위 그림: 카드 안에서 사방에 여백 */
+.odv-root .dill{margin:14px 14px 0;padding:44px 26px 20px;background:#F1F6FB;border-radius:16px;aspect-ratio:16/11}
+.odv-root .dill svg{border-radius:12px;overflow:hidden;box-shadow:0 6px 16px -10px rgba(27,58,92,.35)}
+.odv-root .dill .dno{left:26px;top:10px;font-size:11.5px;background:#fff;padding:4px 10px}
+.odv-root .dill .dl1{right:34px;top:calc(18px + (100% - 36px) * .55 - 18px);font-size:11.5px}
 </style>
 <div class="odv-root"><main id="odv-app" aria-live="polite"></main></div>
 <script>
@@ -706,6 +767,52 @@ function why(){
   WHYP = [rows, lv];
   return t + lv;
 }
+/* 피부 타입(자가 체크): 피지(oil)·당김(dry) 답으로 5가지로 나누고, 자극 반응(react)으로 민감 여부를 덧붙인다. 진단이 아니라 참고용. */
+function skinType(){
+  const o = ans.oil ?? 0, d = ans.dry ?? 0, r = ans.react ?? 0;
+  let n, t;
+  if(o>=2 && d>=2){ n="수부지"; t="겉은 번들거리는데 속은 당기는 타입이에요. 유분보다 수분이 먼저 부족한 상태라, 가벼운 제형으로 수분부터 채우는 게 맞아요."; }
+  else if(o>=2 && d===1){ n="복합성"; t="이마·코는 번들거리고 볼은 살짝 당기는 타입이에요. 부위마다 바르는 양을 다르게 가져가면 좋아요."; }
+  else if(o>=2){ n="지성"; t="피지가 빨리 차오르고 당김은 거의 없는 타입이에요. 가벼운 제형으로 수분만 채우고 유분은 더하지 않는 쪽이 맞아요."; }
+  else if(d>=2){ n="건성"; t="피지가 적고 세안 후 당김이 오래가는 타입이에요. 수분을 채운 뒤 크림으로 덮어 마무리하는 단계가 필요해요."; }
+  else { n="중성"; t="피지와 수분이 비교적 균형 잡힌 타입이에요. 지금 루틴을 유지하면서 계절에 맞춰 보습만 조절하면 돼요."; }
+  const s = r===3 ? "지금 예민한 상태" : (r===2 ? "민감 경향" : "");
+  return {n, t, s, o, d, r};
+}
+function stypeCard(){
+  const k = skinType(), lv = ["낮음","보통","높음","매우 높음"];
+  const bar = (label, v) => `<div><span style="text-align:left;color:#33475F;font-weight:600">${label}</span><i>${[1,2,3].map(x=>`<b class="${v>=x?"on":""}"></b>`).join("")}</i><span>${lv[v]}</span></div>`;
+  return `<div class="card pop stype"><h3>내 피부 타입 <span class="k">자가 체크</span></h3>
+    <div class="stn"><strong>${k.n}</strong>${k.s?`<em>${k.s}</em>`:`<em class="cl">자극 반응 적음</em>`}</div>
+    <p class="p" style="margin-top:8px">${k.t}${k.s?(k.r===3?" 오늘은 새 제품을 더하지 말고, 쓰던 보습 단계만 유지하세요.":" 새 제품은 귀 뒤나 턱선에 먼저 발라 보고 쓰세요."):""}</p>
+    <div class="sbars">${bar("당김", k.d)}${bar("피지", k.o)}${bar("자극 반응", k.r)}</div>
+    <p class="p m">세안 후 당김·피지·자극 반응에 답한 내용으로 나눈 결과예요. 피부과 진단을 대신하지 않아요.</p>
+  </div>`;
+}
+/* 방향 그림(피부 단면): 표면 선 + 층 + 한 방향 표시. 나침반 대신 질문·결과 화면에 쓴다. */
+let _lg = 0;
+function layerSVG(k, hero){
+  const NV="#1B3A5C", AC="#6E9CC6", W=120, H=80, s=44, id="odvL"+(++_lg);
+  const grad = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCE8F4"/><stop offset="1" stop-color="#BFD4E9"/></linearGradient></defs>`;
+  const flat = `<rect x="0" y="${s}" width="${W}" height="${H-s}" fill="url(#${id})"/><line x1="0" y1="${s}" x2="${W}" y2="${s}" stroke="${AC}" stroke-width="1.2"/>`;
+  const sw = hero ? 2 : 2.4;
+  const arr = (x,y1,y2) => { const d = y2>y1 ? 1 : -1; return `<g class="${hero?("mv"+(d<0?" up":"")):""}"><path d="M${x} ${y1}V${y2}" stroke="${NV}" stroke-width="${sw}" stroke-linecap="round"/><path d="M${x-6} ${y2-6*d}L${x} ${y2}L${x+6} ${y2-6*d}" fill="none" stroke="${NV}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/></g>`; };
+  let b = "";
+  if(k==="IN") b = flat + arr(60,10,58) + [[36,62],[48,68],[74,66],[86,60]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.6" fill="${NV}" opacity=".55"/>`).join("");
+  else if(k==="OUT") b = flat + arr(60,66,12) + [[38,22],[78,16],[84,30]].map(p=>`<rect x="${p[0]}" y="${p[1]}" width="7" height="4" rx="1.5" fill="${AC}" opacity=".7"/>`).join("");
+  else if(k==="ON") b = flat + `<rect x="22" y="${s-7}" width="76" height="5" rx="2.5" fill="${NV}"/>` + [34,56,78].map(x=>`<path d="M${x} 12l4 12" stroke="${AC}" stroke-width="1.6" stroke-linecap="round"/>`).join("");
+  else if(k==="OFF") b = flat + `<path d="M22 26H98" stroke="${NV}" stroke-width="2.4" stroke-dasharray="6 5" stroke-linecap="round"/>` + [38,60,82].map(x=>`<path d="M${x} 40V32M${x-3.5} 35.5L${x} 32L${x+3.5} 35.5" fill="none" stroke="${AC}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
+  else if(k==="UP") b = `<path d="M0 54Q60 22 120 54V80H0Z" fill="url(#${id})"/><path d="M0 54Q60 22 120 54" fill="none" stroke="${AC}" stroke-width="1.2"/>` + arr(60,32,8);
+  else b = `<path d="M0 36Q60 70 120 36V80H0Z" fill="url(#${id})"/><path d="M0 36Q60 70 120 36" fill="none" stroke="${AC}" stroke-width="1.2"/>` + arr(60,10,46) + [28,92].map(x=>`<path d="M${x} 10q3 4 0 8t0 8" fill="none" stroke="${AC}" stroke-width="1.4" stroke-linecap="round"/>`).join("");
+  /* 결과 그림에만 '피부 표면' 글자. 표면 선(방향마다 높이가 다름) 바로 위에 두어 선과 그림을 가리지 않게 한다. */
+  const ly = {IN:40, OUT:40, ON:33.5, OFF:40, UP:46.5, DOWN:37}[k];
+  const lab = hero ? `<text x="116" y="${ly}" text-anchor="end" font-size="4.6" font-weight="600" letter-spacing=".2" fill="#5A7896" font-family="Pretendard,'Noto Sans KR',sans-serif">피부 표면</text>` : "";
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display:block;width:100%;height:100%">${grad}${b}${lab}</svg>`;
+}
+function dstrip(){
+  const on = coreDone()>0 ? show(dir) : null;
+  return `<div class="dstrip" role="img" aria-label="${on ? "지금 기울고 있는 방향 " + on : "여섯 방향"}">${["IN","OUT","ON","OFF","UP","DOWN"].map(k=>`<div class="${k===on?"on":""}"><div class="il">${layerSVG(k)}</div>${k}</div>`).join("")}</div>`;
+}
 function inNote(){
   if(dec.p!=="IN" || dec.zero) return "";
   const oil = ans.oil ?? 0;
@@ -804,7 +911,7 @@ function render(){
   return result();
 }
 const topBar = n => `<div class="qtop"><button class="back" id="back" aria-label="이전">${backIcon}</button><div class="pbar">${Array.from({length:10},(_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</div><span class="pnum"><b>${n}</b>/10</span></div>`;
-const lean = () => coreDone()===0 ? `<div class="lean">답을 고르면 바늘이 움직여요</div>` : `<div class="lean">지금 <b>${lbl(dir)}</b> 쪽으로 기울고 있어요<small>${subOf(dir)}</small></div>`;
+const lean = () => coreDone()===0 ? `<div class="lean">답을 고르면 내 방향이 켜져요</div>` : `<div class="lean">지금 <b>${lbl(dir)}</b> 쪽으로 기울고 있어요<small>${subOf(dir)}</small></div>`;
 const opts = (list, picked, o={}) => `<div class="opts ${o.cls||""}">${list.map((t,j)=>`<button class="opt ${picked===j?"sel":""}" data-i="${j}">${o.lv?`<span class="lv" aria-hidden="true">${[1,2,3].map(n=>`<i class="${j>=n?"on":""}"></i>`).join("")}</span>`:""}<span>${t}</span></button>`).join("")}</div>`;
 
 function intro(){
@@ -825,7 +932,7 @@ function intro(){
 function core(i){
   const q = AX[i];
   app.innerHTML = `${topBar(i+1)}
-    <div style="margin-top:4px">${compass(176,{wob:coreDone()===0})}</div>
+    ${dstrip()}
     ${lean()}
     <section class="qcard pop">
       <span class="qtag">${AXL[i]} 신호 · ${i+1}/7</span>
@@ -841,8 +948,8 @@ function followUp(){
   if(fuDir!==dir) delete ans.fu;
   const f = FU[dir];
   app.innerHTML = `${topBar(8)}
-    <div style="margin-top:4px">${compass(160)}</div>
-    <div class="lean">바늘이 <b>${lbl(dir)}</b>을 가리키고 있어요<small>이 방향에 맞춰 하나만 더 물어볼게요</small></div>
+    ${dstrip()}
+    <div class="lean">지금 <b>${lbl(dir)}</b> 방향이에요<small>이 방향에 맞춰 하나만 더 물어볼게요</small></div>
     <section class="qcard pop">
       <span class="qtag">${icon(show(dir),13)}${lbl(dir)} 맞춤 질문</span>
       <h2>${f.t}</h2><p class="hint">${f.h}</p>
@@ -1005,7 +1112,7 @@ function productSection(){
 }
 
 /* 결과 하단: 저장은 자동(이 기기)이라 알려주기만 하고, 비회원에게는 결과에 맞는 다음 행동 하나를 보여준다.
-   IN → 가입 쿠폰(첫 구매가) · 그 외 방향 → 카카오 채널 출시 알림. 회원은 기록 보기 링크만. */
+   IN → 카카오 채널 친구 추가 2,000원 쿠폰 · 그 외 방향 → 카카오 채널 출시 알림. 회원은 기록 보기 링크만. */
 function odGuest(){
   try{
     if(!/(^|\.)ondirev\.com$/i.test(location.hostname)) return true;
@@ -1025,17 +1132,16 @@ function nextCard(){
   const saved = `<p class="svd"><i>✓</i><span>결과가 이 기기에 저장됐어요</span>${guest ? "" : `<a data-what="mydir" href="${odSite()}/shop_mypage/?m2=order#mydir">내 방향 기록 보기 ›</a>`}</p>`;
   if(!guest) return saved;
   if(name==="IN") return saved + `
-  <div class="card nxc"><div class="nxe">첫 구매 혜택</div>
-    <h3>내 방향 IN 세럼, 첫 구매 21,800원</h3>
-    <p class="p m">카카오 1초 가입 쿠폰 5,000원을 적용한 가격이에요. (정가 32,000원 · 회원가 26,800원)</p>
-    <a class="cta kk" data-what="join_coupon" href="${odLogin("/shop_view/?idx=1")}"><span class="kic">K</span>카카오 1초 가입하고 쿠폰 받기</a>
-    <p class="svs">가입하면 마이페이지에서 내 방향 기록도 볼 수 있어요</p></div>`;
+  <div class="card nxc"><div class="nxe">카카오 채널 혜택</div>
+    <h3>채널 친구 추가하면 2,000원 쿠폰</h3>
+    <p class="p m">20,000원 이상 구매 시 바로 쓸 수 있어요.</p>
+    <a class="cta kk" data-what="ch_coupon" href="${tagged(NOTIFY_URL, name, "ch_coupon")}" target="_blank" rel="noopener"><span class="kic">K</span>카카오 채널 추가하고 쿠폰 받기</a></div>`;
   return saved + `
   <div class="card nxc"><div class="nxe">${name} 제품 출시 알림</div>
     <h3>${lbl(dir)} 방향 제품, 나오면 먼저 알려드릴게요</h3>
     <p class="p m">카카오 채널을 추가해 두면 출시 소식을 카카오톡으로 받아요.</p>
     <a class="cta kk" data-what="notify_ch" href="${tagged(NOTIFY_URL, lbl(dir), "notify")}" target="_blank" rel="noopener"><span class="kic">K</span>카카오 채널 추가하고 알림 받기</a>
-    <p class="svs">카카오 1초 가입 시 5,000원 쿠폰 · <a data-what="join_coupon" href="${odLogin("/directioncheck")}">가입하기</a></p></div>`;
+    <p class="svs">채널 친구 추가 시 2,000원 쿠폰 (20,000원 이상 구매 시)</p></div>`;
 }
 
 function result(){
@@ -1071,13 +1177,16 @@ function result(){
   app.innerHTML = `
   <div class="qtop"><button class="back" id="back" aria-label="이전">${backIcon}</button><div style="flex:1" class="brand">ONDIREV</div><span style="width:26px"></span></div>
   <section class="hero">
-    ${compass(230,{on:name, lit:true, from: settle + 44})}
-    <div class="lab">내 피부에 지금 필요한 방향</div>
+    <div class="dcard"><div class="dill">${layerSVG(name, true)}<span class="dno">${pad(["IN","OUT","ON","OFF","UP","DOWN"].indexOf(name)+1)} / 06</span></div>
+    <div class="dtx"><div class="lab">내 피부에 지금 필요한 방향</div>
     <div class="dirbig"><span class="w">${name}</span>${subTag(dir)?`<span class="c">${subTag(dir)}${SUBKO[subTag(dir)]?`<i style="font-style:normal;font-weight:600;opacity:.75"> · ${SUBKO[subTag(dir)]}</i>`:""}</span>`:""}</div>
     <div class="role">${ROLE[dir]}</div>
+    <div class="dchips"><div><b>피부 타입</b><span>${skinType().n}</span></div><div><b>가장 강한 신호</b><span>${dec.zero?"-":SLABEL[dir]+" "+dec.eff[dir]+"/3"}</span></div><div><b>다음 방향</b><span>${show(nx)}</span></div></div>
+    </div></div>${dstrip()}
     <p class="q">${r.q}</p>
   </section>
 
+  ${dec.zero?"":stypeCard()}
   <div class="card pop"><h3>한눈에 보기</h3>
     <div class="glance" style="margin-top:8px">
       <div><b>내 방향</b><span class="dn"><strong>${name}</strong>${SUB[dir]?`<em class="sp">${SUB[dir][0]}</em>`:""}<span class="ds">${SUB[dir]?SUB[dir][1]:DIR[name].s}</span></span></div>

@@ -334,9 +334,9 @@ body.odv-intro-on #od-kakao{bottom:118px !important}
 .odv-root .stype .sbars>div{font-size:14px}
 .odv-root .stype .sbars span{font-size:13px;color:#55687E}
 /* 결과 맨 위 그림: 카드 안에서 사방에 여백 */
-.odv-root .dill{margin:14px 14px 0;padding:18px 26px;background:#F1F6FB;border-radius:16px;aspect-ratio:16/10}
+.odv-root .dill{margin:14px 14px 0;padding:44px 26px 20px;background:#F1F6FB;border-radius:16px;aspect-ratio:16/11}
 .odv-root .dill svg{border-radius:12px;overflow:hidden;box-shadow:0 6px 16px -10px rgba(27,58,92,.35)}
-.odv-root .dill .dno{left:12px;top:10px;font-size:11.5px}
+.odv-root .dill .dno{left:26px;top:10px;font-size:11.5px;background:#fff;padding:4px 10px}
 .odv-root .dill .dl1{right:34px;top:calc(18px + (100% - 36px) * .55 - 18px);font-size:11.5px}
 </style>
 <div class="odv-root"><main id="odv-app" aria-live="polite"></main></div>
@@ -804,7 +804,10 @@ function layerSVG(k, hero){
   else if(k==="OFF") b = flat + `<path d="M22 26H98" stroke="${NV}" stroke-width="2.4" stroke-dasharray="6 5" stroke-linecap="round"/>` + [38,60,82].map(x=>`<path d="M${x} 40V32M${x-3.5} 35.5L${x} 32L${x+3.5} 35.5" fill="none" stroke="${AC}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
   else if(k==="UP") b = `<path d="M0 54Q60 22 120 54V80H0Z" fill="url(#${id})"/><path d="M0 54Q60 22 120 54" fill="none" stroke="${AC}" stroke-width="1.2"/>` + arr(60,32,8);
   else b = `<path d="M0 36Q60 70 120 36V80H0Z" fill="url(#${id})"/><path d="M0 36Q60 70 120 36" fill="none" stroke="${AC}" stroke-width="1.2"/>` + arr(60,10,46) + [28,92].map(x=>`<path d="M${x} 10q3 4 0 8t0 8" fill="none" stroke="${AC}" stroke-width="1.4" stroke-linecap="round"/>`).join("");
-  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display:block;width:100%;height:100%">${grad}${b}</svg>`;
+  /* 결과 그림에만 '피부 표면' 글자. 표면 선(방향마다 높이가 다름) 바로 위에 두어 선과 그림을 가리지 않게 한다. */
+  const ly = {IN:40, OUT:40, ON:33.5, OFF:40, UP:46.5, DOWN:37}[k];
+  const lab = hero ? `<text x="116" y="${ly}" text-anchor="end" font-size="4.6" font-weight="600" letter-spacing=".2" fill="#5A7896" font-family="Pretendard,'Noto Sans KR',sans-serif">피부 표면</text>` : "";
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display:block;width:100%;height:100%">${grad}${b}${lab}</svg>`;
 }
 function dstrip(){
   const on = coreDone()>0 ? show(dir) : null;
@@ -1174,7 +1177,7 @@ function result(){
   app.innerHTML = `
   <div class="qtop"><button class="back" id="back" aria-label="이전">${backIcon}</button><div style="flex:1" class="brand">ONDIREV</div><span style="width:26px"></span></div>
   <section class="hero">
-    <div class="dcard"><div class="dill">${layerSVG(name, true)}<span class="dno">${pad(["IN","OUT","ON","OFF","UP","DOWN"].indexOf(name)+1)} / 06</span><span class="dl1">피부 표면</span></div>
+    <div class="dcard"><div class="dill">${layerSVG(name, true)}<span class="dno">${pad(["IN","OUT","ON","OFF","UP","DOWN"].indexOf(name)+1)} / 06</span></div>
     <div class="dtx"><div class="lab">내 피부에 지금 필요한 방향</div>
     <div class="dirbig"><span class="w">${name}</span>${subTag(dir)?`<span class="c">${subTag(dir)}${SUBKO[subTag(dir)]?`<i style="font-style:normal;font-weight:600;opacity:.75"> · ${SUBKO[subTag(dir)]}</i>`:""}</span>`:""}</div>
     <div class="role">${ROLE[dir]}</div>
