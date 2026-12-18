@@ -1109,7 +1109,7 @@ function productSection(){
 }
 
 /* 결과 하단: 저장은 자동(이 기기)이라 알려주기만 하고, 비회원에게는 결과에 맞는 다음 행동 하나를 보여준다.
-   IN → 가입 쿠폰(첫 구매가) · 그 외 방향 → 카카오 채널 출시 알림. 회원은 기록 보기 링크만. */
+   IN → 카카오 채널 친구 추가 2,000원 쿠폰 · 그 외 방향 → 카카오 채널 출시 알림. 회원은 기록 보기 링크만. */
 function odGuest(){
   try{
     if(!/(^|\.)ondirev\.com$/i.test(location.hostname)) return true;
@@ -1129,17 +1129,16 @@ function nextCard(){
   const saved = `<p class="svd"><i>✓</i><span>결과가 이 기기에 저장됐어요</span>${guest ? "" : `<a data-what="mydir" href="${odSite()}/shop_mypage/?m2=order#mydir">내 방향 기록 보기 ›</a>`}</p>`;
   if(!guest) return saved;
   if(name==="IN") return saved + `
-  <div class="card nxc"><div class="nxe">첫 구매 혜택</div>
-    <h3>내 방향 IN 세럼, 첫 구매 21,800원</h3>
-    <p class="p m">카카오 1초 가입 쿠폰 5,000원을 적용한 가격이에요. (정가 32,000원 · 회원가 26,800원)</p>
-    <a class="cta kk" data-what="join_coupon" href="${odLogin("/shop_view/?idx=1")}"><span class="kic">K</span>카카오 1초 가입하고 쿠폰 받기</a>
-    <p class="svs">가입하면 마이페이지에서 내 방향 기록도 볼 수 있어요</p></div>`;
+  <div class="card nxc"><div class="nxe">카카오 채널 혜택</div>
+    <h3>채널 친구 추가하면 2,000원 쿠폰</h3>
+    <p class="p m">20,000원 이상 구매 시 바로 쓸 수 있어요.</p>
+    <a class="cta kk" data-what="ch_coupon" href="${tagged(NOTIFY_URL, name, "ch_coupon")}" target="_blank" rel="noopener"><span class="kic">K</span>카카오 채널 추가하고 쿠폰 받기</a></div>`;
   return saved + `
   <div class="card nxc"><div class="nxe">${name} 제품 출시 알림</div>
     <h3>${lbl(dir)} 방향 제품, 나오면 먼저 알려드릴게요</h3>
     <p class="p m">카카오 채널을 추가해 두면 출시 소식을 카카오톡으로 받아요.</p>
     <a class="cta kk" data-what="notify_ch" href="${tagged(NOTIFY_URL, lbl(dir), "notify")}" target="_blank" rel="noopener"><span class="kic">K</span>카카오 채널 추가하고 알림 받기</a>
-    <p class="svs">카카오 1초 가입 시 5,000원 쿠폰 · <a data-what="join_coupon" href="${odLogin("/directioncheck")}">가입하기</a></p></div>`;
+    <p class="svs">채널 친구 추가 시 2,000원 쿠폰 (20,000원 이상 구매 시)</p></div>`;
 }
 
 function result(){
