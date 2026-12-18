@@ -119,13 +119,14 @@
   };
   function dirIcon(k){
     var s = 'stroke="'+NV+'" stroke-width="1.8" stroke-linecap="round" fill="none"';
+    var sf = 'stroke="'+NV+'" stroke-width="1.4" stroke-linecap="round" fill="none" stroke-opacity=".45"';
     var g = {
-      IN:'<line x1="4" y1="12" x2="20" y2="12" '+s+'/><line x1="12" y1="4" x2="12" y2="20" '+s+'/>',
-      OUT:'<path d="M5 18h14" '+s+'/><path d="M12 15V5M8 9l4-4 4 4" '+s+'/>',
-      ON:'<path d="M4 9h16M4 14h16" '+s+'/>',
-      OFF:'<path d="M4 12h3M10.5 12h3M17 12h3" '+s+'/>',
-      UP:'<path d="M4 16l8-8 8 8" '+s+'/>',
-      DOWN:'<path d="M4 8l8 8 8-8" '+s+'/>'
+      IN:'<path d="M3 11h18" '+sf+'/><path d="M12 3v16M8.5 15.5L12 19l3.5-3.5" '+s+'/>',
+      OUT:'<path d="M3 14h18" '+sf+'/><path d="M12 21V5M8.5 8.5L12 5l3.5 3.5" '+s+'/>',
+      ON:'<path d="M3 19h18" '+sf+'/><path d="M4 14.5h16" stroke="'+NV+'" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M12 4v6M9.5 7.5L12 10l2.5-2.5" '+s+'/>',
+      OFF:'<path d="M3 19h18" '+sf+'/><path d="M4 14.5h16" '+s+' stroke-dasharray="2.6 2.6"/><path d="M12 11V4M9.5 6.5L12 4l2.5 2.5" '+s+'/>',
+      UP:'<path d="M6 12l6-6 6 6M6 18.5l6-6 6 6" '+s+'/>',
+      DOWN:'<path d="M6 5.5l6 6 6-6M6 12l6 6 6-6" '+s+'/>'
     }[k];
     return '<svg width="24" height="24" viewBox="0 0 24 24">' + g + '</svg>';
   }
