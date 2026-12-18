@@ -147,7 +147,7 @@ body.odv-intro-on #od-kakao{bottom:118px !important}
 @keyframes odvMv{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
 @media (prefers-reduced-motion:reduce){.odv-root .dhero .mv{animation:none}}
 .odv-root .dcard{width:100%;background:#fff;border:1px solid #E4EBF2;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(27,58,92,.07)}
-.odv-root .dill{position:relative;aspect-ratio:16/10;background:#F8FAFD}
+.odv-root .dill{position:relative;background:#F8FAFD}
 .odv-root .dill svg{display:block;width:100%;height:100%}
 .odv-root .dill .dno{position:absolute;left:14px;top:12px;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--navy);background:rgba(255,255,255,.85);border-radius:99px;padding:4px 9px}
 .odv-root .dill .dl1{position:absolute;right:14px;top:calc(55% - 20px);font-size:10.5px;font-weight:600;color:#5A7896;letter-spacing:.04em}
@@ -334,8 +334,8 @@ body.odv-intro-on #od-kakao{bottom:118px !important}
 .odv-root .stype .sbars>div{font-size:14px}
 .odv-root .stype .sbars span{font-size:13px;color:#55687E}
 /* 결과 맨 위 그림: 카드 안에서 사방에 여백 */
-.odv-root .dill{margin:14px 14px 0;padding:44px 26px 20px;background:#F1F6FB;border-radius:16px;aspect-ratio:16/11}
-.odv-root .dill svg{border-radius:12px;overflow:hidden;box-shadow:0 6px 16px -10px rgba(27,58,92,.35)}
+.odv-root .dill{margin:14px 14px 0;padding:44px 26px 20px;background:#F1F6FB;border-radius:16px}
+.odv-root .dill svg{border-radius:12px;overflow:hidden;box-shadow:0 6px 16px -10px rgba(27,58,92,.35);height:auto !important;aspect-ratio:3/2}
 .odv-root .dill .dno{left:26px;top:10px;font-size:11.5px;background:#fff;padding:4px 10px}
 .odv-root .dill .dl1{right:34px;top:calc(18px + (100% - 36px) * .55 - 18px);font-size:11.5px}
 /* 결과 하단 쿠폰 카드 */
@@ -832,7 +832,7 @@ function layerSVG(k, hero){
   else b = `<path d="M0 36Q60 70 120 36V80H0Z" fill="url(#${id})"/><path d="M0 36Q60 70 120 36" fill="none" stroke="${AC}" stroke-width="1.2"/>` + arr(60,10,46) + [28,92].map(x=>`<path d="M${x} 10q3 4 0 8t0 8" fill="none" stroke="${AC}" stroke-width="1.4" stroke-linecap="round"/>`).join("");
   /* 결과 그림에만 '피부 표면' 글자. 표면 선(방향마다 높이가 다름) 바로 위에 두어 선과 그림을 가리지 않게 한다. */
   const ly = {IN:39, OUT:39.5, ON:32, OFF:39, UP:45, DOWN:35.5}[k];
-  const lab = hero ? `<g><rect x="83.5" y="${ly-6.3}" width="31" height="8.6" rx="4.3" fill="#fff" fill-opacity=".9"/><text x="99" y="${ly}" text-anchor="middle" font-size="5.6" font-weight="700" fill="#3E5F80" font-family="Pretendard,'Noto Sans KR',sans-serif">피부 표면</text></g>` : "";
+  const lab = hero ? `<g><rect x="86" y="${ly-5.9}" width="28" height="8" rx="4" fill="#fff" fill-opacity=".9"/><text x="100" y="${ly}" text-anchor="middle" font-size="5.1" font-weight="700" fill="#3E5F80" font-family="Pretendard,'Noto Sans KR',sans-serif">피부 표면</text></g>` : "";
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display:block;width:100%;height:100%">${grad}${b}${lab}</svg>`;
 }
 function dstrip(){
