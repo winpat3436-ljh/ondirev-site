@@ -186,5 +186,6 @@
     [].forEach.call(els, function(el){ if(io) io.observe(el); else el.classList.add("in"); });
     return true;
   }
-  if(!mount()){ var n = 0, iv = setInterval(function(){ if(mount() || ++n > 80) clearInterval(iv); }, 250); }
+  /* 상세 내용은 스크롤해야 늦게 불러와지므로, 나타날 때까지 최대 10분 기다린다 */
+  if(!mount()){ var n = 0, iv = setInterval(function(){ if(mount() || ++n > 2400) clearInterval(iv); }, 250); }
 })();
