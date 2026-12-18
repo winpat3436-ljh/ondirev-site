@@ -146,6 +146,18 @@ body.odv-intro-on #od-kakao{bottom:118px !important}
 .odv-root .dhero .mv{animation:odvMv 2.4s ease-in-out infinite}
 @keyframes odvMv{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
 @media (prefers-reduced-motion:reduce){.odv-root .dhero .mv{animation:none}}
+.odv-root .dcard{width:100%;background:#fff;border:1px solid #E4EBF2;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(27,58,92,.07)}
+.odv-root .dill{position:relative;aspect-ratio:16/10;background:#F8FAFD}
+.odv-root .dill svg{display:block;width:100%;height:100%}
+.odv-root .dill .dno{position:absolute;left:14px;top:12px;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--navy);background:rgba(255,255,255,.85);border-radius:99px;padding:4px 9px}
+.odv-root .dill .dl1{position:absolute;right:14px;top:calc(55% - 20px);font-size:10.5px;font-weight:600;color:#5A7896;letter-spacing:.04em}
+.odv-root .dtx{padding:16px 18px 18px;text-align:center}
+.odv-root .dtx .lab{margin-top:0}
+.odv-root .dchips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:14px}
+.odv-root .dchips>div{background:#F3F7FB;border-radius:12px;padding:9px 6px}
+.odv-root .dchips b{display:block;font-size:10.5px;font-weight:600;color:#6B7E93}
+.odv-root .dchips span{display:block;font-size:14px;font-weight:800;color:var(--navy);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.odv-root .hero .dstrip{width:100%;margin-top:12px}
 .odv-root .glance{display:grid;gap:0}
 .odv-root .glance>div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.55;align-items:baseline}
 .odv-root .glance>div:last-child{border-bottom:0;padding-bottom:0}
@@ -1134,10 +1146,12 @@ function result(){
   app.innerHTML = `
   <div class="qtop"><button class="back" id="back" aria-label="이전">${backIcon}</button><div style="flex:1" class="brand">ONDIREV</div><span style="width:26px"></span></div>
   <section class="hero">
-    <div class="dhero">${layerSVG(name, true)}</div>${dstrip()}
-    <div class="lab">내 피부에 지금 필요한 방향</div>
+    <div class="dcard"><div class="dill">${layerSVG(name, true)}<span class="dno">${pad(["IN","OUT","ON","OFF","UP","DOWN"].indexOf(name)+1)} / 06</span><span class="dl1">피부 표면</span></div>
+    <div class="dtx"><div class="lab">내 피부에 지금 필요한 방향</div>
     <div class="dirbig"><span class="w">${name}</span>${subTag(dir)?`<span class="c">${subTag(dir)}${SUBKO[subTag(dir)]?`<i style="font-style:normal;font-weight:600;opacity:.75"> · ${SUBKO[subTag(dir)]}</i>`:""}</span>`:""}</div>
     <div class="role">${ROLE[dir]}</div>
+    <div class="dchips"><div><b>피부 타입</b><span>${skinType().n}</span></div><div><b>가장 강한 신호</b><span>${dec.zero?"-":SLABEL[dir]+" "+dec.eff[dir]+"/3"}</span></div><div><b>다음 방향</b><span>${show(nx)}</span></div></div>
+    </div></div>${dstrip()}
     <p class="q">${r.q}</p>
   </section>
 
