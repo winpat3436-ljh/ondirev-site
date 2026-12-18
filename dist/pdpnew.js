@@ -168,8 +168,11 @@
     function f(ts){ if(!t0) t0 = ts; var k = Math.min(1, (ts - t0) / 900), e = 1 - Math.pow(1 - k, 3); el.textContent = won(Math.round((from + (to - from) * e) / 100) * 100); if(k < 1) requestAnimationFrame(f); else el.textContent = won(to); }
     requestAnimationFrame(f);
   }
+  var tries = 0;
   function mount(){
     var anchor = document.querySelector("#pdp-d > .o3in"); if(!anchor) return false;
+    /* 가격·수량 칸이 아직 안 그려졌으면 최대 6초까지 기다렸다가 읽는다 (먼저 그리면 1개 가격만 보임) */
+    if(++tries < 24 && (!document.querySelector(".odqa .odqa-t") || !/\d%\s*[\d,]+\s*원/.test(((document.querySelector(".odpx") || {}).innerText || "").replace(/\s+/g, " ")))) return false;
     if(document.querySelector(".odpn")) return true;
     var st = document.createElement("style"); st.id = "odpn-css"; st.textContent = css; document.head.appendChild(st);
     var box = document.createElement("section"); box.className = "odpn"; box.setAttribute("aria-label", "공식몰 혜택과 IN 세럼 소개");
