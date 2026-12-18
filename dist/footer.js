@@ -1,4 +1,11 @@
 /* ONDIREV 로더 (Header Code 상단의 조기 예약 __odV·__odPre를 그대로 이어 씀): 3분마다 새 주소로 불러와서, 수정하면 몇 분 안에 반영됨 (?od_fresh=1 을 붙이면 그 브라우저는 항상 최신) */
+/* 상단 띠 배너 검은 배경·흰 글씨: 스타일 파일보다 먼저 넣어서 페이지 넘길 때 하늘색이 잠깐 보이는 깜빡임을 막음 (12/19) */
+(function(){ try{
+  if(document.getElementById("odbar-early")) return;
+  var s = document.createElement("style"); s.id = "odbar-early";
+  s.textContent = "#s202610235b97cdec9f211 ._section_bg_color,#s202610236f270a3aeaf6d ._section_bg_color{background-color:#000!important;background-image:none!important}#s202610235b97cdec9f211,#s202610236f270a3aeaf6d{background-color:#000!important}#text_w202610233f65fa5960d73 a,#text_w202610233f65fa5960d73 span,#text_w202610233f65fa5960d73 strong,#text_w202610230d3005bc03305 a,#text_w202610230d3005bc03305 span,#text_w202610230d3005bc03305 strong{color:#fff!important;-webkit-text-fill-color:#fff!important;text-decoration:none!important}#text_w202610233f65fa5960d73 strong,#text_w202610230d3005bc03305 strong{font-weight:800!important}";
+  (document.head || document.documentElement).appendChild(s);
+}catch(e){} })();
 /* 상세페이지 모바일 리뷰 3개: main.js가 늦게 붙어 5개 → 3개로 바뀌어 보이던 깜빡임을 막으려고, 같은 조건이면 처음부터 3개만 보이게 미리 숨김 (12/19) */
 (function(){ try{
   if(location.pathname.indexOf("shop_view") < 0 || !/[?&]idx=1(&|#|$)/.test(location.search) || window.innerWidth > 767) return;
