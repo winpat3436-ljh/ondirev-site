@@ -14,7 +14,7 @@
 (function(){ try{
   if(location.pathname.indexOf("shop_view") < 0 || !/[?&]idx=1(&|#|$)/.test(location.search)) return;
   var q = /[?&]odtest=([a-z0-9]+)/i.exec(location.search), on = false;
-  try{ if(q) sessionStorage.setItem("od_pn", q[1] === "pdpnew" ? "1" : "0"); on = sessionStorage.getItem("od_pn") === "1"; }catch(e){ on = !!(q && q[1] === "pdpnew"); }
+  try{ if(q) sessionStorage.setItem("od_pn", q[1] === "0" ? "0" : "1"); on = sessionStorage.getItem("od_pn") !== "0"; }catch(e){ on = !(q && q[1] === "0"); }
   if(!on) return;
   var s = document.createElement("script"); s.async = true;
   s.src = "https://winpat3436-ljh.github.io/ondirev-site/dist/pdpnew.js?v=" + Math.floor(Date.now() / 60000);
