@@ -1181,7 +1181,7 @@ function result(){
     <div class="dtx"><div class="lab">내 피부에 지금 필요한 방향</div>
     <div class="dirbig"><span class="w">${name}</span>${subTag(dir)?`<span class="c">${subTag(dir)}${SUBKO[subTag(dir)]?`<i style="font-style:normal;font-weight:600;opacity:.75"> · ${SUBKO[subTag(dir)]}</i>`:""}</span>`:""}</div>
     <div class="role">${ROLE[dir]}</div>
-    <div class="dchips"><div><b>피부 타입</b><span>${skinType().n}</span></div><div><b>가장 강한 신호</b><span>${dec.zero?"-":SLABEL[dir]+" "+dec.eff[dir]+"/3"}</span></div><div><b>다음 방향</b><span>${show(nx)}</span></div></div>
+    <div class="dchips"><div><b>피부 타입</b><span>${skinType().n}</span></div><div><b>핵심 신호</b><span>${dec.zero?"-":SLABEL[dir]}</span></div><div><b>다음 방향</b><span>${show(nx)}</span></div></div>
     </div></div>${dstrip()}
     <p class="q">${r.q}</p>
   </section>
