@@ -24,6 +24,16 @@ cat > dist/footer.js <<'JS'
   s.textContent = "html.odrl #first_review ._review_wrap>ul.list_review_wrap:not(.odrf-list)>li:nth-child(n+4){display:none!important}";
   (document.head || document.documentElement).appendChild(s);
 }catch(e){} })();
+/* 상세 상단 새 시안 테스트: ?odtest=pdpnew 로 들어오면 그 창에서만 보임(다른 odtest 값이면 꺼짐). 실제 손님 화면에는 안 보임 (12/19) */
+(function(){ try{
+  if(location.pathname.indexOf("shop_view") < 0 || !/[?&]idx=1(&|#|$)/.test(location.search)) return;
+  var q = /[?&]odtest=([a-z0-9]+)/i.exec(location.search), on = false;
+  try{ if(q) sessionStorage.setItem("od_pn", q[1] === "pdpnew" ? "1" : "0"); on = sessionStorage.getItem("od_pn") === "1"; }catch(e){ on = !!(q && q[1] === "pdpnew"); }
+  if(!on) return;
+  var s = document.createElement("script"); s.async = true;
+  s.src = "https://winpat3436-ljh.github.io/ondirev-site/dist/pdpnew.js?v=" + Math.floor(Date.now() / 60000);
+  (document.head || document.documentElement).appendChild(s);
+}catch(e){} })();
 /* 하단 푸터: 공정거래위원회 사업자정보확인 링크 (톡체크아웃·PG 심사 필수 항목). 사업자등록번호 바로 뒤에 붙임 */
 (function(){ try{
   var U = "https://www.ftc.go.kr/bizCommPop.do?wrkr_no=4982402235";
