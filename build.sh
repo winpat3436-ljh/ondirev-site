@@ -13,6 +13,17 @@ cp "$T/footer.css" dist/main.css
 cp "$T/footer.css" dist/footer.css
 cat > dist/footer.js <<'JS'
 /* ONDIREV 로더 (Header Code 상단의 조기 예약 __odV·__odPre를 그대로 이어 씀): 3분마다 새 주소로 불러와서, 수정하면 몇 분 안에 반영됨 (?od_fresh=1 을 붙이면 그 브라우저는 항상 최신) */
+/* 상세페이지 모바일 리뷰 3개: main.js가 늦게 붙어 5개 → 3개로 바뀌어 보이던 깜빡임을 막으려고, 같은 조건이면 처음부터 3개만 보이게 미리 숨김 (12/19) */
+(function(){ try{
+  if(location.pathname.indexOf("shop_view") < 0 || !/[?&]idx=1(&|#|$)/.test(location.search) || window.innerWidth > 767) return;
+  var q = /[?&]odtest=([a-z0-9]+)/i.exec(location.search), t2 = null;
+  try{ t2 = sessionStorage.getItem("od_t2"); }catch(e){}
+  if(q ? q[1] !== "1" && q[1] !== "" && (q[1] === "0" || q[1] === "pdp2") : t2 === "1") return;
+  document.documentElement.classList.add("odrl");
+  var s = document.createElement("style"); s.id = "odrl-early";
+  s.textContent = "html.odrl #first_review ._review_wrap>ul.list_review_wrap:not(.odrf-list)>li:nth-child(n+4){display:none!important}";
+  (document.head || document.documentElement).appendChild(s);
+}catch(e){} })();
 /* 하단 푸터: 공정거래위원회 사업자정보확인 링크 (톡체크아웃·PG 심사 필수 항목). 사업자등록번호 바로 뒤에 붙임 */
 (function(){ try{
   var U = "https://www.ftc.go.kr/bizCommPop.do?wrkr_no=4982402235";
