@@ -59,7 +59,7 @@
   + '.odpn .brand p{font-family:Georgia,serif;font-style:italic;font-size:11.5px;letter-spacing:.14em;color:#6B7E93}'
   + '.odpn .dirs{display:grid;gap:8px}'
   + '.odpn .dirs>div{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;background:#F4F7FB;border-radius:14px;padding:12px 14px;min-height:56px}'
-  + '.odpn .dirs svg{display:block;margin:0 auto}'
+  + '.odpn .dirs svg{display:block;margin:0 auto;width:26px!important;height:26px!important;max-width:none!important;overflow:visible}'
   + '.odpn .dirs b{display:block;font-size:11.5px;letter-spacing:.08em;color:' + NV + '}'
   + '.odpn .dirs strong{display:block;font-size:15px;font-weight:800;color:#1E2A3A;margin-top:1px}'
   + '.odpn .dirs span{display:block;font-size:11.5px;color:#6B7E93;margin-top:2px}'
