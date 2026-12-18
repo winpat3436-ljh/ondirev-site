@@ -79,7 +79,7 @@
   + '.odpn .hero p{font-size:13.5px;color:#4A5D73;line-height:1.6;margin:16px 0 0}'
   + '.odpn .hero .key{font-size:19px;font-weight:800;color:' + NV + ';margin-top:12px}'
   + '.odpn .hero .stage{position:relative;height:330px;margin-top:6px}'
-  + '.odpn .hero .stage img{position:absolute;left:50%;top:18px;height:290px;transform:translateX(-50%) rotate(-14deg);filter:drop-shadow(0 24px 22px rgba(27,58,92,.22));animation:odpnFloat 5s ease-in-out infinite}'
+  + '.odpn .hero .stage img{position:absolute;left:50%;top:18px;height:290px!important;width:auto!important;max-width:none!important;margin:0!important;transform:translateX(-50%) rotate(-14deg);filter:drop-shadow(0 24px 22px rgba(27,58,92,.22));animation:odpnFloat 5s ease-in-out infinite}'
   + '@keyframes odpnFloat{0%,100%{transform:translateX(-50%) translateY(0) rotate(-14deg)}50%{transform:translateX(-50%) translateY(-10px) rotate(-12deg)}}'
   + '.odpn .hero .badge{position:absolute;right:8px;top:40px;width:96px;height:96px;border-radius:50%;background:' + NV + ';color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(27,58,92,.28)}'
   + '.odpn .hero .badge::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid rgba(27,58,92,.35);animation:odpnRing 2.6s ease-out infinite}'
@@ -88,10 +88,10 @@
   + '.odpn .hero .tag{position:absolute;text-align:left;font-size:12px;color:#1E2A3A;font-weight:700}'
   + '.odpn .hero .tag small{display:block;font-size:9px;letter-spacing:.16em;color:#4B86B4;font-weight:700;margin-bottom:2px}'
   + '.odpn .hero .tag::after{content:"";position:absolute;height:1px;background:#4B86B4;opacity:.6}'
-  + '.odpn .hero .t1{left:6px;top:168px}.odpn .hero .t1::after{left:100%;top:60%;width:34px;margin-left:6px}'
+  + '.odpn .hero .t1{left:6px;top:196px}.odpn .hero .t1::after{left:100%;top:60%;width:34px;margin-left:6px}'
   + '.odpn .hero .t2{right:6px;bottom:30px;text-align:right}.odpn .hero .t2::after{right:100%;top:60%;width:30px;margin-right:6px}'
   + '.odpn .hero .ft{display:flex;justify-content:space-between;font-size:9px;letter-spacing:.18em;color:#4A5D73;font-weight:600;margin-top:4px}'
-  + '@media (min-width:768px){.odpn{padding-top:30px}.odpn .hero .stage{height:380px}.odpn .hero .stage img{height:330px}}'
+  + '@media (min-width:768px){.odpn{padding-top:30px}.odpn .hero .stage{height:380px}.odpn .hero .stage img{height:330px!important}}'
   + '@media (prefers-reduced-motion:reduce){.odpn .rv{opacity:1;transform:none;transition:none}.odpn *{animation:none!important}.odpn .hero h2 span{clip-path:none}}';
 
   function won(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
