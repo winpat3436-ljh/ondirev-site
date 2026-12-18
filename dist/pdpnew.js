@@ -58,7 +58,7 @@
   + '.odpn .brand p{font-family:Georgia,serif;font-style:italic;font-size:11.5px;letter-spacing:.14em;color:#6B7E93}'
   + '.odpn .dirs{display:grid;gap:8px}'
   + '.odpn .dirs>div{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;background:#F4F7FB;border-radius:14px;padding:12px 14px;min-height:56px}'
-  + '.odpn .dirs svg{display:block;margin:0 auto;width:26px!important;height:26px!important;max-width:none!important;overflow:visible}'
+  + '.odpn .dirs svg{display:block;margin:0 auto;width:34px!important;height:34px!important;max-width:none!important;overflow:visible}'
   + '.odpn .dirs b{display:block;font-size:11.5px;letter-spacing:.08em;color:' + NV + '}'
   + '.odpn .dirs strong{display:block;font-size:15px;font-weight:800;color:#1E2A3A;margin-top:1px}'
   + '.odpn .dirs span{display:block;font-size:11.5px;color:#6B7E93;margin-top:2px}'
@@ -117,17 +117,16 @@
     sh:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="'+NV+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>'
   };
   function dirIcon(k){
-    var s = 'stroke="'+NV+'" stroke-width="1.8" stroke-linecap="round" fill="none"';
-    var sf = 'stroke="'+NV+'" stroke-width="1.4" stroke-linecap="round" fill="none" stroke-opacity=".45"';
+    var s = 'stroke="'+NV+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"';
     var g = {
-      IN:'<path d="M3 11h18" '+sf+'/><path d="M12 3v16M8.5 15.5L12 19l3.5-3.5" '+s+'/>',
-      OUT:'<path d="M3 14h18" '+sf+'/><path d="M12 21V5M8.5 8.5L12 5l3.5 3.5" '+s+'/>',
-      ON:'<path d="M3 19h18" '+sf+'/><path d="M4 14.5h16" stroke="'+NV+'" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M12 4v6M9.5 7.5L12 10l2.5-2.5" '+s+'/>',
-      OFF:'<path d="M3 19h18" '+sf+'/><path d="M4 14.5h16" '+s+' stroke-dasharray="2.6 2.6"/><path d="M12 11V4M9.5 6.5L12 4l2.5 2.5" '+s+'/>',
-      UP:'<path d="M6 12l6-6 6 6M6 18.5l6-6 6 6" '+s+'/>',
-      DOWN:'<path d="M6 5.5l6 6 6-6M6 12l6 6 6-6" '+s+'/>'
+      IN:'<path d="M10 36h44" '+s+'/><path d="M32 18v36M26 48l6 6 6-6" '+s+'/>',
+      OUT:'<path d="M10 36h44" '+s+'/><path d="M32 54V20M26 26l6-6 6 6" '+s+'/>',
+      ON:'<path d="M10 40h44" '+s+'/><path d="M16 31h32" stroke="'+NV+'" stroke-width="5" stroke-linecap="round" fill="none"/>',
+      OFF:'<path d="M10 44h44" '+s+'/><path d="M16 26h32" '+s+' stroke-dasharray="5 5"/>',
+      UP:'<path d="M10 42c10 0 14-14 22-14s12 14 22 14" '+s+'/>',
+      DOWN:'<path d="M10 26c10 0 14 14 22 14s12-14 22-14" '+s+'/>'
     }[k];
-    return '<svg width="24" height="24" viewBox="0 0 24 24">' + g + '</svg>';
+    return '<svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">' + g + '</svg>';
   }
   function html(d){
     var tiers = d.tiers.slice(0, 3).map(function(x, i){
