@@ -201,5 +201,11 @@
     return true;
   }
   /* 상세 내용은 스크롤해야 늦게 불러와지므로, 나타날 때까지 최대 10분 기다린다 */
-  if(!mount()){ var n = 0, iv = setInterval(function(){ if(mount() || ++n > 6000) clearInterval(iv); }, 100); }
+  if(!mount()){
+    /* 상세 내용이 들어오는 바로 그 순간(화면에 그리기 전)에 붙도록 DOM 변화를 지켜봄 + 예비로 주기 확인 */
+    var mo = null, n = 0, iv;
+    var done = function(){ if(mo) mo.disconnect(); clearInterval(iv); };
+    try{ mo = new MutationObserver(function(){ if(document.querySelector("#pdp-d > .o3in") && mount()) done(); }); mo.observe(document.documentElement, { childList:true, subtree:true }); }catch(e){}
+    iv = setInterval(function(){ if(mount()) done(); else if(++n > 3000) done(); }, 200);
+  }
 })();
