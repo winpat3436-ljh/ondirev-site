@@ -91,6 +91,15 @@
   + '.odpn .hero .t1{left:4px;top:150px}.odpn .hero .t1::after{left:100%;top:60%;width:34px;margin-left:6px}'
   + '.odpn .hero .t2{right:4px;bottom:44px;text-align:right}.odpn .hero .t2::after{right:100%;top:60%;width:30px;margin-right:6px}'
   + '.odpn .hero .ft{display:flex;justify-content:space-between;font-size:9px;letter-spacing:.18em;color:#4A5D73;font-weight:600;margin-top:4px}'
+  + '@media (min-width:768px){'
+  + '.odpn .brand{padding:80px 0 36px}.odpn .brand .lg{font-size:50px;letter-spacing:.3em}.odpn .brand h2{font-size:30px;margin:16px 0 8px}.odpn .brand p{font-size:15px}'
+  + '.odpn .dirs{gap:12px}.odpn .dirs>div{grid-template-columns:72px minmax(0,1fr) auto;gap:24px;padding:26px 34px;min-height:120px;border-radius:18px}'
+  + '.odpn .dirs svg{width:60px!important;height:60px!important}'
+  + '.odpn .dirs b{font-size:19px;letter-spacing:.1em}.odpn .dirs strong{font-size:26px;margin-top:4px;letter-spacing:-.02em}.odpn .dirs span{font-size:15px;margin-top:6px}.odpn .dirs em{font-size:12px;letter-spacing:.16em}'
+  + '.odpn .dirs .on{grid-template-columns:72px minmax(0,1fr) 340px;padding:0 0 0 34px;min-height:190px}'
+  + '.odpn .dirs .on b i{font-size:12px;padding:3px 8px;vertical-align:3px}'
+  + '.odpn .dirs .on .ph{background:url(' + IMG + 'label_pc.webp) center/cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.18) 18%,rgba(0,0,0,.5) 36%,rgba(0,0,0,.85) 58%,#000 76%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.18) 18%,rgba(0,0,0,.5) 36%,rgba(0,0,0,.85) 58%,#000 76%)}'
+  + '}'
   + '@media (min-width:768px){.odpn{padding-top:30px}.odpn .hero .stage{height:380px}.odpn .hero .stage .bt{height:340px}.odpn .hero .stage img{height:330px!important}}'
   + '@media (prefers-reduced-motion:reduce){.odpn .rv{opacity:1;transform:none;transition:none}.odpn *{animation:none!important}.odpn .hero h2 span{clip-path:none}}';
 
@@ -169,14 +178,18 @@
     requestAnimationFrame(f);
   }
   var tries = 0;
+  function ready(){ return document.querySelectorAll(".odqa .odqa-t").length > 1 && /\d%\s*[\d,]+\s*원/.test(((document.querySelector(".odpx") || {}).innerText || "").replace(/\s+/g, " ")); }
+  function refresh(box){ var seen = [].map.call(box.querySelectorAll(".rv"), function(x){ return x.classList.contains("in"); }); box.innerHTML = html(read()); [].forEach.call(box.querySelectorAll(".rv"), function(x, i){ if(seen[i]) x.classList.add("in"); else if(box.__io) box.__io.observe(x); }); }
   function mount(){
     var anchor = document.querySelector("#pdp-d > .o3in"); if(!anchor) return false;
     /* 가격·수량 칸이 아직 안 그려졌으면 최대 6초까지 기다렸다가 읽는다 (먼저 그리면 1개 가격만 보임) */
-    if(++tries < 24 && (!document.querySelector(".odqa .odqa-t") || !/\d%\s*[\d,]+\s*원/.test(((document.querySelector(".odpx") || {}).innerText || "").replace(/\s+/g, " ")))) return false;
     if(document.querySelector(".odpn")) return true;
     var st = document.createElement("style"); st.id = "odpn-css"; st.textContent = css; document.head.appendChild(st);
     var box = document.createElement("section"); box.className = "odpn"; box.setAttribute("aria-label", "공식몰 혜택과 IN 세럼 소개");
     box.innerHTML = html(read()); anchor.parentNode.insertBefore(box, anchor);
+    try{ document.documentElement.classList.remove("odpn-wait"); }catch(e){}
+    /* 가격·수량 칸이 나중에 그려지면 그 값으로 한 번 다시 그림 (먼저 보여주고 값만 맞춤) */
+    if(!ready()){ var k = 0, iv2 = setInterval(function(){ if(ready() || ++k > 120){ clearInterval(iv2); if(ready()) refresh(box); } }, 100); }
     box.addEventListener("click", function(e){
       var b = e.target.closest("[data-t]"); if(b){ var tabs = document.querySelectorAll(".odqa .odqa-t"), t = tabs[+b.getAttribute("data-t")]; if(t){ t.click(); var buy = document.querySelector(".odqa") ; if(buy) buy.scrollIntoView({ behavior:"smooth", block:"center" }); } return; }
       if(e.target.closest("[data-go=review]")){ var rv = document.getElementById("first_review") || document.querySelector("#prod_detail_review"); if(rv) rv.scrollIntoView({ behavior:"smooth", block:"start" }); }
@@ -184,8 +197,9 @@
     var els = box.querySelectorAll(".rv");
     var io = "IntersectionObserver" in window ? new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add("in"); var c = x.target.querySelector("[data-cnt]"); if(c && !c.__d){ c.__d = 1; countUp(c); } io.unobserve(x.target); } }); }, { rootMargin:"0px 0px -12% 0px" }) : null;
     [].forEach.call(els, function(el){ if(io) io.observe(el); else el.classList.add("in"); });
+    box.__io = io;
     return true;
   }
   /* 상세 내용은 스크롤해야 늦게 불러와지므로, 나타날 때까지 최대 10분 기다린다 */
-  if(!mount()){ var n = 0, iv = setInterval(function(){ if(mount() || ++n > 2400) clearInterval(iv); }, 250); }
+  if(!mount()){ var n = 0, iv = setInterval(function(){ if(mount() || ++n > 6000) clearInterval(iv); }, 100); }
 })();

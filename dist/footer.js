@@ -23,6 +23,8 @@
   var q = /[?&]odtest=([a-z0-9]+)/i.exec(location.search), on = false;
   try{ if(q) sessionStorage.setItem("od_pn", q[1] === "0" ? "0" : "1"); on = sessionStorage.getItem("od_pn") !== "0"; }catch(e){ on = !(q && q[1] === "0"); }
   if(!on) return;
+  /* 기존 상세 이미지가 새 구간보다 먼저 보이지 않게, 새 구간이 붙을 때까지 잠깐 가려 둠 (최대 3초) */
+  try{ var h = document.documentElement; h.classList.add("odpn-wait"); var w = document.createElement("style"); w.textContent = "html.odpn-wait #pdp-d{visibility:hidden}"; (document.head || h).appendChild(w); setTimeout(function(){ h.classList.remove("odpn-wait"); }, 3000); }catch(e){}
   var s = document.createElement("script"); s.async = true;
   s.src = "https://winpat3436-ljh.github.io/ondirev-site/dist/pdpnew.js?v=" + Math.floor(Date.now() / 60000);
   (document.head || document.documentElement).appendChild(s);
