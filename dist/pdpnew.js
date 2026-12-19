@@ -92,6 +92,25 @@
   + '.odpn .hero .t2{right:4px;bottom:44px;text-align:right}.odpn .hero .t2::after{right:100%;top:60%;width:30px;margin-right:6px}'
   + '.odpn .hero .ft{display:flex;justify-content:space-between;font-size:9px;letter-spacing:.18em;color:#4A5D73;font-weight:600;margin-top:4px}'
   + '@media (min-width:768px){'
+  + '.odpn .hero{margin-top:70px;padding:72px 48px 30px;border-radius:24px}'
+  + '.odpn .hero .eb{font-size:13px;letter-spacing:.32em}'
+  + '.odpn .hero h2{font-size:54px;margin-top:18px;letter-spacing:-.03em;line-height:1.18}.odpn .hero h2 span{margin-top:10px;padding:2px 22px 6px}'
+  + '.odpn .hero p{font-size:18px;margin-top:24px;line-height:1.7}.odpn .hero .key{font-size:28px;margin-top:14px}'
+  + '.odpn .hero .stage{max-width:600px;height:500px;margin:24px auto 0}'
+  + '.odpn .hero .stage .bt{width:220px;height:460px}.odpn .hero .stage img{height:440px!important}'
+  + '.odpn .hero .badge{right:10px;top:20px;width:136px;height:136px}.odpn .hero .badge small{font-size:11px}.odpn .hero .badge b{font-size:30px}.odpn .hero .badge em{font-size:13px}'
+  + '.odpn .hero .tag{font-size:17px}.odpn .hero .tag small{font-size:11.5px;margin-bottom:5px}'
+  + '.odpn .hero .t1{left:10px;top:250px}.odpn .hero .t1::after{width:70px;margin-left:12px}'
+  + '.odpn .hero .t2{right:10px;bottom:90px}.odpn .hero .t2::after{width:70px;margin-right:12px}'
+  + '.odpn .hero .ft{font-size:11.5px;margin-top:18px}'
+  + '.odpn .hero .eb,.odpn .hero h2,.odpn .hero p,.odpn .hero .key,.odpn .hero .stage .bt,.odpn .hero .badge,.odpn .hero .tag,.odpn .hero .ft{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)}'
+  + '.odpn .hero .t1{transform:translateX(-26px)}.odpn .hero .t2{transform:translateX(26px)}.odpn .hero .badge{transform:scale(.7)}'
+  + '.odpn .hero.in .eb,.odpn .hero.in h2,.odpn .hero.in p,.odpn .hero.in .key,.odpn .hero.in .stage .bt,.odpn .hero.in .badge,.odpn .hero.in .tag,.odpn .hero.in .ft{opacity:1;transform:none}'
+  + '.odpn .hero.in h2{transition-delay:.12s}.odpn .hero.in p{transition-delay:.3s}.odpn .hero.in .key{transition-delay:.42s}.odpn .hero.in .stage .bt{transition-delay:.55s}.odpn .hero.in .badge{transition-delay:.85s}.odpn .hero.in .t1{transition-delay:1s}.odpn .hero.in .t2{transition-delay:1.15s}.odpn .hero.in .ft{transition-delay:1.3s}'
+  + '.odpn .hero.in .tag::after{animation:odpnLine .8s ease 1.3s both}'
+  + '@keyframes odpnLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}.odpn .hero .t1::after{transform-origin:left}.odpn .hero .t2::after{transform-origin:right}'
+  + '}'
+  + '@media (min-width:768px){'
   + '.odpn .brand{padding:80px 0 36px}.odpn .brand .lg{font-size:50px;letter-spacing:.3em}.odpn .brand h2{font-size:30px;margin:16px 0 8px}.odpn .brand p{font-size:15px}'
   + '.odpn .dirs{gap:12px}.odpn .dirs>div{grid-template-columns:72px minmax(0,1fr) auto;gap:24px;padding:26px 34px;min-height:120px;border-radius:18px}'
   + '.odpn .dirs svg{width:60px!important;height:60px!important}'
@@ -101,7 +120,7 @@
   + '.odpn .dirs .on .ph{background:url(' + IMG + 'label_pc.webp) center/cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.18) 18%,rgba(0,0,0,.5) 36%,rgba(0,0,0,.85) 58%,#000 76%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.18) 18%,rgba(0,0,0,.5) 36%,rgba(0,0,0,.85) 58%,#000 76%)}'
   + '}'
   + '@media (min-width:768px){.odpn{padding-top:30px}.odpn .hero .stage{height:380px}.odpn .hero .stage .bt{height:340px}.odpn .hero .stage img{height:330px!important}}'
-  + '@media (prefers-reduced-motion:reduce){.odpn .rv{opacity:1;transform:none;transition:none}.odpn *{animation:none!important}.odpn .hero h2 span{clip-path:none}}';
+  + '';
 
   function won(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
   function num(s){ var m = /([\d,]+)\s*원/.exec(s || ""); return m ? parseInt(m[1].replace(/,/g, ""), 10) : 0; }
@@ -166,14 +185,14 @@
     + '<div class="dirs">' + dirs + '</div>'
     + '<div class="hero rv"><div class="eb">[IN] RIPPLE ECTOINE SERUM</div><h2>세안 직후 당김<br><span>방향부터</span></h2>'
     +   '<p>수분이 밖으로 빠져나가기 쉬운 순간,<br>안으로 채우는 방향의 데일리 세럼</p><div class="key">엑토인 10,000ppm</div>'
-    +   '<div class="stage"><div class="bt"><img src="' + IMG + 'bottle.webp" alt="온디레브 IN 리플 엑토인 세럼 50ml" loading="lazy"></div>'
+    +   '<div class="stage"><div class="bt"><img src="' + IMG + 'bottle_hd.webp" alt="온디레브 IN 리플 엑토인 세럼 50ml" loading="lazy"></div>'
     +     '<div class="badge"><small>ECTOIN</small><b>10,000</b><em>ppm</em></div>'
     +     '<div class="tag t1"><small>DIRECTION</small>채우는 방향 [IN]</div><div class="tag t2"><small>TEXTURE</small>50ml 워터 세럼</div></div>'
     +   '<div class="ft"><span>SKIN SURFACE</span><span>DIRECTION · IN</span></div></div>';
   }
   function countUp(el){
     var to = +el.getAttribute("data-cnt"), from = Math.round(to * 1.35), t0 = 0;
-    if(!to || window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if(!to) return;
     function f(ts){ if(!t0) t0 = ts; var k = Math.min(1, (ts - t0) / 900), e = 1 - Math.pow(1 - k, 3); el.textContent = won(Math.round((from + (to - from) * e) / 100) * 100); if(k < 1) requestAnimationFrame(f); else el.textContent = won(to); }
     requestAnimationFrame(f);
   }
