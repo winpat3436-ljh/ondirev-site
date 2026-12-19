@@ -90,9 +90,16 @@ cat > dist/footer.js <<'JS'
   }
   /* 2) 스타일: 먼저 불러 둔 footer.css 바로 뒤에 최신본을 넣고, 다 불러오면 같은 내용인 예전 것은 꺼서 규칙이 두 벌로 계산되지 않게 함 */
   var old = document.querySelector('link[rel="stylesheet"][href*="ondirev-site/dist/footer.css"]');
+  /* Header Code 상단에서 이미 main.css를 바로 적용해 뒀으면(#od-main-css) 그것을 그대로 쓰고 다시 넣지 않음 → 같은 스타일을 두 번 계산하지 않음 (12/19) */
+  var hl = document.getElementById("od-main-css");
+  if(hl){
+    var offOld = function(){ try{ if(old) old.disabled = true; }catch(e){} };
+    if(hl.sheet) offOld(); else hl.addEventListener("load", offOld);
+  } else {
   var l = document.createElement("link"); l.rel = "stylesheet"; l.href = d + "main.css?v=" + v;
   l.onload = function(){ try{ if(old && l.sheet) old.disabled = true; }catch(e){} };
   if(old && old.parentNode) old.parentNode.insertBefore(l, old.nextSibling); else document.head.appendChild(l);
+  }
   /* 3) 본 코드 */
   var s = document.createElement("script"); s.src = d + "main.js?v=" + v; s.async = false; document.body.appendChild(s);
 })();
