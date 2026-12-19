@@ -170,7 +170,7 @@ window.__odAP=function(f){var k=0;function g(){if(k++)return;try{f()}catch(e){}}
       + 'html.odrl #first_review li:not(.odrl-op) .odrl-n{display:block;position:absolute;right:4px;bottom:4px;background:rgba(30,42,58,.72);color:#fff;font-size:10px;font-weight:600;line-height:1.4;border-radius:5px;padding:1px 5px;pointer-events:none}'
       + 'html.odrl #first_review .odrl-cl{display:none}'
       + 'html.odrl #first_review li.odrl-op .odrl-cl{display:block;margin:10px 0 0;border:0;background:none;padding:0;font-size:12px;font-weight:600;color:#4B86B4}'
-      + 'html.odrl #first_review ._review_wrap>ul.list_review_wrap:not(.odrf-list)>li:nth-child(n+4){display:none!important}'
+      + 'html.odrl #first_review ._review_wrap>ul.list_review_wrap:not(.odrf-list)>li:nth-of-type(n+4){display:none!important}'
       + '.odt2 .odt2-badge{position:fixed;left:10px;top:64px;z-index:99999;background:#1E2A3A;color:#fff;font-size:10px;padding:5px 8px;border-radius:999px;opacity:.85;pointer-events:none}';
     var st = document.createElement("style"); st.id = "odt2-css"; st.textContent = css; (document.head || R).appendChild(st);
     function tmv(){ var v = document.querySelector(".odt2-tmv"), ts = document.querySelector("header.odpx-on .odts"); if(!v || !ts) return; var u = ts.querySelectorAll(".odts-u b"), t = u.length >= 4 ? u[0].textContent + "일 " + u[1].textContent + ":" + u[2].textContent + ":" + u[3].textContent : (ts.querySelector(".odts-c") || ts).textContent.replace(/\s+/g, " ").trim(); if(v.textContent !== t) v.textContent = t; }

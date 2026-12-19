@@ -28,7 +28,7 @@ cat > dist/footer.js <<'JS'
   if(q ? q[1] !== "1" && q[1] !== "" && (q[1] === "0" || q[1] === "pdp2") : t2 === "1") return;
   document.documentElement.classList.add("odrl");
   var s = document.createElement("style"); s.id = "odrl-early";
-  s.textContent = "html.odrl #first_review ._review_wrap>ul.list_review_wrap:not(.odrf-list)>li:nth-child(n+4){display:none!important}";
+  s.textContent = "html.odrl #first_review ._review_wrap>ul.list_review_wrap:not(.odrf-list)>li:nth-of-type(n+4){display:none!important}";
   (document.head || document.documentElement).appendChild(s);
 }catch(e){} })();
 /* 상세 상단 새 시안 테스트: ?odtest=pdpnew 로 들어오면 그 창에서만 보임(다른 odtest 값이면 꺼짐). 실제 손님 화면에는 안 보임 (12/19) */
