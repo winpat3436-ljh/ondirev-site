@@ -16,20 +16,28 @@ cat > dist/footer.js <<'JS'
 /* 상세 리뷰 본문 접기(12/20): 3줄 넘는 리뷰에만 "더보기/접기" 버튼을 붙임. 화면에 보이는 리뷰만 확인하고, 목록이 바뀌면 다시 확인 */
 (function(){ try{
   if(location.pathname.indexOf("shop_view") < 0) return;
+  function mk(li){
+    var btn = document.createElement("button"); btn.type = "button"; btn.className = "odrv-more"; btn.textContent = "더보기"; btn.__li = li;
+    btn.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); var o = li.classList.toggle("odrv-open"); btn.textContent = o ? "접기" : "더보기"; });
+    return btn;
+  }
   function scan(){
     var lis = document.querySelectorAll("#first_review li.list_review_inner");
     for(var i = 0; i < lis.length; i++){
-      var li = lis[i]; if(li.__odrv || li.offsetParent === null) continue;
+      var li = lis[i]; if(li.offsetParent === null) continue;
       var b = li.querySelector("._review_body"); if(!b || !b.clientHeight) continue;
-      li.__odrv = 1;
-      /* 목록을 복사해 새로 만든 경우 예전 버튼·상태가 따라오므로 지우고 다시 판단 */
-      var old = li.querySelectorAll(".odrv-more"); for(var k = 0; k < old.length; k++) old[k].parentNode.removeChild(old[k]);
-      li.classList.remove("odrv-open", "odrv-short"); b.classList.remove("odrv-cut");
-      if(b.scrollHeight <= b.clientHeight + 4){ li.classList.add("odrv-short"); continue; }
-      b.classList.add("odrv-cut");
-      var btn = document.createElement("button"); btn.type = "button"; btn.className = "odrv-more"; btn.textContent = "더보기";
-      btn.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); var l = this.__li, o = l.classList.toggle("odrv-open"); this.textContent = o ? "접기" : "더보기"; });
-      btn.__li = li; b.parentNode.insertBefore(btn, b.nextSibling);
+      if(!li.__odrv){
+        li.__odrv = 1;
+        /* 목록을 복사해 새로 만든 경우 예전 버튼·상태가 따라오므로 지우고 다시 판단 */
+        var old = li.querySelectorAll(".odrv-more"); for(var k = 0; k < old.length; k++) old[k].parentNode.removeChild(old[k]);
+        li.classList.remove("odrv-open", "odrv-short"); b.classList.remove("odrv-cut");
+      }
+      if(li.classList.contains("odrv-open")) continue;
+      /* 화면 폭이 바뀌면 줄 수도 바뀌므로 매번 다시 판단 */
+      var btn = li.querySelector(".odrv-more"), long = b.scrollHeight > b.clientHeight + 4;
+      if(li.classList.contains("odrv-short")){ li.classList.remove("odrv-short"); long = b.scrollHeight > b.clientHeight + 4; }
+      if(long){ b.classList.add("odrv-cut"); if(!btn) b.parentNode.insertBefore(mk(li), b.nextSibling); }
+      else { li.classList.add("odrv-short"); b.classList.remove("odrv-cut"); if(btn) btn.parentNode.removeChild(btn); }
     }
   }
   var t = 0; function later(){ if(t) return; t = setTimeout(function(){ t = 0; scan(); }, 120); }
