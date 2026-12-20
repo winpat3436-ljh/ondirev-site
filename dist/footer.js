@@ -8,6 +8,9 @@
       var li = lis[i]; if(li.__odrv || li.offsetParent === null) continue;
       var b = li.querySelector("._review_body"); if(!b || !b.clientHeight) continue;
       li.__odrv = 1;
+      /* 목록을 복사해 새로 만든 경우 예전 버튼·상태가 따라오므로 지우고 다시 판단 */
+      var old = li.querySelectorAll(".odrv-more"); for(var k = 0; k < old.length; k++) old[k].parentNode.removeChild(old[k]);
+      li.classList.remove("odrv-open", "odrv-short"); b.classList.remove("odrv-cut");
       if(b.scrollHeight <= b.clientHeight + 4){ li.classList.add("odrv-short"); continue; }
       b.classList.add("odrv-cut");
       var btn = document.createElement("button"); btn.type = "button"; btn.className = "odrv-more"; btn.textContent = "더보기";
