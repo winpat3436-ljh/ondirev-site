@@ -83,7 +83,7 @@
   + '.odpn .hero p{font-size:13.5px;color:#2D3E52;line-height:1.65;margin:16px 0 0}'
   + '.odpn .hero .key{font-size:19px;font-weight:800;color:' + NV + ';margin-top:10px}'
   + '.odpn .hero .ph{position:relative;z-index:1;height:0;padding-bottom:81.5%}'
-  + '.odpn .hero .badge{position:absolute;left:69.6%;top:10.2%;width:24%;max-width:150px;aspect-ratio:1/1;border-radius:50%;border:1.5px solid rgba(255,255,255,.95);color:' + NV + ';display:flex;flex-direction:column;align-items:center;justify-content:center}'
+  + '.odpn .hero .badge{position:absolute;left:69.6%;top:10.2%;width:24%;max-width:150px;aspect-ratio:1/1;border-radius:50%;border:1.5px solid rgba(255,255,255,.95);background:transparent!important;padding:0;min-width:0;line-height:normal;white-space:normal;vertical-align:baseline;font-weight:400;text-align:center;color:' + NV + ';display:flex;flex-direction:column;align-items:center;justify-content:center}'
   + '.odpn .hero .badge small{font-size:8.5px;letter-spacing:.3em;font-weight:700;margin-right:-.3em}'
   + '.odpn .hero .badge b{font-size:21px;font-weight:800;line-height:1.08;letter-spacing:-.01em}'
   + '.odpn .hero .badge em{font-style:normal;font-size:9.5px;font-weight:600;letter-spacing:.18em;margin-right:-.18em}'
