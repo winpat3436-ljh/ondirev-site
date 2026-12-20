@@ -89,3 +89,16 @@
   /* 3) 본 코드 */
   var s = document.createElement("script"); s.src = d + "main.js?v=" + v; s.async = false; document.body.appendChild(s);
 })();
+
+/* Microsoft Clarity (방문 행동 분석·녹화). 페이지 로딩이 끝난 뒤에 불러와 첫 화면 속도에 영향 없음.
+   관리자 화면·편집 화면에서는 안 켜짐. 대표 기기 제외: 한 번 ?od_internal=1 로 들어가면 그 브라우저는 기록 안 함 (?od_internal=0 으로 해제) */
+(function(){try{
+  var L=location,P=L.pathname,S=L.search;
+  if(/^\/admin/.test(P)||/[?&]mode=/.test(S)||window.self!==window.top)return;
+  var m=S.match(/[?&]od_internal=([01])/);
+  if(m){try{m[1]==='1'?localStorage.setItem('od_internal','1'):localStorage.removeItem('od_internal')}catch(e){}}
+  try{if(localStorage.getItem('od_internal')==='1')return}catch(e){}
+  if(window.__odClarity)return;window.__odClarity=1;
+  var go=function(){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zvvkzhxt9d")};
+  if(document.readyState==='complete')setTimeout(go,0);else window.addEventListener('load',function(){setTimeout(go,0)},{once:true});
+}catch(e){}})();
