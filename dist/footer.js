@@ -1,4 +1,24 @@
 /* ONDIREV 로더 (Header Code 상단의 조기 예약 __odV·__odPre를 그대로 이어 씀): 3분마다 새 주소로 불러와서, 수정하면 몇 분 안에 반영됨 (?od_fresh=1 을 붙이면 그 브라우저는 항상 최신) */
+/* 상세 리뷰 본문 접기(12/20): 3줄 넘는 리뷰에만 "더보기/접기" 버튼을 붙임. 화면에 보이는 리뷰만 확인하고, 목록이 바뀌면 다시 확인 */
+(function(){ try{
+  if(location.pathname.indexOf("shop_view") < 0) return;
+  function scan(){
+    var lis = document.querySelectorAll("#first_review li.list_review_inner");
+    for(var i = 0; i < lis.length; i++){
+      var li = lis[i]; if(li.__odrv || li.offsetParent === null) continue;
+      var b = li.querySelector("._review_body"); if(!b || !b.clientHeight) continue;
+      li.__odrv = 1;
+      if(b.scrollHeight <= b.clientHeight + 4){ li.classList.add("odrv-short"); continue; }
+      b.classList.add("odrv-cut");
+      var btn = document.createElement("button"); btn.type = "button"; btn.className = "odrv-more"; btn.textContent = "더보기";
+      btn.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); var l = this.__li, o = l.classList.toggle("odrv-open"); this.textContent = o ? "접기" : "더보기"; });
+      btn.__li = li; b.parentNode.insertBefore(btn, b.nextSibling);
+    }
+  }
+  var t = 0; function later(){ if(t) return; t = setTimeout(function(){ t = 0; scan(); }, 120); }
+  var mo = new MutationObserver(later); mo.observe(document.documentElement, { childList:true, subtree:true });
+  setInterval(scan, 1500);
+}catch(e){} })();
 /* 상단 띠 배너 검은 배경·흰 글씨: 스타일 파일보다 먼저 넣어서 페이지 넘길 때 하늘색이 잠깐 보이는 깜빡임을 막음 (12/19) */
 (function(){ try{
   if(document.getElementById("odbar-early")) return;

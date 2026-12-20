@@ -13,6 +13,26 @@ cp "$T/footer.css" dist/main.css
 cp "$T/footer.css" dist/footer.css
 cat > dist/footer.js <<'JS'
 /* ONDIREV 로더 (Header Code 상단의 조기 예약 __odV·__odPre를 그대로 이어 씀): 3분마다 새 주소로 불러와서, 수정하면 몇 분 안에 반영됨 (?od_fresh=1 을 붙이면 그 브라우저는 항상 최신) */
+/* 상세 리뷰 본문 접기(12/20): 3줄 넘는 리뷰에만 "더보기/접기" 버튼을 붙임. 화면에 보이는 리뷰만 확인하고, 목록이 바뀌면 다시 확인 */
+(function(){ try{
+  if(location.pathname.indexOf("shop_view") < 0) return;
+  function scan(){
+    var lis = document.querySelectorAll("#first_review li.list_review_inner");
+    for(var i = 0; i < lis.length; i++){
+      var li = lis[i]; if(li.__odrv || li.offsetParent === null) continue;
+      var b = li.querySelector("._review_body"); if(!b || !b.clientHeight) continue;
+      li.__odrv = 1;
+      if(b.scrollHeight <= b.clientHeight + 4){ li.classList.add("odrv-short"); continue; }
+      b.classList.add("odrv-cut");
+      var btn = document.createElement("button"); btn.type = "button"; btn.className = "odrv-more"; btn.textContent = "더보기";
+      btn.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); var l = this.__li, o = l.classList.toggle("odrv-open"); this.textContent = o ? "접기" : "더보기"; });
+      btn.__li = li; b.parentNode.insertBefore(btn, b.nextSibling);
+    }
+  }
+  var t = 0; function later(){ if(t) return; t = setTimeout(function(){ t = 0; scan(); }, 120); }
+  var mo = new MutationObserver(later); mo.observe(document.documentElement, { childList:true, subtree:true });
+  setInterval(scan, 1500);
+}catch(e){} })();
 /* 상단 띠 배너 검은 배경·흰 글씨: 스타일 파일보다 먼저 넣어서 페이지 넘길 때 하늘색이 잠깐 보이는 깜빡임을 막음 (12/19) */
 (function(){ try{
   if(document.getElementById("odbar-early")) return;
@@ -103,6 +123,19 @@ cat > dist/footer.js <<'JS'
   /* 3) 본 코드 */
   var s = document.createElement("script"); s.src = d + "main.js?v=" + v; s.async = false; document.body.appendChild(s);
 })();
+
+/* Microsoft Clarity (방문 행동 분석·녹화). 페이지 로딩이 끝난 뒤에 불러와 첫 화면 속도에 영향 없음.
+   관리자 화면·편집 화면에서는 안 켜짐. 대표 기기 제외: 한 번 ?od_internal=1 로 들어가면 그 브라우저는 기록 안 함 (?od_internal=0 으로 해제) */
+(function(){try{
+  var L=location,P=L.pathname,S=L.search;
+  if(/^\/admin/.test(P)||/[?&]mode=/.test(S)||window.self!==window.top)return;
+  var m=S.match(/[?&]od_internal=([01])/);
+  if(m){try{m[1]==='1'?localStorage.setItem('od_internal','1'):localStorage.removeItem('od_internal')}catch(e){}}
+  try{if(localStorage.getItem('od_internal')==='1')return}catch(e){}
+  if(window.__odClarity)return;window.__odClarity=1;
+  var go=function(){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zvvkzhxt9d")};
+  if(document.readyState==='complete')setTimeout(go,0);else window.addEventListener('load',function(){setTimeout(go,0)},{once:true});
+}catch(e){}})();
 JS
 rm -rf "$T"
 echo built
