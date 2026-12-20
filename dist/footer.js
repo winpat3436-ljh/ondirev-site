@@ -1,4 +1,12 @@
 /* ONDIREV 로더 (Header Code 상단의 조기 예약 __odV·__odPre를 그대로 이어 씀): 3분마다 새 주소로 불러와서, 수정하면 몇 분 안에 반영됨 (?od_fresh=1 을 붙이면 그 브라우저는 항상 최신) */
+/* 홈 크리스마스 메인 비주얼(12/21): 12/26 0시(한국 시간)부터 연말 프로모션 원래 사진·문구로 자동 복귀. 12/31 이후는 기존 프로모션 종료 처리(data-odp)가 맡음 */
+(function(){ try{
+  var now = Date.now(), FROM = Date.UTC(2026, 11, 25, 15, 0, 0), TO = Date.UTC(2026, 11, 31, 15, 0, 0);
+  if(now < FROM || now >= TO) return;
+  function swap(){ var els = document.querySelectorAll("[data-odx]"); for(var i = 0; i < els.length; i++){ els[i].innerHTML = els[i].getAttribute("data-odx"); els[i].removeAttribute("data-odx"); } return els.length; }
+  var n = 0, iv = setInterval(function(){ swap(); if(++n > 100) clearInterval(iv); }, 100);
+  try{ new MutationObserver(function(){ if(document.querySelector("[data-odx]")) swap(); }).observe(document.documentElement, { childList:true, subtree:true }); }catch(e){}
+}catch(e){} })();
 /* 상세 리뷰 본문 접기(12/20): 3줄 넘는 리뷰에만 "더보기/접기" 버튼을 붙임. 화면에 보이는 리뷰만 확인하고, 목록이 바뀌면 다시 확인 */
 (function(){ try{
   if(location.pathname.indexOf("shop_view") < 0) return;
