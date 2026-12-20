@@ -24,6 +24,7 @@ cat > dist/footer.js <<'JS'
   function scan(){
     var lis = document.querySelectorAll("#first_review li.list_review_inner");
     for(var i = 0; i < lis.length; i++){
+      if(window.innerWidth < 768 || document.documentElement.classList.contains("odrl")) return;
       var li = lis[i]; if(li.offsetParent === null) continue;
       var b = li.querySelector("._review_body"); if(!b || !b.clientHeight) continue;
       if(!li.__odrv){
