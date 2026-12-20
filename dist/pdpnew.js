@@ -173,13 +173,7 @@
     +   '<div><i>' + ICON.cpn + '</i><b>2,000원<br>할인쿠폰</b><small>카카오 채널 추가</small></div>'
     +   '<div><i>' + ICON.sh + '</i><b>공식몰<br>정품</b><small>온디레브 직접 발송</small></div>'
     + '</div></div>'
-    + '<div class="pro rv d1"><div class="rib" aria-hidden="true"></div><div class="sh"></div>'
-    +   '<div class="eb">Year-end Promotion</div><h3>연말 프로모션</h3><div class="until">' + d.until + '</div>'
-    +   '<div class="pr"><span class="pct">' + d.pct + '%</span><span class="now"><span data-cnt="' + d.now + '">' + won(d.now) + '</span><small>원</small></span></div>'
-    +   '<div class="was">' + won(d.was) + '원</div>'
-    +   '<div class="tiers">' + tiers + '</div>'
-    +   '<div class="fn">할인율은 정상가 ' + won(d.was) + '원 기준 · 누르면 수량이 선택돼요</div>'
-    + '</div>'
+    /* 연말 프로모션 카드는 12/20 대표 요청으로 뺌 */
     + (d.rate ? '<div class="rate rv d2" data-go="review"><div class="sc"><small>리뷰 평점</small><b>' + d.rate + '</b><div class="st">★★★★★</div></div><div class="tx">리뷰 <b>' + d.cnt + '개</b>의 평균 평점이에요.<br><u>리뷰 보러 가기 ›</u></div></div>' : '')
     + '<div class="brand rv"><div class="lg">ONDIREV</div><h2>피부 하루를, 방향으로.</h2><p>Focus on the Right Direction</p></div>'
     + '<div class="dirs">' + dirs + '</div>'
