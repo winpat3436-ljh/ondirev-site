@@ -81,6 +81,7 @@
   + '.odpn .hero h2 span{display:inline-block;margin-top:8px;background:' + NV + ';color:#fff;padding:2px 14px 5px;clip-path:inset(0 100% 0 0);transition:clip-path .9s cubic-bezier(.6,0,.2,1) .45s}'
   + '.odpn .hero.in h2 span{clip-path:inset(0 0 0 0)}'
   + '.odpn .hero p{font-size:13.5px;color:#2D3E52;line-height:1.65;margin:16px 0 0}'
+  + '.odpn .hero p b{color:' + NV + ';font-weight:800}.odpn .hero p b.s{color:#4B86B4}'
   + '.odpn .hero .key{font-size:19px;font-weight:800;color:' + NV + ';margin-top:10px}'
   + '.odpn .hero .ph{position:relative;z-index:1;height:0;padding-bottom:81.5%}'
   + '.odpn .hero .badge{position:absolute;left:69.6%;top:10.2%;width:24%;max-width:150px;aspect-ratio:1/1;border-radius:50%;border:1.5px solid rgba(255,255,255,.95);background:transparent!important;padding:0;min-width:0;line-height:normal;white-space:normal;vertical-align:baseline;font-weight:400;text-align:center;color:' + NV + ';display:flex;flex-direction:column;align-items:center;justify-content:center}'
@@ -174,7 +175,7 @@
     + '<div class="brand rv"><div class="lg">ONDIREV</div><h2>피부 하루를, 방향으로.</h2><p>Focus on the Right Direction</p></div>'
     + '<div class="dirs">' + dirs + '</div>'
     + '<div class="hero rv' + (window.__odpnHL ? ' ld' : '') + '"><div class="tx"><div class="eb">[IN] RIPPLE ECTOINE SERUM</div><h2>세안 직후 당김<br><span>방향부터</span></h2>'
-    +   '<p>수분이 밖으로 빠져나가기 쉬운 순간,<br>안으로 채우는 방향의 데일리 세럼</p></div>'
+    +   '<p><b class="s">속건조</b> 고민엔, 채우는 <b>방향 [IN]</b><br>세안 직후 빠져나가기 쉬운 수분을 안으로</p></div>'
     +   '<div class="ph" role="img" aria-label="온디레브 IN 리플 엑토인 세럼 50ml"><div class="badge"><small>ECTOIN</small><b>10,000</b><em>ppm</em></div>'
     +     '<div class="tag t1"><small>DIRECTION</small>채우는 방향 [IN]</div><div class="tag t2"><small>TEXTURE</small>50ml 워터 세럼</div>'
     +     '<div class="ft"><span>SKIN SURFACE</span><span>DIRECTION · IN</span></div></div></div>';
