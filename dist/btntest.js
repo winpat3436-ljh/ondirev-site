@@ -9,7 +9,7 @@
   /* 헤더: 검색, 사람 아이콘(로그인) */
   + "html.odbt #w2026082163cf823955f2c,html.odbt #w20260820cf9761e7fe878,html.odbt #w202610217ef5b1910e48f{display:none!important}"
   /* 위쪽 찜·공유 */
-  + "html.odbt .odlk-wrap .odlk-sha{display:none!important}"
+  + "html.odbt .odlk-wrap .odlk-share{display:none!important}"
   /* 시험 카드: 카드는 두고 '자세히' 링크만 */
   + "html.odbt a.odm-strip{pointer-events:none!important}html.odbt a.odm-strip .h span{display:none!important}"
   /* 시험 수치 카드 (12/22 N안): 패키지 그림 3개 + 항목명 + 검은 숫자. 원래 내용은 숨기고 같은 숫자로 새로 그림 */
