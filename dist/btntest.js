@@ -55,6 +55,9 @@
   var st = document.createElement("style"); st.id = "odbt-css"; st.textContent = css;
   (document.head || H).appendChild(st);
 
+  /* 헤더 아이콘 되돌림(12/22): 휴대폰에 저장된 옛 footer.js가 아이콘을 숨기는 규칙을 남겨둔 경우 그 부분만 지움 */
+  try{ var ew = document.getElementById("odbt-early"); if(ew){ var tx = ew.textContent.replace(/html\.odbt #w2026082163cf823955f2c,html\.odbt #w20260820cf9761e7fe878,html\.odbt #w202610217ef5b1910e48f,/g, ""); if(tx !== ew.textContent) ew.textContent = tx; } }catch(e){}
+
   function mobile(){ return window.innerWidth <= 767; }
 
   /* 구매하기 아래: 카카오 1초 구매 + 배송·교환 두 줄 */
