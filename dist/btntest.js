@@ -9,14 +9,14 @@
   /* 헤더: 검색, 사람 아이콘(로그인) */
   + "html.odbt #w2026082163cf823955f2c,html.odbt #w20260820cf9761e7fe878,html.odbt #w202610217ef5b1910e48f{display:none!important}"
   /* 위쪽 찜·공유 */
-  + "html.odbt .odlk-wrap{display:none!important}"
+  + "html.odbt .odlk-wrap .odlk-sha{display:none!important}"
   /* 시험 카드: 카드는 두고 '자세히' 링크만 */
   + "html.odbt a.odm-strip{pointer-events:none!important}html.odbt a.odm-strip .h span{display:none!important}"
   /* 시험 수치 카드 (12/22 N안): 패키지 그림 3개 + 항목명 + 검은 숫자. 원래 내용은 숨기고 같은 숫자로 새로 그림 */
   + "html.odbt a.odm-strip.odbt-pc-on{display:block!important;background:#fff!important;border:1px solid #DCE6F0!important;border-radius:18px!important;padding:16px 12px 14px!important;box-shadow:none!important}"
   + "html.odbt a.odm-strip.odbt-pc-on>*:not(.odbt-pc){display:none!important}"
-  + "html.odbt .odbt-pc .h{display:block!important;text-align:center;font-size:12.5px;font-weight:700;line-height:1.4;color:#4B86B4;-webkit-text-fill-color:#4B86B4;white-space:nowrap}"
-  + "html.odbt .odbt-pc .h small{font-size:10.5px;font-weight:500;color:#8A97A8;-webkit-text-fill-color:#8A97A8;margin-left:4px}"
+  + "html.odbt .odbt-pc .h{display:block!important;text-align:center;font-size:13.5px;font-weight:700;line-height:1.4;color:#4B86B4;-webkit-text-fill-color:#4B86B4;white-space:nowrap}"
+  + "html.odbt .odbt-pc .h small{display:block;font-size:10.5px;font-weight:500;color:#8A97A8;-webkit-text-fill-color:#8A97A8;margin-top:1px}"
   + "html.odbt .odbt-pc .g{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px;text-align:center}"
   + "html.odbt .odbt-pc .g>div{display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;min-width:0!important;border:0!important;padding:0!important;margin:0!important;background:none!important}"
   + "html.odbt .odbt-pc .g>div::before,html.odbt .odbt-pc .g>div::after{content:none!important;display:none!important}"
@@ -42,8 +42,10 @@
   + "html.odbt #first_qna,html.odbt ._sns_link{display:none!important}"
   /* 하단 고정바: 장바구니 빼고 구매하기만 */
   + "html.odbt .od-buybar .od-cart{display:none!important}"
+  /* 고정바는 중간 구매하기 버튼을 지나간 뒤부터 계속 보임 */
+  + "html.odbt .od-buybar{transform:translateY(110%)!important;transition:transform .2s!important}html.odbt.odbt-past .od-buybar{transform:none!important}"
   /* 고정바가 보일 땐 채팅 버튼을 바 위로 */
-  + "html.odbt.odbt-bar #od-kakao{bottom:calc(84px + env(safe-area-inset-bottom))!important}"
+  + "html.odbt.odbt-past #od-kakao{bottom:calc(84px + env(safe-area-inset-bottom))!important}"
   /* 새로 넣는 것 */
   + "html.odbt .odbt-k{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;margin:8px 0 0;border-radius:12px;background:#FEE500;color:#191919!important;-webkit-text-fill-color:#191919;font-size:14px;font-weight:700;text-decoration:none!important;font-family:inherit}"
   + "html.odbt .odbt-k svg{width:16px;height:16px;flex:none}"
@@ -123,7 +125,7 @@
     var I2 = '<svg viewBox="0 0 40 40"><path d="M17 5C17 5 7.5 16.5 7.5 23.5a9.5 9.5 0 0 0 17.2 5.6"/><path d="M17 5c0 0 5.2 6.3 7.8 12"/><path d="M12 25.5a5 5 0 0 0 3.5 4"/><circle cx="28" cy="25" r="6.5"/><path d="M28 21.5V25l2.4 1.6"/></svg>';
     var I3 = '<svg viewBox="0 0 40 40"><path d="M7 31C9 17 20 9 34 9c-1 14-11 22.5-27 22Z"/><path d="M7 31C14 24 20 19 28 14"/></svg>';
     var d = document.createElement("div"); d.className = "odbt-pc";
-    d.innerHTML = '<div class="h">1회 사용 직후 · 한국피부과학연구원<small>개인차 있음</small></div>'
+    d.innerHTML = '<div class="h">사용 효과<small>1회 사용 직후 측정 · 한국피부과학연구원 · 개인차 있음</small></div>'
       + '<div class="g"><div>' + I1 + '<span>수분 보습</span><b>' + v(0) + '</b></div>'
       + '<div>' + I2 + '<span>수분 증발 감소</span><b>' + v(1) + '</b></div>'
       + '<div>' + I3 + '<span>피부 저자극</span><b>' + v(2) + '</b></div></div>';
@@ -132,9 +134,11 @@
   }
 
   function bar(){
-    var b = document.querySelector(".od-buybar");
-    H.classList.toggle("odbt-bar", !!(b && b.classList.contains("is-on")));
+    var m = document.querySelector(".od-mbtns");
+    var past = !!(m && m.getBoundingClientRect().bottom < 0);
+    if(H.classList.contains("odbt-past") !== past) H.classList.toggle("odbt-past", past);
   }
+  window.addEventListener("scroll", function(){ if(mobile()) try{ bar(); }catch(e){} }, {passive:true});
 
   function run(){
     if(!mobile()) return;
