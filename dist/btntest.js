@@ -124,7 +124,7 @@
     var I2 = '<svg viewBox="0 0 40 40"><path d="M17 5C17 5 7.5 16.5 7.5 23.5a9.5 9.5 0 0 0 17.2 5.6"/><path d="M17 5c0 0 5.2 6.3 7.8 12"/><path d="M12 25.5a5 5 0 0 0 3.5 4"/><circle cx="28" cy="25" r="6.5"/><path d="M28 21.5V25l2.4 1.6"/></svg>';
     var I3 = '<svg viewBox="0 0 40 40"><path d="M7 31C9 17 20 9 34 9c-1 14-11 22.5-27 22Z"/><path d="M7 31C14 24 20 19 28 14"/></svg>';
     var d = document.createElement("div"); d.className = "odbt-pc";
-    d.innerHTML = '<div class="h">사용 효과<small>1회 사용 직후 측정 · 한국피부과학연구원 · 개인차 있음</small></div>'
+    d.innerHTML = '<div class="h">사용 효과</div>'
       + '<div class="g"><div>' + I1 + '<span>수분 보습</span><b>' + v(0) + '</b></div>'
       + '<div>' + I2 + '<span>수분 증발 감소</span><b>' + v(1) + '</b></div>'
       + '<div>' + I3 + '<span>피부 저자극</span><b>' + v(2) + '</b></div></div>';
