@@ -78,7 +78,7 @@
   /* 깜빡임 방지: btntest.js가 붙기 전에도 뺄 버튼은 처음부터 숨기고, 시험 카드는 새로 그려질 때까지 잠깐 가려 둠(최대 3초) */
   var h = document.documentElement; h.classList.add("odbt");
   try{ var w = document.createElement("style"); w.id = "odbt-early";
-    w.textContent = "@media (max-width:767px){html.odbt #w2026082163cf823955f2c,html.odbt #w20260820cf9761e7fe878,html.odbt #w202610217ef5b1910e48f,html.odbt .odlk-wrap .odlk-share,html.odbt .odpx .odt2-pc .kk,html.odbt .odt2-set .go,html.odbt .odt2-tr,html.odbt .od-mbtns .od-m-wish,html.odbt ul.odtab>li:nth-child(3),html.odbt #first_review .odrl-w,html.odbt #first_review a.m-special-btn,html.odbt #first_qna,html.odbt ._sns_link{display:none!important}html.odbt a.odm-strip:not(.odbt-pc-on){visibility:hidden}html.odbt.odbt-late a.odm-strip{visibility:visible}}";
+    w.textContent = "@media (max-width:767px){html.odbt .odlk-wrap .odlk-share,html.odbt .odpx .odt2-pc .kk,html.odbt .odt2-set .go,html.odbt .odt2-tr,html.odbt .od-mbtns .od-m-wish,html.odbt ul.odtab>li:nth-child(3),html.odbt #first_review .odrl-w,html.odbt #first_review a.m-special-btn,html.odbt #first_qna,html.odbt ._sns_link{display:none!important}html.odbt a.odm-strip:not(.odbt-pc-on){visibility:hidden}html.odbt.odbt-late a.odm-strip{visibility:visible}}";
     (document.head || h).appendChild(w); setTimeout(function(){ h.classList.add("odbt-late"); }, 3000); }catch(e){}
   var s = document.createElement("script"); s.async = true;
   s.src = "https://winpat3436-ljh.github.io/ondirev-site/dist/btntest.js?v=" + Math.floor(Date.now() / 60000);

@@ -7,7 +7,6 @@
   var css = ""
   + "@media (max-width:767px){"
   /* 헤더: 검색, 사람 아이콘(로그인) */
-  + "html.odbt #w2026082163cf823955f2c,html.odbt #w20260820cf9761e7fe878,html.odbt #w202610217ef5b1910e48f{display:none!important}"
   /* 위쪽 찜·공유 */
   + "html.odbt .odlk-wrap .odlk-share{display:none!important}"
   /* 시험 카드: 카드는 두고 '자세히' 링크만 */
