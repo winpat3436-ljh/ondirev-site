@@ -6,9 +6,10 @@
   H.classList.add("odbt");
   var css = ""
   + "@media (max-width:767px){"
-  /* 헤더: 검색, 사람 아이콘(로그인) */
   /* 위쪽 찜·공유 */
   + "html.odbt .odlk-wrap .odlk-share{display:none!important}"
+  /* 예전 '세트 구성가·수량 −/+' 구매 영역: 새 수량 버튼(odqa)이 붙기 전에는 아예 안 보이게. 5초 안에 안 붙으면 예전 것이라도 보이게 */
+  + "html.odbt:not(.odbt-noqa) .od-mbuy:not(.odqa-on){display:none!important}"
   /* 시험 카드: 카드는 두고 '자세히' 링크만 */
   + "html.odbt a.odm-strip{pointer-events:none!important}html.odbt a.odm-strip .h span{display:none!important}"
   /* 시험 수치 카드 (12/22 N안): 패키지 그림 3개 + 항목명 + 검은 숫자. 원래 내용은 숨기고 같은 숫자로 새로 그림 */
@@ -149,8 +150,15 @@
   }
   window.addEventListener("scroll", function(){ if(mobile()) try{ bar(); }catch(e){} }, {passive:true});
 
+  var T0 = Date.now();
+  function qaGuard(){
+    if(H.classList.contains("odbt-noqa")) return;
+    if(Date.now() - T0 > 5000 && document.querySelector(".od-mbuy") && !document.querySelector(".od-mbuy.odqa-on")) H.classList.add("odbt-noqa");
+  }
+
   function run(){
     if(!mobile()) return;
+    try{ qaGuard(); }catch(e){}
     try{ addBuyExtras(); }catch(e){}
     try{ buyLabel(); }catch(e){}
     try{ detail(); }catch(e){}
