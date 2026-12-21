@@ -73,7 +73,7 @@
     if(b.textContent !== want) b.textContent = want;
   }
 
-  /* 리뷰 페이지 버튼 → '리뷰 더 보기' 하나 */
+  /* 리뷰 페이지 버튼 → '다음 리뷰 보기' 하나 */
   function reviewMore(){
     var pg = document.querySelector("#first_review .odv2-pager");
     if(!pg) return;
@@ -81,7 +81,7 @@
     var cur = pg.querySelector("button.on"), nx = null;
     if(cur){ var n = +cur.getAttribute("data-odpg") + 1; nx = pg.querySelector('button[data-odpg="' + n + '"]'); }
     if(!mb){
-      mb = document.createElement("button"); mb.type = "button"; mb.className = "odbt-more"; mb.textContent = "리뷰 더 보기";
+      mb = document.createElement("button"); mb.type = "button"; mb.className = "odbt-more"; mb.textContent = "다음 리뷰 보기";
       mb.addEventListener("click", function(){
         var p = document.querySelector("#first_review .odv2-pager"), c = p && p.querySelector("button.on");
         if(!c) return;
@@ -94,22 +94,10 @@
     if(mb.style.display !== d) mb.style.display = d;
   }
 
-  /* 상세: 방향 찾기 링크 숨김, 마지막 NEXT → 수량 선택으로 */
+  /* 상세: 방향 찾기 링크 숨김 (마지막 NEXT는 이미 아래 구매 카드로 이어져서 그대로 둠) */
   function detail(){
     var dc = document.querySelector('#pdp-d a[href="/directioncheck"]');
     if(dc){ var sec = dc.parentElement; (sec && sec.tagName === "SECTION" && sec.children.length === 1 ? sec : dc).classList.add("odbt-hide"); }
-    var n8 = document.querySelector('#pdp-d a[href="#dx-08"]');
-    if(n8 && !n8.getAttribute("data-odbt")){
-      n8.setAttribute("data-odbt", "1");
-      var b = n8.querySelector("b"), s = n8.querySelector("span");
-      if(b) b.textContent = "지금 수량 고르고 구매하기";
-      if(s) s.textContent = "BUY";
-      n8.addEventListener("click", function(e){
-        var q = document.querySelector(".od-mbuy"); if(!q) return;
-        e.preventDefault(); e.stopPropagation();
-        q.scrollIntoView({block:"center"});
-      }, true);
-    }
   }
 
   function bar(){
