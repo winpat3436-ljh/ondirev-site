@@ -36,7 +36,7 @@
   /* 포토·평점 필터: 탭 위치 계산이 '포토 리뷰만 보기' 글자를 기준으로 하므로 display:none 대신 화면에서만 숨김 */
   + "html.odbt #first_review .review_top{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;pointer-events:none!important}"
   /* 상세 속 방향 찾기 링크 */
-  + "html.odbt #pdp-d .odbt-hide{display:none!important}"
+  + "html.odbt #pdp-d .odbt-hide,html.odbt #pdp-d a[href='/directioncheck'],html.odbt #pdp-d section:has(> a[href='/directioncheck']:only-child){display:none!important}"
   /* 아래쪽 상품문의·1:1 문의, SNS */
   + "html.odbt #first_qna,html.odbt ._sns_link{display:none!important}"
   /* 하단 고정바: 장바구니·구매하기 둘 다 그대로 (12/22 대표 요청) */
@@ -160,4 +160,10 @@
   run();
   var iv = setInterval(run, 300);
   setTimeout(function(){ clearInterval(iv); setInterval(run, 1000); }, 20000);
+  /* 새 요소가 붙는 순간 바로 처리: 다음 화면 그리기 전에 한 번만 실행 */
+  try{
+    var qd = false;
+    new MutationObserver(function(){ if(qd) return; qd = true; (window.requestAnimationFrame || setTimeout)(function(){ qd = false; run(); }); })
+      .observe(document.documentElement, {childList:true, subtree:true});
+  }catch(e){}
 }catch(e){} })();
