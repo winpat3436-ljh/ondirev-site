@@ -12,6 +12,18 @@
   + "html.odbt .odlk-wrap{display:none!important}"
   /* 시험 카드: 카드는 두고 '자세히' 링크만 */
   + "html.odbt a.odm-strip{pointer-events:none!important}html.odbt a.odm-strip .h span{display:none!important}"
+  /* 시험 수치 카드 가독성 (12/22): 항목명 → 큰 숫자 → 방향 한 줄, 칸마다 흰 카드 */
+  + "html.odbt a.odm-strip{padding:16px 14px 14px!important}"
+  + "html.odbt a.odm-strip .h b{font-size:13.5px!important;font-weight:700!important;color:#1B3A5C!important;-webkit-text-fill-color:#1B3A5C!important;letter-spacing:-.01em!important}"
+  + "html.odbt a.odm-strip .g{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:12px 0 0!important}"
+  + "html.odbt a.odm-strip .g>div{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important;padding:12px 10px 11px!important;margin:0!important;background:#fff!important;border:1px solid #DCE6F0!important;border-radius:12px!important;border-left:1px solid #DCE6F0!important;min-width:0!important}"
+  + "html.odbt a.odm-strip .g>div::before{content:none!important;display:none!important}"
+  + "html.odbt a.odm-strip .g em{order:1!important;font-style:normal!important;font-size:12.5px!important;font-weight:600!important;line-height:1.3!important;color:#1E2A3A!important;-webkit-text-fill-color:#1E2A3A!important;white-space:nowrap!important}"
+  + "html.odbt a.odm-strip .g strong{order:2!important;display:flex!important;align-items:baseline!important;font-size:clamp(18px,5.6vw,23px)!important;font-weight:800!important;line-height:1.1!important;letter-spacing:-.035em!important;color:#1B3A5C!important;-webkit-text-fill-color:#1B3A5C!important;white-space:nowrap!important}"
+  + "html.odbt a.odm-strip .g strong small{font-size:.62em!important;font-weight:700!important;margin-left:1px!important;color:#1B3A5C!important;-webkit-text-fill-color:#1B3A5C!important}"
+  + "html.odbt a.odm-strip .g>div::after{order:3;font-size:11.5px;font-weight:600;line-height:1.3;color:#4B86B4;-webkit-text-fill-color:#4B86B4;white-space:nowrap}"
+  + "html.odbt a.odm-strip .g>div:nth-child(1)::after{content:'↑ 높아짐'}html.odbt a.odm-strip .g>div:nth-child(2)::after{content:'↓ 줄어듦'}html.odbt a.odm-strip .g>div:nth-child(3)::after{content:'무자극 판정'}"
+  + "html.odbt a.odm-strip .f{display:block!important;margin-top:10px!important;font-size:11.5px!important;line-height:1.45!important;color:#4A5767!important;-webkit-text-fill-color:#4A5767!important}"
   /* 가격 카드 안 노란 버튼, 세트 보기, 무료배송·교환 타일 */
   + "html.odbt .odpx .odt2-pc .kk{display:none!important}"
   + "html.odbt .odt2-set .go{display:none!important}"
