@@ -63,21 +63,29 @@
   /* 구매하기 아래: 카카오 1초 구매 + 배송·교환 두 줄 */
   function addBuyExtras(){
     var btns = document.querySelector(".od-mbtns");
-    if(!btns || document.querySelector(".odbt-k")) return;
-    var src = document.querySelector(".odpx .odt2-pc .kk");
-    if(src){
-      var k = document.createElement("a"); k.className = "odbt-k"; k.href = src.getAttribute("href");
-      k.innerHTML = '<svg viewBox="0 0 18 18" fill="#191919" aria-hidden="true"><path d="M9 2.5c-4.1 0-7.5 2.6-7.5 5.8 0 2.1 1.4 3.9 3.5 4.9l-.8 2.9c-.1.3.2.5.4.3l3.4-2.3c.3 0 .7.1 1 .1 4.1 0 7.5-2.6 7.5-5.8S13.1 2.5 9 2.5z"></path></svg><span>카카오로 1초 구매</span>';
-      btns.parentNode.insertBefore(k, btns.nextSibling);
+    if(!btns) return;
+    /* 카카오 1초 구매: 로그인 전 손님에게만 원래 버튼이 있으므로, 원래 버튼이 있을 때만 한 번 만듦 */
+    if(!document.querySelector(".odbt-k")){
+      var src = document.querySelector(".odpx .odt2-pc .kk");
+      if(src){
+        var k = document.createElement("a"); k.className = "odbt-k"; k.href = src.getAttribute("href");
+        k.innerHTML = '<svg viewBox="0 0 18 18" fill="#191919" aria-hidden="true"><path d="M9 2.5c-4.1 0-7.5 2.6-7.5 5.8 0 2.1 1.4 3.9 3.5 4.9l-.8 2.9c-.1.3.2.5.4.3l3.4-2.3c.3 0 .7.1 1 .1 4.1 0 7.5-2.6 7.5-5.8S13.1 2.5 9 2.5z"></path></svg><span>카카오로 1초 구매</span>';
+        btns.parentNode.insertBefore(k, btns.nextSibling);
+      }
     }
-    var t = document.createElement("div"); t.className = "odbt-t";
-    t.innerHTML = '<div><i>✓</i><span>2개부터 무료배송</span></div><div><i>✓</i><a href="#" data-odbt="ex">교환·반품 안내</a></div>';
-    t.querySelector("[data-odbt=ex]").addEventListener("click", function(e){
-      e.preventDefault();
-      var o = document.querySelector('.odt2-tr a[data-k="ex"]'); if(o) o.click();
-    });
-    var after = document.querySelector(".odbt-k") || btns;
-    after.parentNode.insertBefore(t, after.nextSibling);
+    /* 배송·교환 두 줄: 페이지에 한 번만 (12/22 로그인 상태에서 반복으로 붙던 문제 수정) */
+    if(!document.querySelector(".odbt-t")){
+      var t = document.createElement("div"); t.className = "odbt-t";
+      t.innerHTML = '<div><i>✓</i><span>2개부터 무료배송</span></div><div><i>✓</i><a href="#" data-odbt="ex">교환·반품 안내</a></div>';
+      t.querySelector("[data-odbt=ex]").addEventListener("click", function(e){
+        e.preventDefault();
+        var o = document.querySelector('.odt2-tr a[data-k="ex"]'); if(o) o.click();
+      });
+      var after = document.querySelector(".odbt-k") || btns;
+      after.parentNode.insertBefore(t, after.nextSibling);
+    }
+    /* 혹시 이미 여러 개 붙어 있으면 첫 번째만 남김 */
+    var ts = document.querySelectorAll(".odbt-t"); for(var x = 1; x < ts.length; x++) ts[x].parentNode.removeChild(ts[x]);
   }
 
   /* 구매하기 버튼에 금액 */
