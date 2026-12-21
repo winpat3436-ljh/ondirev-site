@@ -33,15 +33,14 @@
   /* Q&A 탭 */
   + "html.odbt ul.odtab>li:nth-child(3){display:none!important}html.odbt ul.odtab>li{flex:1 1 50%!important;max-width:none!important}"
   /* 리뷰: 1,000P 버튼, 포토·평점 필터, 페이지 버튼, 리뷰 작성 */
-  + "html.odbt #first_review .odrl-w,html.odbt #first_review .odv2-pager,html.odbt #first_review a.m-special-btn{display:none!important}"
+  + "html.odbt #first_review .odrl-w,html.odbt #first_review a.m-special-btn{display:none!important}"
   /* 포토·평점 필터: 탭 위치 계산이 '포토 리뷰만 보기' 글자를 기준으로 하므로 display:none 대신 화면에서만 숨김 */
   + "html.odbt #first_review .review_top{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;pointer-events:none!important}"
   /* 상세 속 방향 찾기 링크 */
   + "html.odbt #pdp-d .odbt-hide{display:none!important}"
   /* 아래쪽 상품문의·1:1 문의, SNS */
   + "html.odbt #first_qna,html.odbt ._sns_link{display:none!important}"
-  /* 하단 고정바: 장바구니 빼고 구매하기만 */
-  + "html.odbt .od-buybar .od-cart{display:none!important}"
+  /* 하단 고정바: 장바구니·구매하기 둘 다 그대로 (12/22 대표 요청) */
   /* 고정바는 중간 구매하기 버튼을 지나간 뒤부터 계속 보임 */
   + "html.odbt .od-buybar{transform:translateY(110%)!important;transition:transform .2s!important}html.odbt.odbt-past .od-buybar{transform:none!important}"
   /* 고정바가 보일 땐 채팅 버튼을 바 위로 */
@@ -144,7 +143,6 @@
     if(!mobile()) return;
     try{ addBuyExtras(); }catch(e){}
     try{ buyLabel(); }catch(e){}
-    try{ reviewMore(); }catch(e){}
     try{ detail(); }catch(e){}
     try{ proofCard(); }catch(e){}
     try{ bar(); }catch(e){}
