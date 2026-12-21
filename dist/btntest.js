@@ -12,18 +12,17 @@
   + "html.odbt .odlk-wrap{display:none!important}"
   /* 시험 카드: 카드는 두고 '자세히' 링크만 */
   + "html.odbt a.odm-strip{pointer-events:none!important}html.odbt a.odm-strip .h span{display:none!important}"
-  /* 시험 수치 카드 가독성 (12/22): 항목명 → 큰 숫자 → 방향 한 줄, 칸마다 흰 카드 */
-  + "html.odbt a.odm-strip{padding:16px 14px 14px!important}"
-  + "html.odbt a.odm-strip .h b{font-size:13.5px!important;font-weight:700!important;color:#1B3A5C!important;-webkit-text-fill-color:#1B3A5C!important;letter-spacing:-.01em!important}"
-  + "html.odbt a.odm-strip .g{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:12px 0 0!important}"
-  + "html.odbt a.odm-strip .g>div{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important;padding:12px 10px 11px!important;margin:0!important;background:#fff!important;border:1px solid #DCE6F0!important;border-radius:12px!important;border-left:1px solid #DCE6F0!important;min-width:0!important}"
-  + "html.odbt a.odm-strip .g>div::before{content:none!important;display:none!important}"
-  + "html.odbt a.odm-strip .g em{order:1!important;font-style:normal!important;font-size:12.5px!important;font-weight:600!important;line-height:1.3!important;color:#1E2A3A!important;-webkit-text-fill-color:#1E2A3A!important;white-space:nowrap!important}"
-  + "html.odbt a.odm-strip .g strong{order:2!important;display:flex!important;align-items:baseline!important;font-size:clamp(18px,5.6vw,23px)!important;font-weight:800!important;line-height:1.1!important;letter-spacing:-.035em!important;color:#1B3A5C!important;-webkit-text-fill-color:#1B3A5C!important;white-space:nowrap!important}"
-  + "html.odbt a.odm-strip .g strong small{font-size:.62em!important;font-weight:700!important;margin-left:1px!important;color:#1B3A5C!important;-webkit-text-fill-color:#1B3A5C!important}"
-  + "html.odbt a.odm-strip .g>div::after{order:3;font-size:11.5px;font-weight:600;line-height:1.3;color:#4B86B4;-webkit-text-fill-color:#4B86B4;white-space:nowrap}"
-  + "html.odbt a.odm-strip .g>div:nth-child(1)::after{content:'↑ 높아짐'}html.odbt a.odm-strip .g>div:nth-child(2)::after{content:'↓ 줄어듦'}html.odbt a.odm-strip .g>div:nth-child(3)::after{content:'무자극 판정'}"
-  + "html.odbt a.odm-strip .f{display:block!important;margin-top:10px!important;font-size:11.5px!important;line-height:1.45!important;color:#4A5767!important;-webkit-text-fill-color:#4A5767!important}"
+  /* 시험 수치 카드 (12/22 N안): 패키지 그림 3개 + 항목명 + 검은 숫자. 원래 내용은 숨기고 같은 숫자로 새로 그림 */
+  + "html.odbt a.odm-strip.odbt-pc-on{display:block!important;background:#fff!important;border:1px solid #DCE6F0!important;border-radius:18px!important;padding:16px 12px 14px!important;box-shadow:none!important}"
+  + "html.odbt a.odm-strip.odbt-pc-on>*:not(.odbt-pc){display:none!important}"
+  + "html.odbt .odbt-pc .h{display:block!important;text-align:center;font-size:12.5px;font-weight:700;line-height:1.4;color:#4B86B4;-webkit-text-fill-color:#4B86B4;white-space:nowrap}"
+  + "html.odbt .odbt-pc .h small{font-size:10.5px;font-weight:500;color:#8A97A8;-webkit-text-fill-color:#8A97A8;margin-left:4px}"
+  + "html.odbt .odbt-pc .g{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px;text-align:center}"
+  + "html.odbt .odbt-pc .g>div{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}"
+  + "html.odbt .odbt-pc svg{width:30px;height:30px;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}"
+  + "html.odbt .odbt-pc .g>div:nth-child(1) svg{stroke:#4B86B4}html.odbt .odbt-pc .g>div:nth-child(2) svg{stroke:#1B3A5C}html.odbt .odbt-pc .g>div:nth-child(3) svg{stroke:#7DB33A}"
+  + "html.odbt .odbt-pc .g span{font-size:clamp(10.5px,3.1vw,11.5px);font-weight:700;line-height:1.3;color:#1E2A3A;-webkit-text-fill-color:#1E2A3A;white-space:nowrap;letter-spacing:-.03em}"
+  + "html.odbt .odbt-pc .g b{font-size:clamp(13.5px,3.9vw,15px);font-weight:700;line-height:1.1;color:#111;-webkit-text-fill-color:#111;letter-spacing:-.02em;margin-top:2px;white-space:nowrap}"
   /* 가격 카드 안 노란 버튼, 세트 보기, 무료배송·교환 타일 */
   + "html.odbt .odpx .odt2-pc .kk{display:none!important}"
   + "html.odbt .odt2-set .go{display:none!important}"
@@ -112,6 +111,25 @@
     if(dc){ var sec = dc.parentElement; (sec && sec.tagName === "SECTION" && sec.children.length === 1 ? sec : dc).classList.add("odbt-hide"); }
   }
 
+  /* 시험 수치 카드 다시 그리기: 숫자는 원래 카드에서 읽어 와서 그대로 씀 */
+  function proofCard(){
+    var a = document.querySelector("a.odm-strip");
+    if(!a || a.querySelector(".odbt-pc")) return;
+    var ns = a.querySelectorAll(".g strong");
+    if(ns.length < 3) return;
+    function v(i){ return (ns[i].textContent || "").replace(/\s+/g, ""); }
+    var I1 = '<svg viewBox="0 0 40 40"><path d="M15 6C15 6 6.5 16.5 6.5 22.5a8.5 8.5 0 0 0 17 0C23.5 16.5 15 6 15 6Z"/><path d="M10.5 23.5a4.5 4.5 0 0 0 3 4"/><path d="M29 18c0 0-5.5 6.2-5.5 9.8a5.5 5.5 0 0 0 11 0C34.5 24.2 29 18 29 18Z"/></svg>';
+    var I2 = '<svg viewBox="0 0 40 40"><path d="M17 5C17 5 7.5 16.5 7.5 23.5a9.5 9.5 0 0 0 17.2 5.6"/><path d="M17 5c0 0 5.2 6.3 7.8 12"/><path d="M12 25.5a5 5 0 0 0 3.5 4"/><circle cx="28" cy="25" r="6.5"/><path d="M28 21.5V25l2.4 1.6"/></svg>';
+    var I3 = '<svg viewBox="0 0 40 40"><path d="M7 31C9 17 20 9 34 9c-1 14-11 22.5-27 22Z"/><path d="M7 31C14 24 20 19 28 14"/></svg>';
+    var d = document.createElement("div"); d.className = "odbt-pc";
+    d.innerHTML = '<div class="h">1회 사용 직후 · 한국피부과학연구원<small>개인차 있음</small></div>'
+      + '<div class="g"><div>' + I1 + '<span>수분 보습</span><b>' + v(0) + '</b></div>'
+      + '<div>' + I2 + '<span>수분 증발 감소</span><b>' + v(1) + '</b></div>'
+      + '<div>' + I3 + '<span>피부 저자극</span><b>' + v(2) + '</b></div></div>';
+    a.appendChild(d);
+    a.classList.add("odbt-pc-on");
+  }
+
   function bar(){
     var b = document.querySelector(".od-buybar");
     H.classList.toggle("odbt-bar", !!(b && b.classList.contains("is-on")));
@@ -123,6 +141,7 @@
     try{ buyLabel(); }catch(e){}
     try{ reviewMore(); }catch(e){}
     try{ detail(); }catch(e){}
+    try{ proofCard(); }catch(e){}
     try{ bar(); }catch(e){}
   }
   run();
