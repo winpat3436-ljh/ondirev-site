@@ -384,9 +384,44 @@
     try{ detail(); }catch(e){}
   }
 
+
+  /* 12/22 고객 전후 사진 카드 (고객 동의 완료) — ?odtest=ba 로 들어온 창에서만 표시 */
+  var BA = false;
+  try{ var bq = /[?&]odtest=([a-z0-9]+)/i.exec(location.search); if(bq && bq[1] === "ba") sessionStorage.setItem("od_ba", "1"); if(bq && bq[1] === "0") sessionStorage.removeItem("od_ba"); BA = sessionStorage.getItem("od_ba") === "1"; }catch(e){}
+  function baCard(){
+    if(!BA) return;
+    if(!document.getElementById("odba-css")){
+      var st = document.createElement("style"); st.id = "odba-css";
+      st.textContent = ".odba{margin:6px 0 22px;padding:16px 14px 14px;background:#fff;border:1px solid #DCE6F0;border-radius:16px;font-family:'Pretendard Variable',Pretendard,sans-serif;box-sizing:border-box}"
+        + ".odba .e{font-size:12px;font-weight:700;letter-spacing:.08em;color:#4B86B4;-webkit-text-fill-color:#4B86B4;line-height:1.3}"
+        + ".odba .h{font-size:18px;font-weight:800;color:#1E2A3A;-webkit-text-fill-color:#1E2A3A;margin:4px 0 12px;letter-spacing:-.03em;line-height:1.35}"
+        + ".odba .g{display:grid;grid-template-columns:1fr 1fr;gap:6px}"
+        + ".odba figure{margin:0;position:relative;border-radius:10px;overflow:hidden;background:#EEF3F8;aspect-ratio:380/470}"
+        + ".odba img{display:block;width:100%;height:100%;object-fit:cover;max-width:none}"
+        + ".odba figure span{position:absolute;top:8px;left:8px;font-size:11.5px;font-weight:700;line-height:1.4;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.92);color:#1E2A3A;-webkit-text-fill-color:#1E2A3A}"
+        + ".odba figure.a span{background:#1B3A5C;color:#fff;-webkit-text-fill-color:#fff}"
+        + ".odba .f{font-size:11.5px;color:#3E4C5C;-webkit-text-fill-color:#3E4C5C;margin-top:10px;line-height:1.45}"
+        + ".odba .odba-pc{display:none}@media (min-width:768px){.odba .odba-pc{display:block}.odba .odba-m{display:none}}"
+        + "@media (min-width:768px){.odba{display:flex;align-items:center;gap:28px;padding:22px 26px;margin:10px 0 26px}.odba .t{flex:1 1 auto;min-width:0}.odba .h{font-size:22px;margin:6px 0 10px}.odba .f{font-size:13px;margin-top:0}.odba .g{flex:0 0 440px;gap:8px}}";
+      (document.head || document.documentElement).appendChild(st);
+    }
+    var B = "https://winpat3436-ljh.github.io/ondirev-site/img/pdp/";
+    [].forEach.call(document.querySelectorAll("[id=first_review]"), function(fr){
+      var rw = fr.querySelector(":scope > ._review_wrap");
+      if(!rw || fr.querySelector(":scope > .odba")) return;
+      var d = document.createElement("div"); d.className = "odba";
+      d.innerHTML = '<div class="t"><div class="e">REAL REVIEW</div><div class="h">실제 고객의 사용 전 · 후</div><div class="f odba-pc">실제 구매 고객 사진 · 개인차가 있을 수 있습니다</div></div>'
+        + '<div class="g"><figure><img src="' + B + 'rv_ba_b.jpg" alt="사용 전 고객 피부 사진" loading="lazy" decoding="async"><span>사용 전</span></figure>'
+        + '<figure class="a"><img src="' + B + 'rv_ba_a.jpg" alt="사용 후 고객 피부 사진" loading="lazy" decoding="async"><span>사용 후</span></figure></div>'
+        + '<div class="f odba-m">실제 구매 고객 사진 · 개인차가 있을 수 있습니다</div>';
+      fr.insertBefore(d, rw);
+    });
+  }
+
   function run(){
     try{ heroBadge(); }catch(e){}
     runPC();
+    try{ baCard(); }catch(e){}
     if(!mobile()) return;
     try{ qaGuard(); }catch(e){}
     try{ addBuyExtras(); }catch(e){}
