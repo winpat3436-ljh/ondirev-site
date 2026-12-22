@@ -274,7 +274,7 @@
   function runPC(){
     if(mobile() || !H.classList.contains("odbt-p")) return;
     try{ pcClinical(); }catch(e){}
-    try{ pcCard(); }catch(e){}
+    /* 오른쪽 1회 사용 효과 카드는 PC에서 뺌(12/22, 왼쪽 임상 카드로 충분) */
     try{ pcBuy(); }catch(e){}
     try{ detail(); }catch(e){}
   }
