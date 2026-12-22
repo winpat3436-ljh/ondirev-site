@@ -161,11 +161,16 @@ window.__odVer = window.__odVer || (function(){ try{ if(localStorage.getItem("od
   /* 1) 이 페이지에 필요한 새 디자인 묶음과 첫 화면 사진을 본 코드보다 먼저, 동시에 받기 시작 */
   var pre = window.__odPre = window.__odPre || {};
   function get(n){ if(pre[n]) return; try{ pre[n] = fetch(d + "v2/" + n + "?v=" + v).then(function(r){ return r.ok ? r.text() : null; }).catch(function(){ return null; }); }catch(e){} }
-  function img(u, m){ try{ var k = document.createElement("link"); k.rel = "preload"; k.as = "image"; k.href = b + u; if(m) k.media = m; document.head.appendChild(k); }catch(e){} }
+  function img(u, m){ try{ var k = document.createElement("link"); k.rel = "preload"; k.as = "image"; k.href = /^https?:/.test(u) ? u : b + u; if(m) k.media = m; document.head.appendChild(k); }catch(e){} }
   if(!off){
     if(/[?&]idx=1(&|#|$)/.test(S)){ get("pdp_in.html"); img("img/pdp/main_splash.jpg"); }
     else if(/[?&](mode|idx)=/.test(S)){}
-    else if(/^\/(home\/?)?$/.test(P)){ get("home.html"); img("img/home/hero_m.webp", "(max-width:991px)"); img("img/home/hero_pc.webp", "(min-width:992px)"); }
+    else if(/^\/(home\/?)?$/.test(P)){ get("home.html");
+      /* 12/22 속도: 지금 실제로 보이는 메인 사진만 미리 받음 (~12/25 크리스마스 → 12/26~12/31 연말 프로모션 → 1/1~ 기본). 안 보이는 사진을 미리 받느라 데이터 쓰던 것 정리 */
+      var hn = Date.now(), CF = "https://d2ol7oe51mr4n9.cloudfront.net/user_3Lta7WESoqp8U51ZJgC386IAg3m/", hm = "img/home/hero_m.webp", hpc = "img/home/hero_pc.webp";
+      if(hn < Date.UTC(2026, 11, 25, 15, 0, 0)){ hm = CF + "12879219-1431-40f2-a24b-40d097d5c5bc.webp"; hpc = CF + "7f84c42c-dcdf-41f7-b0e0-c2e3572e85fd.webp"; }
+      else if(hn < Date.UTC(2026, 11, 31, 15, 0, 0)){ hm = CF + "a1cafa38-119f-40a4-96c8-7e38bea2bc06.webp"; hpc = CF + "b34d49ca-b040-41e0-90db-72d019a81dbc.webp"; }
+      img(hm, "(max-width:991px)"); img(hpc, "(min-width:992px)"); }
     else if(/^\/(service|notice|faq|one-on-one)\/?$/.test(P)) get("svc.html");
     else if(/^\/(direction|directions|products|prdouct|IN)\/?$/.test(P)) get("pages.html");
   }
