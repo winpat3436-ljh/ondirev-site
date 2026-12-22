@@ -385,9 +385,10 @@
   }
 
 
-  /* 12/22 고객 전후 사진 카드 (고객 동의 완료) — ?odtest=ba 로 들어온 창에서만 표시 */
+  /* 12/22 고객 전후 사진 카드 (고객 동의 완료) — 모든 손님에게 표시 */
   var BA = false;
-  try{ var bq = /[?&]odtest=([a-z0-9]+)/i.exec(location.search); if(bq && bq[1] === "ba") sessionStorage.setItem("od_ba", "1"); if(bq && bq[1] === "0") sessionStorage.removeItem("od_ba"); BA = sessionStorage.getItem("od_ba") === "1"; }catch(e){}
+  try{ var bq = /[?&]odtest=([a-z0-9]+)/i.exec(location.search); if(bq && bq[1] === "ba") sessionStorage.setItem("od_ba", "1"); if(bq && bq[1] === "0") sessionStorage.removeItem("od_ba"); }catch(e){}
+  BA = true;  /* 12/22 17:22 대표 승인: 모든 손님에게 표시 */
   function baCard(){
     if(!BA) return;
     var B = "https://winpat3436-ljh.github.io/ondirev-site/img/pdp/";
