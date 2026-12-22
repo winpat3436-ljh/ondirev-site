@@ -432,10 +432,10 @@
       var rw = fr.querySelector(":scope > ._review_wrap");
       if(!rw || fr.querySelector(":scope > .odba")) return;
       var d = document.createElement("div"); d.className = "odba";
-      d.innerHTML = '<div class="t"><div class="h"><i>REAL REVIEW</i><b>실제 고객의 사용 전 · 후</b></div><div class="f odba-pc">실제 구매 고객 사진 · 사진을 누르면 크게 볼 수 있어요<br>개인차가 있을 수 있습니다</div></div>'
+      d.innerHTML = '<div class="t"><div class="h"><i>REAL REVIEW</i><b>실제 고객의 사용 전 · 후</b></div><div class="f odba-pc">실제 구매 고객 사진 · 무보정 · 개인차가 있을 수 있습니다<br>사진을 누르면 크게 볼 수 있어요</div></div>'
         + '<div class="g"><figure><img src="' + B + 'rv_ba_b2.jpg" alt="사용 전 고객 피부 사진" loading="lazy" decoding="async"><span>사용 전</span>' + Z + '</figure>'
         + '<figure class="a"><img src="' + B + 'rv_ba_a2.jpg" alt="사용 후 고객 피부 사진" loading="lazy" decoding="async"><span>사용 후</span>' + Z + '</figure></div>'
-        + '<div class="f odba-m">실제 구매 고객 사진 · 개인차가 있을 수 있습니다</div>';
+        + '<div class="f odba-m">실제 구매 고객 사진 · 무보정 · 개인차가 있을 수 있습니다</div>';
       fr.insertBefore(d, rw);
     });
   }
