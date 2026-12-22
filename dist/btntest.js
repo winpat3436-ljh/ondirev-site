@@ -6,6 +6,8 @@
   H.classList.add("odbt");
   /* 모바일 색 조절 시안: ?odtest=color 로 들어온 창에서만 (12/22) */
   try{ var cq = /[?&]odtest=([a-z0-9]+)/i.exec(location.search); if(cq && cq[1] === "color") sessionStorage.setItem("od_c", "1"); if(cq && cq[1] === "0") sessionStorage.removeItem("od_c"); if(sessionStorage.getItem("od_c") === "1") H.classList.add("odbt-c"); }catch(e){}
+  /* 12/22 대표 확정: 모바일은 색·가독성 조절을 모든 손님에게 적용 */
+  if(window.innerWidth <= 767) H.classList.add("odbt-c");
   var css = ""
   + "@media (max-width:767px){"
   /* 위쪽 찜·공유 */
