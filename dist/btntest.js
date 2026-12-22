@@ -4,6 +4,8 @@
   if(window.__odbt) return; window.__odbt = 1;
   var H = document.documentElement;
   H.classList.add("odbt");
+  /* 모바일 색 조절 시안: ?odtest=color 로 들어온 창에서만 (12/22) */
+  try{ var cq = /[?&]odtest=([a-z0-9]+)/i.exec(location.search); if(cq && cq[1] === "color") sessionStorage.setItem("od_c", "1"); if(cq && cq[1] === "0") sessionStorage.removeItem("od_c"); if(sessionStorage.getItem("od_c") === "1") H.classList.add("odbt-c"); }catch(e){}
   var css = ""
   + "@media (max-width:767px){"
   /* 위쪽 찜·공유 */
@@ -52,6 +54,23 @@
   + "html.odbt .odbt-t div{display:flex;align-items:center;gap:7px}html.odbt .odbt-t i{font-style:normal;font-weight:800;color:#1B3A5C;-webkit-text-fill-color:#1B3A5C}"
   + "html.odbt .odbt-t a{color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C;text-decoration:underline!important;text-underline-offset:3px}"
   + "html.odbt .odbt-more{display:flex;align-items:center;justify-content:center;width:100%;height:46px;margin:14px 0 6px;border:1px solid #C9D5E2;border-radius:12px;background:#fff;color:#1B3A5C;-webkit-text-fill-color:#1B3A5C;font-size:14px;font-weight:700;font-family:inherit}"
+  /* ===== 모바일 색 조절 시안 (html.odbt-c): 남색은 구매하기 버튼에만, 나머지는 본문색·하늘색으로 ===== */
+  + "html.odbt-c .odt2-set{display:none!important}"
+  + "html.odbt-c #first_review .prod_review_guide{display:none!important}"
+  + "html.odbt-c #first_review>.prod_detail_badge{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important}"
+  + "html.odbt-c .odpx-tt{color:#1E2A3A!important;-webkit-text-fill-color:#1E2A3A!important}"
+  + "html.odbt-c .odpx .odt2-pc strong,html.odbt-c .odpx .odt2-pc .u,html.odbt-c .odpx .odt2-pc small{color:#1E2A3A!important;-webkit-text-fill-color:#1E2A3A!important}"
+  + "html.odbt-c .odqa-t b{color:#1E2A3A!important;-webkit-text-fill-color:#1E2A3A!important}"
+  + "html.odbt-c .odqa-t.on{box-shadow:0 2px 6px rgba(19,38,58,.08),inset 0 0 0 1.5px #4B86B4!important}"
+  + "html.odbt-c .odqa-t em{background:#E3EEF8!important;color:#2F6E9E!important;-webkit-text-fill-color:#2F6E9E!important}"
+  + "html.odbt-c .odqa-h small{color:#4B86B4!important;-webkit-text-fill-color:#4B86B4!important}"
+  + "html.odbt-c .od-mtotal strong{color:#1E2A3A!important;-webkit-text-fill-color:#1E2A3A!important}"
+  + "html.odbt-c .od-mbtns .od-m-cart,html.odbt-c .od-buybar .od-cart{color:#1E2A3A!important;-webkit-text-fill-color:#1E2A3A!important;border-color:#C9D5E2!important}"
+  + "html.odbt-c .odbt-t i{color:#4B86B4!important;-webkit-text-fill-color:#4B86B4!important}"
+  + "html.odbt-c #first_review i.t{background:#EEF3F8!important;color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C!important;border-color:#EEF3F8!important}"
+  + "html.odbt-c .od-rvtag.m{background:#E3EEF8!important;color:#2F6E9E!important;-webkit-text-fill-color:#2F6E9E!important}"
+  + "html.odbt-c #first_review .odv2-pager button.on{background:#4B86B4!important;border-color:#4B86B4!important}"
+  + "html.odbt-c .odbt-pc .h{color:#4B86B4!important}"
   + "}"
   /* ===== PC(768px 이상): html.odbt-p ===== */
   + "@media (min-width:768px){"
@@ -247,8 +266,8 @@
       after.parentNode.insertBefore(t, after.nextSibling);
     }
     var ts = document.querySelectorAll(".odbt-t"); for(var x = 1; x < ts.length; x++) ts[x].parentNode.removeChild(ts[x]);
-    var b = btns.querySelector("a.btn.buy"), p = document.querySelector("#prod_selected_options .opt_block.total strong");
-    if(b && p){ var want = "구매하기 · " + p.textContent.trim(); if(b.textContent !== want) b.textContent = want; }
+    var b = btns.querySelector("a.btn.buy"), p = document.querySelector("#prod_selected_options .opt_block.total strong") || document.querySelector("#prod_selected_options .opt_block.total .total_price");
+    if(b && p && /\d/.test(p.textContent || "")){ var want = "구매하기 · " + p.textContent.trim(); if(b.textContent !== want) b.textContent = want; }
   }
   function pcClinical(){
     var c = document.querySelector(".odev-pc");
