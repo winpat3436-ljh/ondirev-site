@@ -55,7 +55,7 @@
   + "html.odbt .odbt-t a{color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C;text-decoration:underline!important;text-underline-offset:3px}"
   + "html.odbt .odbt-more{display:flex;align-items:center;justify-content:center;width:100%;height:46px;margin:14px 0 6px;border:1px solid #C9D5E2;border-radius:12px;background:#fff;color:#1B3A5C;-webkit-text-fill-color:#1B3A5C;font-size:14px;font-weight:700;font-family:inherit}"
   /* ===== 모바일 색 조절 시안 (html.odbt-c): 남색은 구매하기 버튼에만, 나머지는 본문색·하늘색으로 ===== */
-  + "html.odbt-c .odt2-set{display:none!important}"
+  + "html.odbt-c .odt2-set{display:none!important}html.odbt-c header.odpx-on{margin-bottom:4px!important}html.odbt-c .od-mbuy{margin-top:16px!important}"
   + "html.odbt-c #first_review .prod_review_guide{display:none!important}"
   + "html.odbt-c #first_review>.prod_detail_badge{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important}"
   + "html.odbt-c .odpx-tt{color:#1E2A3A!important;-webkit-text-fill-color:#1E2A3A!important}"
