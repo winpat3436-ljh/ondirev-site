@@ -5065,6 +5065,8 @@ html body .odpb.v5.v6 .rw{gap:4px}html body .odpb.v5.v6 .sl{width:64px;height:64
       box = document.createElement("div"); box.className = V ? (V[1] ? "odpb v5 v6" : "odpb v5") : "odpb"; box.setAttribute("aria-label", V ? "1회 사용 직후 피부 수분량 "+V[0]+"%"+(V[1]?", 수분 손실량 "+V[1]+"%":"")+", 한국피부과학연구원 인체적용시험, 건성 피부 22명" : T.join(", "));
       box.innerHTML = V ? '<span class="rw"><span class="sl"><small>1회 사용 직후</small><b>'+esc(V[0])+'<i>%*</i></b><span>피부 수분량</span></span>'+(V[1]?'<span class="sl"><small>1회 사용 직후</small><b>'+esc(V[1])+'<i>%*</i></b><span>수분 손실량</span></span>':'')+'</span><span class="fn">*한국피부과학연구원<br>인체적용시험 · 건성 22명</span>'
         : '<span class="i">'+DROP+'<b>'+esc(T[0])+'</b></span><span class="d"></span><span class="i">'+KEEP+'<b>'+esc(T[1])+'</b></span>';
+      /* 12/22: 색 버전(odbt-c)이면 처음부터 그림+문구 배지로 만들어 옛 수치 배지가 잠깐 보이지 않게 */
+      if(V && V[1] && document.documentElement.classList.contains("odbt-c")){ box.insertAdjacentHTML("beforeend", '<span class="odbt-pb"><span class="r"><svg viewBox="0 0 40 40"><path d="M15 6C15 6 6.5 16.5 6.5 22.5a8.5 8.5 0 0 0 17 0C23.5 16.5 15 6 15 6Z"/><path d="M29 18c0 0-5.5 6.2-5.5 9.8a5.5 5.5 0 0 0 11 0C34.5 24.2 29 18 29 18Z"/></svg><span>수분 보습</span></span><span class="r"><svg viewBox="0 0 40 40"><path d="M17 5C17 5 7.5 16.5 7.5 23.5a9.5 9.5 0 0 0 17.2 5.6"/><path d="M17 5c0 0 5.2 6.3 7.8 12"/><circle cx="28" cy="25" r="6.5"/><path d="M28 21.5V25l2.4 1.6"/></svg><span>수분 증발 감소</span></span></span>'); box.classList.add("odbt-pbon"); }
       holder.appendChild(box);
     }
   }
