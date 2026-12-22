@@ -1,4 +1,4 @@
-/* 모바일 상세 버튼 정리 테스트 (12/22). ?odtest=btn 로 들어온 창에서만 켜짐, ?odtest=0 이면 꺼짐.
+/* 상세 버튼 정리 + 시험 카드 (12/22). 모바일·PC 모두 손님에게 적용, ?odtest=0 으로 들어온 창만 꺼짐.
    원래 요소는 지우지 않고 숨기기만 함. 새로 넣는 건 od-bt 접두사. 767px 이하 + 상품 idx=1 에서만 동작 */
 (function(){ try{
   if(window.__odbt) return; window.__odbt = 1;
@@ -53,7 +53,7 @@
   + "html.odbt .odbt-t a{color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C;text-decoration:underline!important;text-underline-offset:3px}"
   + "html.odbt .odbt-more{display:flex;align-items:center;justify-content:center;width:100%;height:46px;margin:14px 0 6px;border:1px solid #C9D5E2;border-radius:12px;background:#fff;color:#1B3A5C;-webkit-text-fill-color:#1B3A5C;font-size:14px;font-weight:700;font-family:inherit}"
   + "}"
-  /* ===== PC(768px 이상) 시안: ?odtest=btn 로 들어온 창에서만 (html.odbt-p) ===== */
+  /* ===== PC(768px 이상): html.odbt-p ===== */
   + "@media (min-width:768px){"
   + "html.odbt-p .odn-pc a.k{display:none!important}"
   + "html.odbt-p .odpx-tg{display:none!important}html.odbt-p #pdp-sum{display:none!important}"
