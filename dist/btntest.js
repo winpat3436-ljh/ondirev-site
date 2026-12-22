@@ -98,6 +98,7 @@
   + "html.odbt-c .odpx-sub{color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C!important}"
   + "}"
   /* 대표 이미지 위 수치 배지 (색 시안, 모바일·PC): 동그라미 2개 + 출처 → 그림·문구·수치 두 줄 */
+  + "html.odbt-c body.shop_view img[src*='483b3bb47805f'],html.odbt-c body.shop_view img[src*='img/pdp/main_splash.jpg']{content:url('https://winpat3436-ljh.github.io/ondirev-site/img/pdp/main_splash_c.jpg')!important}"
   + "html.odbt-c .odpb.odbt-pbon>.rw,html.odbt-c .odpb.odbt-pbon>.fn{display:none!important}"
   + "html.odbt-c .odpb.odbt-pbon{background:none!important;box-shadow:none!important;padding:0!important;border:0!important}"
   + "html.odbt-c .odbt-pb{display:grid;gap:3px;padding:6px 8px;border-radius:9px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:none;font-family:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo',sans-serif}"
