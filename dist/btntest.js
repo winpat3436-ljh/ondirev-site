@@ -56,7 +56,7 @@
   /* ===== PC(768px 이상) 시안: ?odtest=btn 로 들어온 창에서만 (html.odbt-p) ===== */
   + "@media (min-width:768px){"
   + "html.odbt-p .odn-pc a.k{display:none!important}"
-  + "html.odbt-p .odpx-tg{display:none!important}"
+  + "html.odbt-p .odpx-tg{display:none!important}html.odbt-p #pdp-sum{display:none!important}"
   + "html.odbt-p .odinf .odinf-g{display:none!important}html.odbt-p .odinf .odinf-n{margin-top:0!important}html.odbt-p header.odpx-on{padding-bottom:0!important}html.odbt-p .odinf{margin-top:10px!important}"
   + "html.odbt-p #prod_selected_options .order_quantity_area{display:none!important}"
   + "html.odbt-p .buy_btns.pc a.btn.buy{background:#1B3A5C!important;border-color:#1B3A5C!important;color:#fff!important;-webkit-text-fill-color:#fff!important}"
@@ -186,13 +186,14 @@
 
   /* ===== PC 시안 ===== */
   function pcNums(){
+    /* 왼쪽 CLINICAL RESULT 카드의 최종값(data-count)을 씀. 숫자가 올라가는 애니메이션 중간값을 읽지 않게 */
     var t = null, all = document.querySelectorAll(".odv2");
     for(var i = 0; i < all.length; i++){ if(/CLINICAL RESULT/.test(all[i].textContent || "")){ t = all[i]; break; } }
     if(!t) return null;
-    var m = (t.textContent || "").replace(/\s+/g, " ");
-    var a = /속보습\s*([+−-]\s*\d+(?:\.\d+)?)\s*%/.exec(m), b = /수분 손실량\s*([+−-]\s*\d+(?:\.\d+)?)\s*%/.exec(m), c = /피부 자극\s*(\d+(?:\.\d+)?)/.exec(m);
-    if(!a || !b || !c) return null;
-    return [a[1].replace(/\s/g, "") + "%", b[1].replace(/\s/g, "") + "%", c[1]];
+    var c = t.querySelectorAll("span[data-count]"), z = t.querySelector("b.nb");
+    if(c.length < 2 || !z) return null;
+    function f(e){ return (e.getAttribute("data-pre") || "") + e.getAttribute("data-count") + "%"; }
+    return [f(c[0]), f(c[1]), (z.textContent || "").trim()];
   }
   function pcCard(){
     if(document.querySelector(".odbt-pcard")) return;
