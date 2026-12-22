@@ -86,7 +86,12 @@
   + "html.odbt-c .ben .ben-g>div{background:#F7FAFC!important;box-shadow:none!important;border:1px solid #EEF2F6!important}"
   + "html.odbt-c .ben .ben-g i{background:#E3EEF8!important}html.odbt-c .ben .ben-g i svg *{stroke:#2F6E9E!important}"
   + "html.odbt-c .ben .ben-g b{font-size:14.5px!important;color:#1E2A3A!important;-webkit-text-fill-color:#1E2A3A!important}"
-  + "html.odbt-c .ben .ben-g small{font-size:12.5px!important;color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C!important}"
+  + "html.odbt-c .ben .ben-g small{font-size:12px!important;letter-spacing:-.03em!important;white-space:nowrap!important;color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C!important}"
+  /* 리뷰 평점 박스 */
+  + "html.odbt-c .rate small{font-size:12.5px!important;color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C!important}"
+  + "html.odbt-c .rate .sc b{color:#1E2A3A!important;-webkit-text-fill-color:#1E2A3A!important}"
+  + "html.odbt-c .rate .st{color:#4B86B4!important;-webkit-text-fill-color:#4B86B4!important}"
+  + "html.odbt-c .rate .tx{font-size:13px!important;color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C!important}"
   /* 그 밖의 작은 회색 글자 */
   + "html.odbt-c .odqa-t small{color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C!important}"
   + "html.odbt-c .od-mtotal small{color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C!important}"
