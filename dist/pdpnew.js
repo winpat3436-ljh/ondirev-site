@@ -71,6 +71,26 @@
   + '.odpn .dirs .on .ph{align-self:stretch;background:url(' + IMG + 'label.webp) center/cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}'
   + '.odpn .dirs .on svg line,.odpn .dirs .on svg path{stroke:#fff}'
   + '.odpn .dirs .on::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.12) 50%,transparent 65%);transform:translateX(-100%);animation:odpnSh 5s ease-in-out 1s infinite}'
+  /* 4-1. 6방향 목록 애니메이션 D안 (12/22): 처음 한 번 방향대로 그려지고, IN만 3초마다 스며드는 움직임 반복. 빛 지나가는 효과는 뺌 */
+  + '.odpn .dirs .on::after{display:none!important;animation:none!important}'
+  + '.odpn .dirs .d1{--i:0}.odpn .dirs .d2{--i:1}.odpn .dirs .d3{--i:2}.odpn .dirs .d4{--i:3}.odpn .dirs .d5{--i:4}.odpn .dirs .d6{--i:5}'
+  + '.odpn .dirs .mv{transform-box:fill-box;transform-origin:center}'
+  + '.odpn .dirs .rp{fill:none;stroke:#A8C8E8!important;stroke-width:1.4;opacity:0;transform-box:fill-box;transform-origin:center}'
+  + '.ic-IN .mv{--m:odmIn}.ic-OUT .mv{--m:odmOut}.ic-ON .mv{--m:odmOn}.ic-UP .mv{--m:odmUp}.ic-DOWN .mv{--m:odmDown}'
+  + '.odpn:not(.odd-done) .dirs .rv.in .sf{animation:oddDraw .5s ease-out both;animation-delay:calc(.35s + var(--i)*.08s)}'
+  + '.odpn:not(.odd-done) .dirs .rv.in .dr{animation:oddDraw .6s ease-out both;animation-delay:calc(.6s + var(--i)*.08s)}'
+  + '.odpn:not(.odd-done) .dirs .rv.in:not(.on) .mv{animation:var(--m) .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.6s + var(--i)*.08s)}'
+  + '.odpn:not(.odd-done) .dirs .rv.in .dsh{animation:odmOff .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.6s + var(--i)*.08s)}'
+  + '.odpn .dirs .on.in .mv{animation:odmSeep 3s ease-in-out 1.6s infinite}'
+  + '.odpn:not(.odd-done) .dirs .on.in .mv{animation:odmIn .9s cubic-bezier(.2,.7,.2,1) .6s both,odmSeep 3s ease-in-out 2.2s infinite}'
+  + '.odpn .dirs .on.in .rp1{animation:odmRing 3s ease-out 2.2s infinite}.odpn .dirs .on.in .rp2{animation:odmRing 3s ease-out 2.55s infinite}'
+  + '@keyframes oddDraw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}'
+  + '@keyframes odmIn{from{transform:translateY(-9px)}to{transform:none}}@keyframes odmOut{from{transform:translateY(9px)}to{transform:none}}'
+  + '@keyframes odmOn{from{transform:translateY(-8px);opacity:.2}to{transform:none;opacity:1}}@keyframes odmUp{from{transform:translateY(9px)}to{transform:none}}'
+  + '@keyframes odmDown{from{transform:translateY(-9px)}to{transform:none}}@keyframes odmOff{0%{opacity:0;transform:translateY(8px)}60%{opacity:1}100%{opacity:1;transform:none}}'
+  + '@keyframes odmSeep{0%,100%{transform:none}35%,55%{transform:translateY(5px)}}'
+  + '@keyframes odmRing{0%,30%{opacity:0;transform:scale(.4)}40%{opacity:.9}100%{opacity:0;transform:scale(2.1)}}'
+  + '@media (prefers-reduced-motion:reduce){.odpn .dirs *{animation:none!important}}'
   /* 5. 제품 히어로 */
   + '.odpn .hero{position:relative;margin-top:46px;overflow:hidden;text-align:center;background:linear-gradient(90deg,#CBE9F4 0%,#BBE2F3 25%,#A0D9EC 50%,#83CAE6 75%,#6ABEE0 100%)}'
   + '.odpn .hero::before{content:"";position:absolute;left:0;right:0;bottom:0;height:0;padding-bottom:97.2%;background:url(' + IMG + 'hero_wave.webp) center bottom/100% auto no-repeat;opacity:0;transition:opacity .6s ease}'
@@ -142,16 +162,18 @@
     sh:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="'+NV+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>'
   };
   function dirIcon(k){
-    var s = 'stroke="'+NV+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+    /* 12/22 D안: 표면선(sf)·방향선(dr)을 나눠 방향대로 한 번 그려지게, IN은 물결(rp)이 반복 */
+    var s = 'stroke="'+NV+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"', L = ' pathLength="1"';
+    var sf = function(y){ return '<path class="sf" d="M10 '+y+'h44" '+s+L+'/>'; };
     var g = {
-      IN:'<path d="M10 36h44" '+s+'/><path d="M32 18v36M26 48l6 6 6-6" '+s+'/>',
-      OUT:'<path d="M10 36h44" '+s+'/><path d="M32 54V20M26 26l6-6 6 6" '+s+'/>',
-      ON:'<path d="M10 40h44" '+s+'/><path d="M16 31h32" stroke="'+NV+'" stroke-width="5" stroke-linecap="round" fill="none"/>',
-      OFF:'<path d="M10 44h44" '+s+'/><path d="M16 26h32" '+s+' stroke-dasharray="5 5"/>',
-      UP:'<path d="M10 42c10 0 14-14 22-14s12 14 22 14" '+s+'/>',
-      DOWN:'<path d="M10 26c10 0 14 14 22 14s12-14 22-14" '+s+'/>'
+      IN: sf(36)+'<g class="mv"><path class="dr" d="M32 18v36M26 48l6 6 6-6" '+s+L+'/></g><ellipse class="rp rp1" cx="32" cy="36" rx="9" ry="2.6"/><ellipse class="rp rp2" cx="32" cy="36" rx="9" ry="2.6"/>',
+      OUT: sf(36)+'<g class="mv"><path class="dr" d="M32 54V20M26 26l6-6 6 6" '+s+L+'/></g>',
+      ON: sf(40)+'<g class="mv"><path class="dr" d="M16 31h32" stroke="'+NV+'" stroke-width="5" stroke-linecap="round" fill="none"'+L+'/></g>',
+      OFF: sf(44)+'<g class="mv"><path class="dsh" d="M16 26h32" '+s+' stroke-dasharray="5 5"/></g>',
+      UP:'<g class="mv"><path class="dr" d="M10 42c10 0 14-14 22-14s12 14 22 14" '+s+L+'/></g>',
+      DOWN:'<g class="mv"><path class="dr" d="M10 26c10 0 14 14 22 14s12-14 22-14" '+s+L+'/></g>'
     }[k];
-    return '<svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">' + g + '</svg>';
+    return '<svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true" class="ic ic-'+k+'">' + g + '</svg>';
   }
   function html(d){
     var tiers = d.tiers.slice(0, 3).map(function(x, i){
@@ -188,7 +210,7 @@
   }
   var tries = 0;
   function ready(){ return document.querySelectorAll(".odqa .odqa-t").length > 1 && /\d%\s*[\d,]+\s*원/.test(((document.querySelector(".odpx") || {}).innerText || "").replace(/\s+/g, " ")); }
-  function refresh(box){ var seen = [].map.call(box.querySelectorAll(".rv"), function(x){ return x.classList.contains("in"); }); box.innerHTML = html(read()); [].forEach.call(box.querySelectorAll(".rv"), function(x, i){ if(seen[i]) x.classList.add("in"); else if(box.__io) box.__io.observe(x); }); if(box.__ph) box.__ph(); }
+  function refresh(box){ if(box.querySelector(".dirs .rv.in")) box.classList.add("odd-done"); var seen = [].map.call(box.querySelectorAll(".rv"), function(x){ return x.classList.contains("in"); }); box.innerHTML = html(read()); [].forEach.call(box.querySelectorAll(".rv"), function(x, i){ if(seen[i]) x.classList.add("in"); else if(box.__io) box.__io.observe(x); }); if(box.__ph) box.__ph(); }
   function mount(){
     var anchor = document.querySelector("#pdp-d > .o3in"); if(!anchor) return false;
     /* 가격·수량 칸이 아직 안 그려졌으면 최대 6초까지 기다렸다가 읽는다 (먼저 그리면 1개 가격만 보임) */
