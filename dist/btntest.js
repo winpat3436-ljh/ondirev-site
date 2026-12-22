@@ -190,7 +190,8 @@
     var t = null, all = document.querySelectorAll(".odv2");
     for(var i = 0; i < all.length; i++){ if(/CLINICAL RESULT/.test(all[i].textContent || "")){ t = all[i]; break; } }
     if(!t) return null;
-    var c = t.querySelectorAll("span[data-count]"), z = t.querySelector("b.nb");
+    var c = t.querySelectorAll("span[data-count]"), z = null, nb = t.querySelectorAll("b.nb");
+    for(var k = 0; k < nb.length; k++){ if(!nb[k].querySelector("span[data-count]")){ z = nb[k]; break; } }
     if(c.length < 2 || !z) return null;
     function f(e){ return (e.getAttribute("data-pre") || "") + e.getAttribute("data-count") + "%"; }
     return [f(c[0]), f(c[1]), (z.textContent || "").trim()];
