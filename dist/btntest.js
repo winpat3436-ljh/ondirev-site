@@ -64,6 +64,19 @@
   + "html.odbt-p #first_review .odrl-w,html.odbt-p #first_review a.m-special-btn{display:none!important}"
   + "html.odbt-p #first_review .review_top{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;pointer-events:none!important}"
   + "html.odbt-p #first_qna,html.odbt-p ._sns_link,html.odbt-p #pdp-d .odbt-hide,html.odbt-p #pdp-d a[href='/directioncheck'],html.odbt-p #pdp-d section:has(> a[href='/directioncheck']:only-child){display:none!important}"
+  /* 왼쪽 CLINICAL RESULT 카드 (C안): 그림 + 항목명 + 전→후 + 큰 숫자, 한 줄씩 */
+  + "html.odbt-p .odev-pc.odbt-clon .od-it,html.odbt-p .odev-pc.odbt-clon .od-st3{display:none!important}"
+  + "html.odbt-p .odev-pc.odbt-clon .od-top .od-eyb{font-size:13px!important;font-weight:700!important;letter-spacing:.12em!important;color:#1B3A5C!important;-webkit-text-fill-color:#1B3A5C!important}"
+  + "html.odbt-p .odev-pc.odbt-clon .od-top .od-badge{font-size:13px!important;color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C!important}"
+  + "html.odbt-p .odev-pc.odbt-clon .od-hd{margin:14px 0 16px!important;font-size:22px!important;font-weight:800!important;line-height:1.3!important;color:#1E2A3A!important;-webkit-text-fill-color:#1E2A3A!important;border:0!important;padding:0!important}"
+  + "html.odbt-p .odbt-cl .r{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 4px;border-top:1px solid #DCE6F0}"
+  + "html.odbt-p .odbt-cl svg{width:40px;height:40px;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}"
+  + "html.odbt-p .odbt-cl .r:nth-child(1) svg{stroke:#4B86B4}html.odbt-p .odbt-cl .r:nth-child(2) svg{stroke:#1B3A5C}html.odbt-p .odbt-cl .r:nth-child(3) svg{stroke:#7DB33A}"
+  + "html.odbt-p .odbt-cl .r span{font-size:16px;font-weight:700;line-height:1.35;color:#1E2A3A;-webkit-text-fill-color:#1E2A3A}"
+  + "html.odbt-p .odbt-cl .r span small{display:block;font-size:13px;font-weight:500;color:#3E4C5C;-webkit-text-fill-color:#3E4C5C;margin-top:2px}"
+  + "html.odbt-p .odbt-cl .r b{font-size:30px;font-weight:800;color:#1B3A5C;-webkit-text-fill-color:#1B3A5C;letter-spacing:-.035em;white-space:nowrap}"
+  + "html.odbt-p .odbt-cl .r b small{font-size:16px}"
+  + "html.odbt-p .odev-pc.odbt-clon .od-fn{font-size:13px!important;line-height:1.55!important;color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C!important;border-top:1px solid #DCE6F0!important;padding-top:14px!important;margin-top:4px!important}"
   + "html.odbt-p .odbt-pcard{display:block;margin:14px 0 4px;background:#fff;border:1px solid #DCE6F0;border-radius:18px;padding:16px 12px 14px}"
   + "html.odbt-p .odbt-pc .g span{font-size:12.5px!important}html.odbt-p .odbt-pc .g b{font-size:16px!important}html.odbt-p .odbt-pc svg{width:32px!important;height:32px!important}"
   + "html.odbt-p .odbt-pc .h{display:block!important;text-align:center;font-size:13.5px;font-weight:700;line-height:1.4;color:#4B86B4;-webkit-text-fill-color:#4B86B4;white-space:nowrap}"
@@ -237,8 +250,30 @@
     var b = btns.querySelector("a.btn.buy"), p = document.querySelector("#prod_selected_options .opt_block.total strong");
     if(b && p){ var want = "구매하기 · " + p.textContent.trim(); if(b.textContent !== want) b.textContent = want; }
   }
+  function pcClinical(){
+    var c = document.querySelector(".odev-pc");
+    if(!c || c.querySelector(".odbt-cl")) return;
+    var hd = c.querySelector(".od-hd"), its = c.querySelectorAll(".od-st3 .it");
+    if(!hd || its.length < 3) return;
+    function cnt(it){ var e = it.querySelector("span[data-count]"); return e ? (e.getAttribute("data-pre") || "") + e.getAttribute("data-count") : null; }
+    function vv(it){ var e = it.querySelectorAll(".ch span[data-v]"); return e.length >= 2 ? [e[0].getAttribute("data-v"), e[1].getAttribute("data-v")] : null; }
+    var a = cnt(its[0]), b = cnt(its[1]), av = vv(its[0]), bv = vv(its[1]);
+    var z = its[2].querySelector("b.nb"), zn = z ? (z.textContent || "").trim() : null;
+    var zl = its[2].querySelector(".cl em"), zt = zl ? (zl.textContent || "").trim().replace("전문의", "피부과 전문의") : "";
+    if(!a || !b || !av || !bv || !zn) return;
+    var I1 = '<svg viewBox="0 0 40 40"><path d="M15 6C15 6 6.5 16.5 6.5 22.5a8.5 8.5 0 0 0 17 0C23.5 16.5 15 6 15 6Z"/><path d="M10.5 23.5a4.5 4.5 0 0 0 3 4"/><path d="M29 18c0 0-5.5 6.2-5.5 9.8a5.5 5.5 0 0 0 11 0C34.5 24.2 29 18 29 18Z"/></svg>';
+    var I2 = '<svg viewBox="0 0 40 40"><path d="M17 5C17 5 7.5 16.5 7.5 23.5a9.5 9.5 0 0 0 17.2 5.6"/><path d="M17 5c0 0 5.2 6.3 7.8 12"/><path d="M12 25.5a5 5 0 0 0 3.5 4"/><circle cx="28" cy="25" r="6.5"/><path d="M28 21.5V25l2.4 1.6"/></svg>';
+    var I3 = '<svg viewBox="0 0 40 40"><path d="M7 31C9 17 20 9 34 9c-1 14-11 22.5-27 22Z"/><path d="M7 31C14 24 20 19 28 14"/></svg>';
+    var d = document.createElement("div"); d.className = "odbt-cl";
+    d.innerHTML = '<div class="r">' + I1 + '<span>수분 보습<small>사용 전 ' + av[0] + ' → 직후 ' + av[1] + '</small></span><b>' + a + '<small>%</small></b></div>'
+      + '<div class="r">' + I2 + '<span>수분 증발 감소<small>사용 전 ' + bv[0] + ' → 직후 ' + bv[1] + ' (수분 손실량)</small></span><b>' + b + '<small>%</small></b></div>'
+      + '<div class="r">' + I3 + '<span>피부 저자극<small>' + zt + '</small></span><b>' + zn + '</b></div>';
+    hd.parentNode.insertBefore(d, hd.nextSibling);
+    c.classList.add("odbt-clon");
+  }
   function runPC(){
     if(mobile() || !H.classList.contains("odbt-p")) return;
+    try{ pcClinical(); }catch(e){}
     try{ pcCard(); }catch(e){}
     try{ pcBuy(); }catch(e){}
     try{ detail(); }catch(e){}
