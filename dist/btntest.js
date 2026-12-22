@@ -52,6 +52,34 @@
   + "html.odbt .odbt-t div{display:flex;align-items:center;gap:7px}html.odbt .odbt-t i{font-style:normal;font-weight:800;color:#1B3A5C;-webkit-text-fill-color:#1B3A5C}"
   + "html.odbt .odbt-t a{color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C;text-decoration:underline!important;text-underline-offset:3px}"
   + "html.odbt .odbt-more{display:flex;align-items:center;justify-content:center;width:100%;height:46px;margin:14px 0 6px;border:1px solid #C9D5E2;border-radius:12px;background:#fff;color:#1B3A5C;-webkit-text-fill-color:#1B3A5C;font-size:14px;font-weight:700;font-family:inherit}"
+  + "}"
+  /* ===== PC(768px 이상) 시안: ?odtest=btn 로 들어온 창에서만 (html.odbt-p) ===== */
+  + "@media (min-width:768px){"
+  + "html.odbt-p .odn-pc a.k{display:none!important}"
+  + "html.odbt-p .odpx-tg{display:none!important}"
+  + "html.odbt-p .odinf .odinf-g{display:none!important}html.odbt-p .odinf .odinf-n{margin-top:0!important}"
+  + "html.odbt-p #prod_selected_options .order_quantity_area{display:none!important}"
+  + "html.odbt-p .buy_btns.pc a.btn.buy{background:#1B3A5C!important;border-color:#1B3A5C!important;color:#fff!important;-webkit-text-fill-color:#fff!important}"
+  + "html.odbt-p ul.odtab>li:nth-child(3){display:none!important}html.odbt-p ul.odtab>li{flex:1 1 50%!important;max-width:none!important}"
+  + "html.odbt-p #first_review .odrl-w,html.odbt-p #first_review a.m-special-btn{display:none!important}"
+  + "html.odbt-p #first_review .review_top{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;pointer-events:none!important}"
+  + "html.odbt-p #first_qna,html.odbt-p ._sns_link,html.odbt-p #pdp-d .odbt-hide,html.odbt-p #pdp-d a[href='/directioncheck'],html.odbt-p #pdp-d section:has(> a[href='/directioncheck']:only-child){display:none!important}"
+  + "html.odbt-p .odbt-pcard{display:block;margin:14px 0 4px;background:#fff;border:1px solid #DCE6F0;border-radius:18px;padding:16px 12px 14px}"
+  + "html.odbt-p .odbt-pc .g span{font-size:12.5px!important}html.odbt-p .odbt-pc .g b{font-size:16px!important}html.odbt-p .odbt-pc svg{width:32px!important;height:32px!important}"
+  + "html.odbt-p .odbt-pc .h{display:block!important;text-align:center;font-size:13.5px;font-weight:700;line-height:1.4;color:#4B86B4;-webkit-text-fill-color:#4B86B4;white-space:nowrap}"
+  + "html.odbt-p .odbt-pc .h small{display:block;font-size:10.5px;font-weight:500;color:#8A97A8;-webkit-text-fill-color:#8A97A8;margin-top:1px}"
+  + "html.odbt-p .odbt-pc .g{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px;text-align:center}"
+  + "html.odbt-p .odbt-pc .g>div{display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;min-width:0!important;border:0!important;padding:0!important;margin:0!important;background:none!important}"
+  + "html.odbt-p .odbt-pc .g>div::before,html.odbt-p .odbt-pc .g>div::after{content:none!important;display:none!important}"
+  + "html.odbt-p .odbt-pc svg{width:30px;height:30px;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}"
+  + "html.odbt-p .odbt-pc .g>div:nth-child(1) svg{stroke:#4B86B4}html.odbt-p .odbt-pc .g>div:nth-child(2) svg{stroke:#1B3A5C}html.odbt-p .odbt-pc .g>div:nth-child(3) svg{stroke:#7DB33A}"
+  + "html.odbt-p .odbt-pc .g span{font-size:clamp(10.5px,3.1vw,11.5px);font-weight:700;line-height:1.3;color:#1E2A3A;-webkit-text-fill-color:#1E2A3A;white-space:nowrap;letter-spacing:-.03em}"
+  + "html.odbt-p .odbt-pc .g b{font-size:clamp(13.5px,3.9vw,15px);font-weight:700;line-height:1.1;color:#111;-webkit-text-fill-color:#111;letter-spacing:-.02em;margin-top:2px;white-space:nowrap}"
+  + "html.odbt-p .odbt-k{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;margin:8px 0 0;border-radius:12px;background:#FEE500;color:#191919!important;-webkit-text-fill-color:#191919;font-size:14px;font-weight:700;text-decoration:none!important;font-family:inherit}"
+  + "html.odbt-p .odbt-k svg{width:16px;height:16px;flex:none}"
+  + "html.odbt-p .odbt-t{display:flex;flex-direction:column;gap:6px;margin:12px 2px 0;font-size:13px;line-height:1.4;color:#3E4C5C;-webkit-text-fill-color:#3E4C5C}"
+  + "html.odbt-p .odbt-t div{display:flex;align-items:center;gap:7px}html.odbt-p .odbt-t i{font-style:normal;font-weight:800;color:#1B3A5C;-webkit-text-fill-color:#1B3A5C}"
+  + "html.odbt-p .odbt-t a{color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C;text-decoration:underline!important;text-underline-offset:3px}"
   + "}";
   var st = document.createElement("style"); st.id = "odbt-css"; st.textContent = css;
   (document.head || H).appendChild(st);
@@ -156,7 +184,66 @@
     if(Date.now() - T0 > 5000 && document.querySelector(".od-mbuy") && !document.querySelector(".od-mbuy.odqa-on")) H.classList.add("odbt-noqa");
   }
 
+  /* ===== PC 시안 ===== */
+  function pcNums(){
+    var t = null, all = document.querySelectorAll(".odv2");
+    for(var i = 0; i < all.length; i++){ if(/CLINICAL RESULT/.test(all[i].textContent || "")){ t = all[i]; break; } }
+    if(!t) return null;
+    var m = (t.textContent || "").replace(/\s+/g, " ");
+    var a = /속보습\s*([+−-]\s*\d+(?:\.\d+)?)\s*%/.exec(m), b = /수분 손실량\s*([+−-]\s*\d+(?:\.\d+)?)\s*%/.exec(m), c = /피부 자극\s*(\d+(?:\.\d+)?)/.exec(m);
+    if(!a || !b || !c) return null;
+    return [a[1].replace(/\s/g, "") + "%", b[1].replace(/\s/g, "") + "%", c[1]];
+  }
+  function pcCard(){
+    if(document.querySelector(".odbt-pcard")) return;
+    var rt = document.querySelector(".odpx .odpx-rt"), n = pcNums();
+    if(!rt || !n) return;
+    var I1 = '<svg viewBox="0 0 40 40"><path d="M15 6C15 6 6.5 16.5 6.5 22.5a8.5 8.5 0 0 0 17 0C23.5 16.5 15 6 15 6Z"/><path d="M10.5 23.5a4.5 4.5 0 0 0 3 4"/><path d="M29 18c0 0-5.5 6.2-5.5 9.8a5.5 5.5 0 0 0 11 0C34.5 24.2 29 18 29 18Z"/></svg>';
+    var I2 = '<svg viewBox="0 0 40 40"><path d="M17 5C17 5 7.5 16.5 7.5 23.5a9.5 9.5 0 0 0 17.2 5.6"/><path d="M17 5c0 0 5.2 6.3 7.8 12"/><path d="M12 25.5a5 5 0 0 0 3.5 4"/><circle cx="28" cy="25" r="6.5"/><path d="M28 21.5V25l2.4 1.6"/></svg>';
+    var I3 = '<svg viewBox="0 0 40 40"><path d="M7 31C9 17 20 9 34 9c-1 14-11 22.5-27 22Z"/><path d="M7 31C14 24 20 19 28 14"/></svg>';
+    var w = document.createElement("div"); w.className = "odbt-pcard";
+    w.innerHTML = '<div class="odbt-pc"><div class="h">1회 사용 효과</div><div class="g">'
+      + '<div>' + I1 + '<span>수분 보습</span><b>' + n[0] + '</b></div>'
+      + '<div>' + I2 + '<span>수분 증발 감소</span><b>' + n[1] + '</b></div>'
+      + '<div>' + I3 + '<span>피부 저자극</span><b>' + n[2] + '</b></div></div></div>';
+    rt.parentNode.insertBefore(w, rt.nextSibling);
+  }
+  function pcBuy(){
+    var btns = document.querySelector(".buy_btns.pc");
+    if(!btns) return;
+    if(!document.querySelector(".odbt-k")){
+      var src = document.querySelector(".odn-pc a.k");
+      if(src){
+        var k = document.createElement("a"); k.className = "odbt-k"; k.href = src.getAttribute("href");
+        k.innerHTML = '<svg viewBox="0 0 18 18" fill="#191919" aria-hidden="true"><path d="M9 2.5c-4.1 0-7.5 2.6-7.5 5.8 0 2.1 1.4 3.9 3.5 4.9l-.8 2.9c-.1.3.2.5.4.3l3.4-2.3c.3 0 .7.1 1 .1 4.1 0 7.5-2.6 7.5-5.8S13.1 2.5 9 2.5z"></path></svg><span>카카오로 1초 구매</span>';
+        btns.parentNode.insertBefore(k, btns.nextSibling);
+      }
+    }
+    if(!document.querySelector(".odbt-t")){
+      var t = document.createElement("div"); t.className = "odbt-t";
+      t.innerHTML = '<div><i>✓</i><span>2개부터 무료배송</span></div><div><i>✓</i><a href="#" data-odbt="ex">교환·반품 안내</a></div>';
+      t.querySelector("[data-odbt=ex]").addEventListener("click", function(e){
+        e.preventDefault();
+        var o = document.querySelector('.odt2-tr a[data-k="ex"]'); if(o){ o.click(); return; }
+        var sm = document.querySelectorAll("#pdp-s summary, summary");
+        for(var i = 0; i < sm.length; i++){ if(/반품|교환/.test(sm[i].textContent || "")){ var dd = sm[i].parentElement; if(dd && dd.tagName === "DETAILS") dd.open = true; sm[i].scrollIntoView({block:"center"}); return; } }
+      });
+      var after = document.querySelector(".odbt-k") || btns;
+      after.parentNode.insertBefore(t, after.nextSibling);
+    }
+    var ts = document.querySelectorAll(".odbt-t"); for(var x = 1; x < ts.length; x++) ts[x].parentNode.removeChild(ts[x]);
+    var b = btns.querySelector("a.btn.buy"), p = document.querySelector("#prod_selected_options .opt_block.total strong");
+    if(b && p){ var want = "구매하기 · " + p.textContent.trim(); if(b.textContent !== want) b.textContent = want; }
+  }
+  function runPC(){
+    if(mobile() || !H.classList.contains("odbt-p")) return;
+    try{ pcCard(); }catch(e){}
+    try{ pcBuy(); }catch(e){}
+    try{ detail(); }catch(e){}
+  }
+
   function run(){
+    runPC();
     if(!mobile()) return;
     try{ qaGuard(); }catch(e){}
     try{ addBuyExtras(); }catch(e){}

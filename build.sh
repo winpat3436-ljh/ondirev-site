@@ -85,10 +85,12 @@ cat > dist/footer.js <<'JS'
 }catch(e){} })();
 /* 모바일 상세 버튼 정리 + 시험 수치 카드: 12/22 대표 요청으로 모든 모바일 손님에게 적용. ?odtest=0 으로 들어온 창에서만 꺼짐(옛 화면 확인용) */
 (function(){ try{
-  if(location.pathname.indexOf("shop_view") < 0 || !/[?&]idx=1(&|#|$)/.test(location.search) || window.innerWidth > 767) return;
-  var q = /[?&]odtest=([a-z0-9]+)/i.exec(location.search), on = true;
-  try{ if(q) sessionStorage.setItem("od_bt", q[1] === "0" ? "0" : "1"); on = sessionStorage.getItem("od_bt") !== "0"; }catch(e){ on = !(q && q[1] === "0"); }
+  if(location.pathname.indexOf("shop_view") < 0 || !/[?&]idx=1(&|#|$)/.test(location.search)) return;
+  var q = /[?&]odtest=([a-z0-9]+)/i.exec(location.search), on = true, pc = window.innerWidth > 767;
+  try{ if(q) sessionStorage.setItem("od_bt", q[1] === "0" ? "0" : (q[1] === "btn" ? "1" : (sessionStorage.getItem("od_bt") || "m"))); var sv = sessionStorage.getItem("od_bt"); on = pc ? sv === "1" : sv !== "0"; }catch(e){ on = pc ? !!(q && q[1] === "btn") : !(q && q[1] === "0"); }
   if(!on) return;
+  /* PC는 아직 시안: ?odtest=btn 으로 들어온 창에서만 (12/22) */
+  if(pc){ document.documentElement.classList.add("odbt-p"); var ps = document.createElement("script"); ps.async = true; ps.src = "https://winpat3436-ljh.github.io/ondirev-site/dist/btntest.js?v=" + Math.floor(Date.now() / 60000); (document.head || document.documentElement).appendChild(ps); return; }
   /* 깜빡임 방지: btntest.js 스타일 전체를 여기서 먼저 넣음(파일이 늦게 와도 옛 화면이 안 보이게). 시험 카드는 새로 그려질 때까지 잠깐 가려 둠(최대 3초) */
   var h = document.documentElement; h.classList.add("odbt");
   try{ var w = document.createElement("style"); w.id = "odbt-early";
