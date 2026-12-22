@@ -2,7 +2,7 @@
    리뷰 구간은 목록형(시안 5)으로 모든 모바일 방문자에게 적용(12/16). 예전 압축 테스트는 ?odtest=pdp2. ?odtest=0 이면 원래 화면. */
 (function(){
   try{
-    if(location.pathname.indexOf("shop_view") < 0 || !/[?&]idx=1(&|#|$)/.test(location.search)) return;
+    if(!(/^\/shop_view(\/|$)/i.test(location.pathname) || (/^\/products(\/|$)/i.test(location.pathname) && /[?&]idx=\d/.test(location.search))) || !/[?&]idx=1(&|#|$)/.test(location.search)) return;
     var q = /[?&]odtest=([a-z0-9]+)/i.exec(location.search);
     try{ if(q) sessionStorage.setItem("od_t2", q[1] === "pdp2" ? "1" : "0"); }catch(e){}
     var on = q ? q[1] === "pdp2" : (function(){ try{ return sessionStorage.getItem("od_t2") === "1"; }catch(e){ return false; } })();
