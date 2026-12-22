@@ -57,7 +57,7 @@
   + "@media (min-width:768px){"
   + "html.odbt-p .odn-pc a.k{display:none!important}"
   + "html.odbt-p .odpx-tg{display:none!important}"
-  + "html.odbt-p .odinf .odinf-g{display:none!important}html.odbt-p .odinf .odinf-n{margin-top:0!important}"
+  + "html.odbt-p .odinf .odinf-g{display:none!important}html.odbt-p .odinf .odinf-n{margin-top:0!important}html.odbt-p header.odpx-on{padding-bottom:0!important}html.odbt-p .odinf{margin-top:10px!important}"
   + "html.odbt-p #prod_selected_options .order_quantity_area{display:none!important}"
   + "html.odbt-p .buy_btns.pc a.btn.buy{background:#1B3A5C!important;border-color:#1B3A5C!important;color:#fff!important;-webkit-text-fill-color:#fff!important}"
   + "html.odbt-p ul.odtab>li:nth-child(3){display:none!important}html.odbt-p ul.odtab>li{flex:1 1 50%!important;max-width:none!important}"
