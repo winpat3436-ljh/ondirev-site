@@ -9,7 +9,7 @@
 }catch(e){} })();
 /* 상세 리뷰 본문 접기(12/20): 3줄 넘는 리뷰에만 "더보기/접기" 버튼을 붙임. 화면에 보이는 리뷰만 확인하고, 목록이 바뀌면 다시 확인 */
 (function(){ try{
-  if(location.pathname.indexOf("shop_view") < 0) return;
+  if(!/^\/(shop_view|products)(\/|$)/i.test(location.pathname)) return;
   function mk(li){
     var btn = document.createElement("button"); btn.type = "button"; btn.className = "odrv-more"; btn.textContent = "더보기"; btn.__li = li;
     btn.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); var o = li.classList.toggle("odrv-open"); btn.textContent = o ? "접기" : "더보기"; });
@@ -48,7 +48,7 @@
 }catch(e){} })();
 /* 상세페이지 모바일 리뷰 3개: main.js가 늦게 붙어 5개 → 3개로 바뀌어 보이던 깜빡임을 막으려고, 같은 조건이면 처음부터 3개만 보이게 미리 숨김 (12/19) */
 (function(){ try{
-  if(location.pathname.indexOf("shop_view") < 0 || !/[?&]idx=1(&|#|$)/.test(location.search) || window.innerWidth > 767) return;
+  if(!/^\/(shop_view|products)(\/|$)/i.test(location.pathname) || !/[?&]idx=1(&|#|$)/.test(location.search) || window.innerWidth > 767) return;
   var q = /[?&]odtest=([a-z0-9]+)/i.exec(location.search), t2 = null;
   try{ t2 = sessionStorage.getItem("od_t2"); }catch(e){}
   if(q ? q[1] !== "1" && q[1] !== "" && (q[1] === "0" || q[1] === "pdp2") : t2 === "1") return;
@@ -59,7 +59,7 @@
 }catch(e){} })();
 /* 상세 상단 새 시안 테스트: ?odtest=pdpnew 로 들어오면 그 창에서만 보임(다른 odtest 값이면 꺼짐). 실제 손님 화면에는 안 보임 (12/19) */
 (function(){ try{
-  if(location.pathname.indexOf("shop_view") < 0 || !/[?&]idx=1(&|#|$)/.test(location.search)) return;
+  if(!/^\/(shop_view|products)(\/|$)/i.test(location.pathname) || !/[?&]idx=1(&|#|$)/.test(location.search)) return;
   var q = /[?&]odtest=([a-z0-9]+)/i.exec(location.search), on = false;
   try{ if(q) sessionStorage.setItem("od_pn", q[1] === "0" ? "0" : "1"); on = sessionStorage.getItem("od_pn") !== "0"; }catch(e){ on = !(q && q[1] === "0"); }
   if(!on) return;
@@ -71,7 +71,7 @@
 }catch(e){} })();
 /* 모바일 상세 버튼 정리 + 시험 수치 카드: 12/22 대표 요청으로 모든 모바일 손님에게 적용. ?odtest=0 으로 들어온 창에서만 꺼짐(옛 화면 확인용) */
 (function(){ try{
-  if(location.pathname.indexOf("shop_view") < 0 || !/[?&]idx=1(&|#|$)/.test(location.search)) return;
+  if(!/^\/(shop_view|products)(\/|$)/i.test(location.pathname) || !/[?&]idx=1(&|#|$)/.test(location.search)) return;
   var q = /[?&]odtest=([a-z0-9]+)/i.exec(location.search), on = true, pc = window.innerWidth > 767;
   try{ if(q) sessionStorage.setItem("od_bt", q[1] === "0" ? "0" : (q[1] === "btn" ? "1" : (sessionStorage.getItem("od_bt") || "m"))); var sv = sessionStorage.getItem("od_bt"); on = sv !== "0"; }catch(e){ on = !(q && q[1] === "0"); }
   if(!on) return;
