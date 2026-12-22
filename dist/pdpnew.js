@@ -90,7 +90,7 @@
   + '@keyframes odmDown{from{transform:translateY(-9px)}to{transform:none}}@keyframes odmOff{0%{opacity:0;transform:translateY(8px)}60%{opacity:1}100%{opacity:1;transform:none}}'
   + '@keyframes odmSeep{0%,100%{transform:none}35%,55%{transform:translateY(5px)}}'
   + '@keyframes odmRing{0%,30%{opacity:0;transform:scale(.4)}40%{opacity:.9}100%{opacity:0;transform:scale(2.1)}}'
-  + '@media (prefers-reduced-motion:reduce){.odpn .dirs *{animation:none!important}}'
+  /* 12/22: 움직임이 5px 이하로 작아서 '동작 줄이기' 설정과 상관없이 재생 (대표 PC에서 안 보이던 문제) */
   /* 5. 제품 히어로 */
   + '.odpn .hero{position:relative;margin-top:46px;overflow:hidden;text-align:center;background:linear-gradient(90deg,#CBE9F4 0%,#BBE2F3 25%,#A0D9EC 50%,#83CAE6 75%,#6ABEE0 100%)}'
   + '.odpn .hero::before{content:"";position:absolute;left:0;right:0;bottom:0;height:0;padding-bottom:97.2%;background:url(' + IMG + 'hero_wave.webp) center bottom/100% auto no-repeat;opacity:0;transition:opacity .6s ease}'
