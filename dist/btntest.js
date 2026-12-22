@@ -100,7 +100,7 @@
   + "html.odbt-c .odpx-sub{color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C!important}"
   + "}"
   /* 대표 이미지 위 수치 배지 (색 시안, 모바일·PC): 동그라미 2개 + 출처 → 그림·문구·수치 두 줄 */
-  + "html.odbt-c body.shop_view img[src*='483b3bb47805f'],html.odbt-c body.shop_view img[src*='img/pdp/main_splash.jpg']{content:url('https://winpat3436-ljh.github.io/ondirev-site/img/pdp/main_splash_s.jpg')!important}"
+  + "html.odbt-c body.shop_view img[src*='483b3bb47805f'],html.odbt-c body.shop_view img[src*='img/pdp/main_splash.jpg']{content:url('https://winpat3436-ljh.github.io/ondirev-site/img/pdp/main_splash.jpg')!important}"
   + "html.odbt-c .odpb.odbt-pbon>.rw,html.odbt-c .odpb.odbt-pbon>.fn{display:none!important}"
   + "html.odbt-c .odpb.odbt-pbon{background:none!important;box-shadow:none!important;padding:0!important;border:0!important}"
   + "html.odbt-c .odbt-pb{display:grid;gap:3px;padding:6px 8px;border-radius:9px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:none;font-family:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo',sans-serif}"
@@ -454,7 +454,8 @@
   }
   run();
   var iv = setInterval(run, 300);
-  setTimeout(function(){ clearInterval(iv); setInterval(run, 1000); }, 20000);
+  /* 12/22 속도: 20초 뒤엔 1초마다, 2분 뒤엔 멈춤(그 뒤 화면 변화는 아래 MutationObserver가 맡음) — 저사양 폰에서 계속 도는 검사 줄임 */
+  setTimeout(function(){ clearInterval(iv); var iv2 = setInterval(run, 1000); setTimeout(function(){ clearInterval(iv2); }, 100000); }, 20000);
   /* 새 요소가 붙는 순간 바로 처리: 다음 화면 그리기 전에 한 번만 실행 */
   try{
     var qd = false;

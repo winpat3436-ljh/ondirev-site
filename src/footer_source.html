@@ -45,7 +45,7 @@
 /* 페이지를 여는 동안(약 1~12초 구간)에는 화면 정리 코드들이 0.15초마다가 아니라 0.45초마다 돌게 함: 로딩 중 계속 바뀌는 화면을 따라 수십 번씩 다시 훑던 것을 줄임. 그 뒤에는 원래 간격 */
 window.__odWait = (function(){ var t0 = Date.now(); return function(base){ var age = Date.now() - t0; return (age > 1200 && age < 12000) ? Math.max(base, 450) : base; }; })();
 window.__odGet = function(name){
-  function net(){ return fetch("https://winpat3436-ljh.github.io/ondirev-site/dist/v2/" + name + "?v=" + Math.floor(Date.now() / 60000)).then(function(r){ return r.ok ? r.text() : null; }); }
+  function net(){ return fetch("https://winpat3436-ljh.github.io/ondirev-site/dist/v2/" + name + "?v=" + (window.__odVer || Math.floor(Date.now() / 60000))).then(function(r){ return r.ok ? r.text() : null; }); }
   var p = window.__odPre && window.__odPre[name];
   return p && typeof p.then === "function" ? p.then(function(t){ return t || net(); }, net) : net();
 };
@@ -3343,21 +3343,33 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
   }
   function load(dev){
     if(DATA[dev]) return; var D = DATA[dev] = { st:"loading", list:[] };
-    var seen = {}, first = 0, page = 1;
-    function step(){
-      fetchPage(dev, page).then(function(html){
-        var box = document.createElement("div"); box.innerHTML = html;
-        var lis = box.querySelectorAll("li.list_review_inner"), added = 0;
-        [].forEach.call(lis, function(li){
-          var k = keyOf(li); if(seen[k]) return; seen[k] = 1; added++;
-          var p = parse(li); D.list.push({ html:li.outerHTML, skin:p.skin, cons:p.cons });
-        });
-        if(page === 1) first = lis.length;
-        if(!added || lis.length < first || page >= 40){ D.st = "done"; renderAll(); return; }
-        page++; step();
-      }).catch(function(){ D.st = D.list.length ? "done" : "fail"; renderAll(); });
+    var seen = {}, first = 0, page = 1, failed = false, KEY = "od_rvl_" + prodIdx() + "_" + dev;
+    /* 12/22 속도: 같은 창에서 10분 안에 다시 오면 저장해 둔 리뷰 목록을 바로 씀 (리뷰 페이지 10여 번 다시 받지 않게) */
+    try{ var C = JSON.parse(sessionStorage.getItem(KEY) || "null"); if(C && Date.now() - C.t < 600000 && C.v && C.v.length){ D.list = C.v; D.st = "done"; setTimeout(renderAll, 0); return; } }catch(e){}
+    function eat(html){
+      var box = document.createElement("div"); box.innerHTML = html;
+      var lis = box.querySelectorAll("li.list_review_inner"), added = 0;
+      [].forEach.call(lis, function(li){
+        var k = keyOf(li); if(seen[k]) return; seen[k] = 1; added++;
+        var p = parse(li); D.list.push({ html:li.outerHTML, skin:p.skin, cons:p.cons });
+      });
+      return [lis.length, added];
     }
-    step();
+    function fin(){ D.st = D.list.length ? "done" : "fail"; if(!failed && D.list.length){ try{ sessionStorage.setItem(KEY, JSON.stringify({ t:Date.now(), v:D.list })); }catch(e){} } renderAll(); }
+    /* 12/22 속도: 2쪽부터는 한 번에 4쪽씩 같이 받음 (한 쪽씩 차례로 받던 것보다 3~4배 빨리 끝남). 순서대로 붙이고, 끝 쪽을 만나면 멈춤 */
+    function batch(){
+      var ps = []; for(var k = 0; k < 4 && page + k <= 40; k++) ps.push(fetchPage(dev, page + k).then(function(h){ return h; }, function(){ return null; }));
+      Promise.all(ps).then(function(hs){
+        var end = false;
+        for(var j = 0; j < hs.length; j++){ if(hs[j] == null){ failed = true; end = true; break; } var q = eat(hs[j]); if(!q[1] || q[0] < first){ end = true; break; } }
+        page += ps.length; if(end || page > 40){ fin(); return; } batch();
+      });
+    }
+    fetchPage(dev, 1).then(function(html){
+      var q = eat(html); first = q[0];
+      if(!q[1]){ fin(); return; }
+      page = 2; batch();
+    }).catch(function(){ failed = true; fin(); });
   }
 
   /* V2 30초 요약용: 전체 리뷰의 피부·고민 태그를 넘겨줌 (리뷰 목록과 같은 데이터, 한 번만 불러옴) */
@@ -4954,7 +4966,7 @@ html body .od-rvtag[data-rv].m svg{ width:10px; height:10px; }
   if(window.__odvMount) return; window.__odvMount = true;
   document.documentElement.classList.add("odv-page");
   setTimeout(function(){ document.documentElement.classList.add("odv-mounted"); }, 3000);
-  var SRC = "https://winpat3436-ljh.github.io/ondirev-site/directioncheck/widget.html?v=" + Math.floor(Date.now()/60000);
+  var SRC = "https://winpat3436-ljh.github.io/ondirev-site/directioncheck/widget.html?v=" + (window.__odVer || Math.floor(Date.now() / 60000));
   function mount(html){
     if(document.querySelector(".odv-root[data-odv-new]")) return;
     var old = document.querySelectorAll(".odv-root");
@@ -5520,7 +5532,7 @@ html body .odpb.v5.v6 .rw{gap:4px}html body .odpb.v5.v6 .sl{width:64px;height:64
   function part(a, b){ var i = html.indexOf("@@" + a + "@@"), j = html.indexOf("@@" + b + "@@"); return i < 0 || j < 0 ? "" : html.slice(i + a.length + 4, j); }
   function ensure(){
     if(root) return Promise.resolve(root);
-    if(!loading) loading = fetch(BASE + "cart.html?v=" + Math.floor(Date.now() / 60000)).then(function(r){ return r.ok ? r.text() : Promise.reject(); }).then(function(t){
+    if(!loading) loading = fetch(BASE + "cart.html?v=" + (window.__odVer || Math.floor(Date.now() / 60000))).then(function(r){ return r.ok ? r.text() : Promise.reject(); }).then(function(t){
       html = t;
       var st = document.createElement("div"); st.innerHTML = html.slice(0, html.indexOf("@@CX@@")); while(st.firstChild) document.head.appendChild(st.firstChild);
       root = document.createElement("div"); root.className = "odv2 odv2-ov"; root.innerHTML = part("CX", "SX") + part("SX", "END");
@@ -5760,7 +5772,7 @@ html body .odpb.v5.v6 .rw{gap:4px}html body .odpb.v5.v6 .sl{width:64px;height:64
     if(!PANE){ var w = document.createElement("div"); w.className = "odv2 mz-w"; PANE = document.createElement("div"); w.appendChild(PANE); col.appendChild(w); }
     function go(){ render(); window.scrollTo(0, Math.max(0, PANE.getBoundingClientRect().top + window.pageYOffset - 140)); }
     if(cssOk){ go(); return; }
-    fetch(BASE + "my.html?v=" + Math.floor(Date.now() / 60000)).then(function(r){ return r.ok ? r.text() : ""; }).then(function(t){
+    fetch(BASE + "my.html?v=" + (window.__odVer || Math.floor(Date.now() / 60000))).then(function(r){ return r.ok ? r.text() : ""; }).then(function(t){
       var st = document.createElement("div"); st.innerHTML = t.slice(0, t.indexOf("@@END@@")); while(st.firstChild) document.head.appendChild(st.firstChild); cssOk = true; go();
     })["catch"](function(){ cssOk = true; go(); });
   }
