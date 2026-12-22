@@ -97,6 +97,16 @@
   + "html.odbt-c .od-mtotal small{color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C!important}"
   + "html.odbt-c .odpx-sub{color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C!important}"
   + "}"
+  /* 대표 이미지 위 수치 배지 (색 시안, 모바일·PC): 동그라미 2개 + 출처 → 그림·문구·수치 두 줄 */
+  + "html.odbt-c .odpb.odbt-pbon>.rw,html.odbt-c .odpb.odbt-pbon>.fn{display:none!important}"
+  + "html.odbt-c .odpb.odbt-pbon{background:none!important;box-shadow:none!important;padding:0!important;border:0!important}"
+  + "html.odbt-c .odbt-pb{display:grid;gap:6px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(27,58,92,.10);font-family:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo',sans-serif}"
+  + "html.odbt-c .odbt-pb .r{display:grid;grid-template-columns:20px auto auto;align-items:center;gap:6px;white-space:nowrap}"
+  + "html.odbt-c .odbt-pb svg{width:20px;height:20px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}"
+  + "html.odbt-c .odbt-pb .r:nth-child(1) svg{stroke:#4B86B4}html.odbt-c .odbt-pb .r:nth-child(2) svg{stroke:#1B3A5C}"
+  + "html.odbt-c .odbt-pb span{font-size:11px;font-weight:600;color:#1E2A3A;-webkit-text-fill-color:#1E2A3A;letter-spacing:-.02em}"
+  + "html.odbt-c .odbt-pb b{font-size:13.5px;font-weight:800;color:#111;-webkit-text-fill-color:#111;letter-spacing:-.02em;text-align:right;margin-left:4px}"
+  + "@media (min-width:992px){html.odbt-c .odbt-pb{gap:8px;padding:12px 15px;border-radius:14px}html.odbt-c .odbt-pb .r{grid-template-columns:26px auto auto;gap:8px}html.odbt-c .odbt-pb svg{width:26px;height:26px}html.odbt-c .odbt-pb span{font-size:14px}html.odbt-c .odbt-pb b{font-size:18px}}"
   /* ===== PC(768px 이상): html.odbt-p ===== */
   + "@media (min-width:768px){"
   + "html.odbt-p .odn-pc a.k{display:none!important}"
@@ -315,6 +325,20 @@
     hd.parentNode.insertBefore(d, hd.nextSibling);
     c.classList.add("odbt-clon");
   }
+  /* 대표 이미지 수치 배지 다시 그리기 (색 시안) */
+  function heroBadge(){
+    if(!H.classList.contains("odbt-c")) return;
+    var bx = document.querySelector(".odpb.v6");
+    if(!bx || bx.querySelector(".odbt-pb")) return;
+    var bs = bx.querySelectorAll(".rw .sl b");
+    if(bs.length < 2) return;
+    function v(e){ return (e.textContent || "").replace(/[*\s]/g, "").replace(/%+$/, "") + "%"; }
+    var I1 = '<svg viewBox="0 0 40 40"><path d="M15 6C15 6 6.5 16.5 6.5 22.5a8.5 8.5 0 0 0 17 0C23.5 16.5 15 6 15 6Z"/><path d="M29 18c0 0-5.5 6.2-5.5 9.8a5.5 5.5 0 0 0 11 0C34.5 24.2 29 18 29 18Z"/></svg>';
+    var I2 = '<svg viewBox="0 0 40 40"><path d="M17 5C17 5 7.5 16.5 7.5 23.5a9.5 9.5 0 0 0 17.2 5.6"/><path d="M17 5c0 0 5.2 6.3 7.8 12"/><circle cx="28" cy="25" r="6.5"/><path d="M28 21.5V25l2.4 1.6"/></svg>';
+    var d = document.createElement("span"); d.className = "odbt-pb";
+    d.innerHTML = '<span class="r">' + I1 + '<span>수분 보습</span><b>' + v(bs[0]) + '</b></span><span class="r">' + I2 + '<span>수분 증발 감소</span><b>' + v(bs[1]) + '</b></span>';
+    bx.appendChild(d); bx.classList.add("odbt-pbon");
+  }
   function runPC(){
     if(mobile() || !H.classList.contains("odbt-p")) return;
     try{ pcClinical(); }catch(e){}
@@ -324,6 +348,7 @@
   }
 
   function run(){
+    try{ heroBadge(); }catch(e){}
     runPC();
     if(!mobile()) return;
     try{ qaGuard(); }catch(e){}
