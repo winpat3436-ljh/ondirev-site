@@ -71,6 +71,26 @@
   + "html.odbt-c .od-rvtag.m{background:#E3EEF8!important;color:#2F6E9E!important;-webkit-text-fill-color:#2F6E9E!important}"
   + "html.odbt-c #first_review .odv2-pager button.on{background:#4B86B4!important;border-color:#4B86B4!important}"
   + "html.odbt-c .odbt-pc .h{color:#4B86B4!important}"
+  /* 가격 카드: 위아래 배경을 흰색 하나로, 작은 회색 글자를 키우고 진하게 */
+  + "html.odbt-c .odpx .odt2-pc{background:#fff!important;border:1px solid #DCE6F0!important}"
+  + "html.odbt-c .odpx .odt2-pc .tm{background:#F7FAFC!important;border-top:1px solid #E3EAF1!important}"
+  + "html.odbt-c .odpx .odt2-pc span.k{color:#1E2A3A!important;-webkit-text-fill-color:#1E2A3A!important;font-size:15px!important;font-weight:700!important}"
+  + "html.odbt-c .odpx .odt2-pc span.k small{font-size:13px!important;font-weight:500!important;color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C!important}"
+  + "html.odbt-c .odpx .odt2-pc s{font-size:13px!important;color:#6B7A8C!important;-webkit-text-fill-color:#6B7A8C!important}"
+  + "html.odbt-c .odpx .odt2-pc .tm span{font-size:13.5px!important;color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C!important}"
+  + "html.odbt-c .odpx .odt2-pc .odt2-tmv{font-size:15px!important;font-weight:700!important;color:#1E2A3A!important;-webkit-text-fill-color:#1E2A3A!important;font-variant-numeric:tabular-nums}"
+  /* 공식몰 혜택 박스: 11px 회색 글자를 12.5px 진한 글자로, 아이콘은 하늘색 */
+  + "html.odbt-c .ben{background:#fff!important;border:1px solid #DCE6F0!important}"
+  + "html.odbt-c .ben .ben-h{font-size:12.5px!important;letter-spacing:.08em!important;color:#1E2A3A!important;-webkit-text-fill-color:#1E2A3A!important}"
+  + "html.odbt-c .ben .ben-h span{font-size:13px!important;letter-spacing:0!important;color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C!important}"
+  + "html.odbt-c .ben .ben-g>div{background:#F7FAFC!important;box-shadow:none!important;border:1px solid #EEF2F6!important}"
+  + "html.odbt-c .ben .ben-g i{background:#E3EEF8!important}html.odbt-c .ben .ben-g i svg *{stroke:#2F6E9E!important}"
+  + "html.odbt-c .ben .ben-g b{font-size:14.5px!important;color:#1E2A3A!important;-webkit-text-fill-color:#1E2A3A!important}"
+  + "html.odbt-c .ben .ben-g small{font-size:12.5px!important;color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C!important}"
+  /* 그 밖의 작은 회색 글자 */
+  + "html.odbt-c .odqa-t small{color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C!important}"
+  + "html.odbt-c .od-mtotal small{color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C!important}"
+  + "html.odbt-c .odpx-sub{color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C!important}"
   + "}"
   /* ===== PC(768px 이상): html.odbt-p ===== */
   + "@media (min-width:768px){"
