@@ -168,7 +168,7 @@
     + '<div class="ben rv"><div class="ben-h">ONDIREV OFFICIAL<span>공식몰 혜택</span></div><div class="ben-g">'
     +   '<div><i>' + ICON.truck + '</i><b>2개부터<br>무료배송</b><small>2개 이상 구매 시</small></div>'
     +   '<div><i>' + ICON.cpn + '</i><b>2,000원<br>할인쿠폰</b><small>카카오 채널 추가</small></div>'
-    +   '<div><i>' + ICON.sh + '</i><b>공식몰<br>정품</b><small>온디레브 직접 발송</small></div>'
+    +   '<div><i>' + ICON.sh + '</i><b>공식몰<br>정품</b><small>적립금 지급</small></div>'
     + '</div></div>'
     /* 연말 프로모션 카드는 12/20 대표 요청으로 뺌 */
     + (d.rate ? '<div class="rate rv d2" data-go="review"><div class="sc"><small>리뷰 평점</small><b>' + d.rate + '</b><div class="st">★★★★★</div></div><div class="tx">리뷰 <b>' + d.cnt + '개</b>의 평균 평점이에요.<br><u>리뷰 보러 가기 ›</u></div></div>' : '')

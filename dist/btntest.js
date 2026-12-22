@@ -7,7 +7,7 @@
   /* 모바일 색 조절 시안: ?odtest=color 로 들어온 창에서만 (12/22) */
   try{ var cq = /[?&]odtest=([a-z0-9]+)/i.exec(location.search); if(cq && cq[1] === "color") sessionStorage.setItem("od_c", "1"); if(cq && cq[1] === "0") sessionStorage.removeItem("od_c"); if(sessionStorage.getItem("od_c") === "1") H.classList.add("odbt-c"); }catch(e){}
   /* 12/22 대표 확정: 모바일은 색·가독성 조절을 모든 손님에게 적용 */
-  if(window.innerWidth <= 767) H.classList.add("odbt-c");
+  H.classList.add("odbt-c");  /* 12/22: PC도 적용 */
   var css = ""
   + "@media (max-width:767px){"
   /* 위쪽 찜·공유 */
@@ -110,6 +110,39 @@
   + "html.odbt-c .odbt-pb span{font-size:11px;font-weight:600;color:#1E2A3A;-webkit-text-fill-color:#1E2A3A;letter-spacing:-.02em}"
   + "html.odbt-c .odbt-pb b{font-size:11.5px;font-weight:800;color:#111;-webkit-text-fill-color:#111;letter-spacing:-.02em;text-align:right;margin-left:2px}"
   + "@media (min-width:992px){html.odbt-c .odbt-pb{gap:5px;padding:9px 12px;border-radius:11px}html.odbt-c .odbt-pb .r{grid-template-columns:19px auto;gap:6px}html.odbt-c .odbt-pb svg{width:19px;height:19px}html.odbt-c .odbt-pb span{font-size:12.5px}html.odbt-c .odbt-pb b{font-size:15px}}"
+  /* ===== PC 색·가독성 (12/22): 모바일과 같은 원칙, 남색은 구매하기에만 ===== */
+  + "@media (min-width:768px){"
+  + "html.odbt-c .odpx-tt{color:#1E2A3A!important;-webkit-text-fill-color:#1E2A3A!important}"
+  + "html.odbt-c .odpx-sub{color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C!important}"
+  + "html.odbt-c .odn-pc{background:#fff!important;border:1px solid #DCE6F0!important}"
+  + "html.odbt-c .odn-pc .t{color:#1E2A3A!important;-webkit-text-fill-color:#1E2A3A!important}"
+  + "html.odbt-c .odn-pc .p,html.odbt-c .odn-pc .p b,html.odbt-c .odn-pc .p strong{color:#1E2A3A!important;-webkit-text-fill-color:#1E2A3A!important}"
+  + "html.odbt-c .odn-pc .p s,html.odbt-c .odn-pc s{color:#6B7A8C!important;-webkit-text-fill-color:#6B7A8C!important}"
+  + "html.odbt-c .odn-pc .c{color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C!important}"
+  + "html.odbt-c .odn-pc p.s{font-size:13.5px!important;color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C!important}"
+  + "html.odbt-c .odinf .odinf-n{color:#1E2A3A!important;-webkit-text-fill-color:#1E2A3A!important}"
+  + "html.odbt-c .odqa-t b{color:#1E2A3A!important;-webkit-text-fill-color:#1E2A3A!important}"
+  + "html.odbt-c .odqa-t small{color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C!important}"
+  + "html.odbt-c .odqa-t.on{box-shadow:0 2px 6px rgba(19,38,58,.08),inset 0 0 0 1.5px #4B86B4!important}"
+  + "html.odbt-c .odqa-t em{background:#E3EEF8!important;color:#2F6E9E!important;-webkit-text-fill-color:#2F6E9E!important}"
+  + "html.odbt-c .odqa-h small{color:#4B86B4!important;-webkit-text-fill-color:#4B86B4!important}"
+  + "html.odbt-c #prod_selected_options .opt_block.total .total_price,html.odbt-c #prod_selected_options .opt_block.total strong{color:#1E2A3A!important;-webkit-text-fill-color:#1E2A3A!important}"
+  + "html.odbt-c .buy_btns.pc a.btn.cart{color:#1E2A3A!important;-webkit-text-fill-color:#1E2A3A!important;border-color:#C9D5E2!important}"
+  + "html.odbt-c .odbt-t i{color:#4B86B4!important;-webkit-text-fill-color:#4B86B4!important}"
+  + "html.odbt-c #first_review i.t{background:#EEF3F8!important;color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C!important;border-color:#EEF3F8!important}"
+  + "html.odbt-c .od-rvtag{background:#E3EEF8!important;color:#2F6E9E!important;-webkit-text-fill-color:#2F6E9E!important}"
+  + "html.odbt-c #first_review .odv2-pager button.on{background:#4B86B4!important;border-color:#4B86B4!important}"
+  + "html.odbt-c .ben{background:#fff!important;border:1px solid #DCE6F0!important}"
+  + "html.odbt-c .ben .ben-h{letter-spacing:.08em!important;color:#1E2A3A!important;-webkit-text-fill-color:#1E2A3A!important}"
+  + "html.odbt-c .ben .ben-h span{letter-spacing:0!important;color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C!important}"
+  + "html.odbt-c .ben .ben-g>div{background:#F7FAFC!important;box-shadow:none!important;border:1px solid #EEF2F6!important}"
+  + "html.odbt-c .ben .ben-g i{background:#E3EEF8!important}html.odbt-c .ben .ben-g i svg *{stroke:#2F6E9E!important}"
+  + "html.odbt-c .ben .ben-g b{color:#1E2A3A!important;-webkit-text-fill-color:#1E2A3A!important}"
+  + "html.odbt-c .ben .ben-g small{color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C!important}"
+  + "html.odbt-c .rate small,html.odbt-c .rate .tx{color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C!important}"
+  + "html.odbt-c .rate .sc b{color:#1E2A3A!important;-webkit-text-fill-color:#1E2A3A!important}"
+  + "html.odbt-c .rate .st{color:#4B86B4!important;-webkit-text-fill-color:#4B86B4!important}"
+  + "}"
   /* ===== PC(768px 이상): html.odbt-p ===== */
   + "@media (min-width:768px){"
   + "html.odbt-p .odn-pc a.k{display:none!important}"
