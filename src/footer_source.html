@@ -6007,7 +6007,7 @@ html body .odn-pc + .odts .odts-s{color:#fff!important;-webkit-text-fill-color:#
 }
 @media (min-width:768px){.odn-pc .gn{display:none!important}}
 /* 상세페이지 대표 이미지: 기존 사진이 먼저 보이지 않게 CSS로 즉시 교체 (상품 목록·썸네일은 원본 유지) */
-body.shop_view img[src*="483b3bb47805f"]{content:url("https://winpat3436-ljh.github.io/ondirev-site/img/pdp/main_splash.jpg")}
+body.shop_view img[src*="483b3bb47805f"],body.shop_view img[src*="6dde54c599ba5"]{content:url("https://winpat3436-ljh.github.io/ondirev-site/img/pdp/main_splash.jpg")}
 </style><!-- /odm2 -->
 <!-- 상세 연말 세트 특가 애니메이션 (12/31까지) -->
 <script>
@@ -6053,9 +6053,9 @@ body.shop_view img[src*="483b3bb47805f"]{content:url("https://winpat3436-ljh.git
     if(!(/^\/shop_view(\/|$)/i.test(location.pathname) || (/^\/products(\/|$)/i.test(location.pathname) && /[?&]idx=\d/.test(location.search)))) return;
     var NEW = "https://winpat3436-ljh.github.io/ondirev-site/img/pdp/main_splash.jpg"; try{ var pl = new Image(); pl.src = NEW; }catch(e){}
     function sw(){
-      [].forEach.call(document.querySelectorAll('img[src*="483b3bb47805f"],img[data-src*="483b3bb47805f"],img[data-original*="483b3bb47805f"],img[srcset*="483b3bb47805f"]'), function(i){
+      [].forEach.call(document.querySelectorAll('img[src*="483b3bb47805f"],img[data-src*="483b3bb47805f"],img[data-original*="483b3bb47805f"],img[srcset*="483b3bb47805f"],img[src*="6dde54c599ba5"],img[data-src*="6dde54c599ba5"],img[data-original*="6dde54c599ba5"],img[srcset*="6dde54c599ba5"]'), function(i){
         var s = (i.currentSrc || i.src || "") + " " + (i.getAttribute("data-original") || "") + " " + (i.getAttribute("data-src") || "");
-        if(s.indexOf("483b3bb47805f") > -1 && i.getAttribute("data-odmi") !== "1"){
+        if((s.indexOf("483b3bb47805f") > -1 || s.indexOf("6dde54c599ba5") > -1) && i.getAttribute("data-odmi") !== "1"){
           i.setAttribute("data-odmi", "1"); i.removeAttribute("srcset"); i.src = NEW;
         }
       });

@@ -108,7 +108,7 @@ html body .odn-pc + .odts .odts-s{color:#fff!important;-webkit-text-fill-color:#
 /* ===== /odm2 ===== */
 
 /* 상세페이지 대표 이미지: 기존 사진이 먼저 보이지 않게 CSS로 즉시 교체 (상품 목록·썸네일은 원본 유지) */
-body.shop_view img[src*="483b3bb47805f"]{content:url("https://winpat3436-ljh.github.io/ondirev-site/img/pdp/main_splash.jpg")}
+body.shop_view img[src*="483b3bb47805f"],body.shop_view img[src*="6dde54c599ba5"]{content:url("https://winpat3436-ljh.github.io/ondirev-site/img/pdp/main_splash.jpg")}
 /* 대표 사진 효능 칩 v2 (12/16): 인체적용시험 수치 */
 .odpb.v2{right:12px;top:12px;flex-direction:column;align-items:stretch;gap:0;padding:8px 12px 7px;border-radius:14px;background:rgba(255,255,255,.88);box-shadow:0 4px 14px rgba(19,38,58,.10)}
 .odpb.v2 .h{font-size:9.5px;font-weight:700;line-height:1;letter-spacing:.06em;color:#4B86B4;-webkit-text-fill-color:#4B86B4;white-space:nowrap}

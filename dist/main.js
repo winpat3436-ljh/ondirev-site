@@ -59,9 +59,9 @@ window.__odAP=function(f){var k=0;function g(){if(k++)return;try{f()}catch(e){}}
     if(!(/^\/shop_view(\/|$)/i.test(location.pathname) || (/^\/products(\/|$)/i.test(location.pathname) && /[?&]idx=\d/.test(location.search)))) return;
     var NEW = "https://winpat3436-ljh.github.io/ondirev-site/img/pdp/main_splash.jpg"; try{ var pl = new Image(); pl.src = NEW; }catch(e){}
     function sw(){
-      [].forEach.call(document.querySelectorAll('img[src*="483b3bb47805f"],img[data-src*="483b3bb47805f"],img[data-original*="483b3bb47805f"],img[srcset*="483b3bb47805f"]'), function(i){
+      [].forEach.call(document.querySelectorAll('img[src*="483b3bb47805f"],img[data-src*="483b3bb47805f"],img[data-original*="483b3bb47805f"],img[srcset*="483b3bb47805f"],img[src*="6dde54c599ba5"],img[data-src*="6dde54c599ba5"],img[data-original*="6dde54c599ba5"],img[srcset*="6dde54c599ba5"]'), function(i){
         var s = (i.currentSrc || i.src || "") + " " + (i.getAttribute("data-original") || "") + " " + (i.getAttribute("data-src") || "");
-        if(s.indexOf("483b3bb47805f") > -1 && i.getAttribute("data-odmi") !== "1"){
+        if((s.indexOf("483b3bb47805f") > -1 || s.indexOf("6dde54c599ba5") > -1) && i.getAttribute("data-odmi") !== "1"){
           i.setAttribute("data-odmi", "1"); i.removeAttribute("srcset"); i.src = NEW;
         }
       });
