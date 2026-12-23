@@ -212,6 +212,18 @@
     /* 칸을 숨겨 둔 상태에서도 판단할 수 있게 크기 대신 '카카오가 버튼을 그려 넣었는지'로 봄 (노출 대기 중엔 비어 있음) */
     return !!(c && c.childElementCount > 0);
   }
+  /* 12/23 점검용: 주소 끝에 ?oddbg=1 을 붙여 열면 톡체크아웃 버튼 상태를 화면 위에 표시 (평소에는 아무것도 안 함) */
+  if(/[?&]oddbg=1/.test(location.search)){
+    var dbgT0 = Date.now();
+    setInterval(function(){
+      var d = document.getElementById("od-dbg");
+      if(!d){ d = document.createElement("div"); d.id = "od-dbg"; d.style.cssText = "position:fixed;left:6px;right:6px;bottom:90px;z-index:2147483647;background:rgba(0,0,0,.82);color:#fff;-webkit-text-fill-color:#fff;font:11px/1.45 monospace;padding:8px;border-radius:8px;white-space:pre-wrap;word-break:break-all;pointer-events:none"; document.body.appendChild(d); }
+      var ids = ["create-kakao-checkout-button","create-kakao-checkout-button-mobile"].map(function(i){ var e = document.getElementById(i); return i.replace("create-kakao-checkout-button","cb") + ":" + (e ? (e.childElementCount + "/" + e.innerHTML.length + (e.closest(".odbt-q") ? "(in q)" : "")) : "없음"); }).join("  ");
+      var res = []; try{ performance.getEntriesByType("resource").forEach(function(r){ if(/pay\.kakao|checkout\/pay\/sdk/.test(r.name)) res.push(r.name.replace(/^https:\/\//,"").slice(0,48) + " " + Math.round(r.duration) + "ms" + (r.responseStatus ? " s" + r.responseStatus : "")); }); }catch(e){}
+      var q = document.querySelector(".odbt-q");
+      d.textContent = "t=" + Math.round((Date.now() - dbgT0) / 1000) + "s  guest=" + (!document.body.classList.contains("loggedin")) + "  kakaoCheckout=" + (typeof window.kakaoCheckout) + "\n" + ids + "\nq=" + (q ? q.className : "없음") + "  tc=" + H.classList.contains("odbt-tc") + "\n" + (res.join("\n") || "카카오 요청 없음") + "\n" + location.pathname + location.search.slice(0, 60);
+    }, 1000);
+  }
   function quick(after){
     if(member() || !after || !after.parentNode) return null;
     var q = document.querySelector(".odbt-q");
