@@ -245,6 +245,8 @@
     if(!og) return;
     if(og.getBoundingClientRect().top >= window.innerHeight - 4) window.__odNativeOpen = 0;
   }
+  /* 옵션 창을 닫은 직후 스크롤하지 않아도 바로 우리 하단바로 돌아오게: 창이 열렸던 동안만 0.4초마다 확인 */
+  setInterval(function(){ if(!window.__odNativeOpen || !mobile()) return; sheetGuard(); if(!window.__odNativeOpen){ try{ window.dispatchEvent(new Event("scroll")); }catch(e){} } }, 400);
   /* 모바일 하단 고정바 */
   function barExtras(){
     var bb = document.querySelector(".od-buybar"), inn = bb && bb.querySelector(".od-buybar-in");

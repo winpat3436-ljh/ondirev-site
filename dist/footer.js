@@ -93,10 +93,10 @@ window.__odVer = window.__odVer || (function(){ try{ if(localStorage.getItem("od
 }catch(e){} })();
 /* 모바일 상세 버튼 정리 + 시험 수치 카드: 12/22 대표 요청으로 모든 모바일 손님에게 적용. ?odtest=0 으로 들어온 창에서만 꺼짐(옛 화면 확인용) */
 (function(){ try{
-  if(!(/^\/shop_view(\/|$)/i.test(location.pathname) || (/^\/products(\/|$)/i.test(location.pathname) && /[?&]idx=\d/.test(location.search))) || !/[?&]idx=1(&|#|$)/.test(location.search)) return;
+  if(!(/^\/shop_view(\/|$)/i.test(location.pathname) || (/^\/products(\/|$)/i.test(location.pathname) && /[?&]idx=\d/.test(location.search))) || !/[?&]idx=1(&|#|$)/.test(location.search)){ document.documentElement.classList.add("odbt-off"); return; }
   var q = /[?&]odtest=([a-z0-9]+)/i.exec(location.search), on = true, pc = window.innerWidth > 767;
   try{ if(q) sessionStorage.setItem("od_bt", q[1] === "0" ? "0" : (q[1] === "btn" ? "1" : (sessionStorage.getItem("od_bt") || "m"))); var sv = sessionStorage.getItem("od_bt"); on = sv !== "0"; }catch(e){ on = !(q && q[1] === "0"); }
-  if(!on) return;
+  if(!on){ document.documentElement.classList.add("odbt-off"); return; }
   /* 12/23 회원(body.loggedin) 구매 영역: 파일이 늦게 와도 예전 배치가 먼저 보이지 않게 여기서 먼저 적용 */
   try{ var mw = document.createElement("style"); mw.id = "odbt-early-mem"; mw.textContent = "html body.loggedin ._kakao_talkpay_container{display:none!important}@media (max-width:767px){html body.loggedin .od-mbtns{grid-template-columns:minmax(0,1fr) minmax(0,.5fr)!important}html body.loggedin .od-mbtns .od-m-buy{grid-column:1/-1}html body.loggedin .od-mbtns .od-m-wish{display:flex!important}}@media (min-width:768px){html body.loggedin .buy_btns.pc{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,.5fr);gap:8px}html body.loggedin .buy_btns.pc>a{width:auto!important;margin:0!important;float:none!important}html body.loggedin .buy_btns.pc>a.btn.buy{grid-column:1/-1}}"; (document.head || document.documentElement).appendChild(mw); }catch(e){}
   /* PC: 12/22 대표 요청으로 모든 PC 손님에게 적용(?odtest=0 이면 그 창만 꺼짐). 깜빡임 방지용 스타일을 먼저 넣고, 임상 카드는 새로 그려질 때까지 잠깐 가려 둠(최대 3초) */
