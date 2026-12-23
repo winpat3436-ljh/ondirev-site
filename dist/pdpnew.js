@@ -73,6 +73,8 @@
   + '.odpn .dirs .on::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.12) 50%,transparent 65%);transform:translateX(-100%);animation:odpnSh 5s ease-in-out 1s infinite}'
   /* 4-1. 6방향 목록 애니메이션 D안 (12/22): 처음 한 번 방향대로 그려지고, IN만 3초마다 스며드는 움직임 반복. 빛 지나가는 효과는 뺌 */
   + '.odpn .dirs .on::after{display:none!important;animation:none!important}'
+  /* 12/23: '적립금 지급' 글자는 화면에만 그림 — 아임웹 모바일 구매영역 코드가 '적립·배송' 글자가 있는 상자 뒤에 구매영역을 끼우는데, 이 혜택 상자를 그 자리로 잘못 골라 구매영역이 사라지던 문제 방지 */
+  + '.odpn .ben-g small.odbn-t::after{content:attr(data-t)}'
   + '.odpn .dirs .d1{--i:0}.odpn .dirs .d2{--i:1}.odpn .dirs .d3{--i:2}.odpn .dirs .d4{--i:3}.odpn .dirs .d5{--i:4}.odpn .dirs .d6{--i:5}'
   + '.odpn .dirs .mv{transform-box:fill-box;transform-origin:center}'
   + '.odpn .dirs .rp{fill:none;stroke:#A8C8E8!important;stroke-width:1.4;opacity:0;transform-box:fill-box;transform-origin:center}'
@@ -190,7 +192,7 @@
     + '<div class="ben rv"><div class="ben-h">ONDIREV OFFICIAL<span>공식몰 혜택</span></div><div class="ben-g">'
     +   '<div><i>' + ICON.truck + '</i><b>2개부터<br>무료배송</b><small>2개 이상 구매 시</small></div>'
     +   '<div><i>' + ICON.cpn + '</i><b>2,000원<br>할인쿠폰</b><small>카카오 채널 추가</small></div>'
-    +   '<div><i>' + ICON.sh + '</i><b>공식몰<br>정품</b><small>적립금 지급</small></div>'
+    +   '<div><i>' + ICON.sh + '</i><b>공식몰<br>정품</b><small class="odbn-t" data-t="적립금 지급" aria-label="적립금 지급"></small></div>'
     + '</div></div>'
     /* 연말 프로모션 카드는 12/20 대표 요청으로 뺌 */
     + (d.rate ? '<div class="rate rv d2" data-go="review"><div class="sc"><small>리뷰 평점</small><b>' + d.rate + '</b><div class="st">★★★★★</div></div><div class="tx">리뷰 <b>' + d.cnt + '개</b>의 평균 평점이에요.<br><u>리뷰 보러 가기 ›</u></div></div>' : '')
