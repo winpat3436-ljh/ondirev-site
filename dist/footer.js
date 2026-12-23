@@ -1,3 +1,5 @@
+/* 12/23 옛 상품 주소(/IN/?idx=1 등 메뉴 경로)로 들어오면 지금 상세페이지(/shop_view/?idx=1)로 이동. 주소 뒤 값(__ktco_ch__ 등 유입 추적)은 그대로 넘김 */
+try{ (function(){ var p = location.pathname, q = location.search; if(!/[?&]idx=\d+/.test(q)) return; if(/^\/(shop_view|products|shop_payment|shop_cart|admin)(\/|$)/i.test(p)) return; if(document.body && document.body.classList.contains("shop_view")) location.replace("/shop_view/" + q + location.hash); })(); }catch(e){}
 /* 12/23 연말 로고 장식: 2027-01-01 0시(한국)부터 숨김 */
 try{ if(Date.now() >= Date.UTC(2026,11,31,15,0,0)) document.documentElement.classList.add("od-xm-off"); }catch(e){}
 /* 12/22 속도: 파일 주소 끝 숫자를 시간마다 바꾸지 않고 고정 → 다른 페이지로 이동하거나 다시 들어올 때 이미 받은 파일을 다시 쓰게 함(새 버전은 최대 10분 안에 반영). ?od_fresh=1 로 들어온 브라우저는 예전처럼 매번 새로 받음 */
