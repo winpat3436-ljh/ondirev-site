@@ -356,8 +356,9 @@
   }
 
   function bar(){
-    var m = document.querySelector(".od-mbtns");
-    var past = !!(m && m.getBoundingClientRect().bottom < 0);
+    /* 12/23: 중간 구매 영역(.od-mbtns)이 가끔 안 그려지는 경우에도 하단바가 뜨게 → 가격 카드 기준, 그것도 없으면 스크롤 700px 기준 */
+    var m = document.querySelector(".od-mbtns") || document.querySelector(".od-mbuy") || document.querySelector(".odpx");
+    var past = m ? m.getBoundingClientRect().bottom < 0 : (window.pageYOffset || document.documentElement.scrollTop || 0) > 700;
     if(H.classList.contains("odbt-past") !== past) H.classList.toggle("odbt-past", past);
   }
   window.addEventListener("scroll", function(){ if(mobile()) try{ sheetGuard(); bar(); }catch(e){} }, {passive:true});
