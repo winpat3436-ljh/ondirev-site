@@ -183,7 +183,9 @@
   + "html.odbt-p .odbt-t{display:flex;flex-direction:column;gap:6px;margin:12px 2px 0;font-size:13px;line-height:1.4;color:#3E4C5C;-webkit-text-fill-color:#3E4C5C}"
   + "html.odbt-p .odbt-t div{display:flex;align-items:center;gap:7px}html.odbt-p .odbt-t i{font-style:normal;font-weight:800;color:#1B3A5C;-webkit-text-fill-color:#1B3A5C}"
   + "html.odbt-p .odbt-t a{color:#3E4C5C!important;-webkit-text-fill-color:#3E4C5C;text-decoration:underline!important;text-underline-offset:3px}"
-  + "}";
+  + "}"
+  /* 12/23 카카오 로그인 + 간편구매(톡체크아웃) / 회원은 구매하기만 — 대표 승인 시안 */
+  + "html.odbt .odbt-q{margin:14px 0 0}html.odbt .odbt-q .dv{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:11.5px;line-height:1;color:#8A97A8;-webkit-text-fill-color:#8A97A8;letter-spacing:.02em;white-space:nowrap}html.odbt .odbt-q .dv:before,html.odbt .odbt-q .dv:after{content:'';flex:1 1 auto;height:1px;background:#E6ECF2}html.odbt .odbt-q .gr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start}html.odbt .odbt-q.no-tc .gr{grid-template-columns:minmax(0,1fr)}html.odbt .odbt-q.no-tc .tc{display:none}html.odbt .odbt-q .kl{display:flex;align-items:center;justify-content:center;gap:6px;height:46px;border-radius:12px;background:#FEE500;color:#191919!important;-webkit-text-fill-color:#191919;font-size:14px;font-weight:700;text-decoration:none!important;font-family:inherit;white-space:nowrap}html.odbt .odbt-q .kl svg{width:16px;height:16px;flex:none}html.odbt .odbt-q .tb{min-height:46px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:12px}html.odbt .odbt-q .tb ._kakao_talkpay_container{width:100%;display:block!important}html.odbt .odbt-q .s{margin:6px 0 0;font-size:11.5px;line-height:1.45;text-align:center;color:#5B6878;-webkit-text-fill-color:#5B6878;word-break:keep-all}html.odbt .odbt-q .s b{font-weight:600;color:#4B86B4;-webkit-text-fill-color:#4B86B4}html.odbt .odbt-q .s i{display:block;font-style:normal}html.odbt .odbt-q.no-tc .s i{display:inline}html.odbt .odbt-q.no-tc .s i:before{content:' · '}html.odbt body.loggedin .odbt-q{display:none!important}html.odbt body.loggedin ._kakao_talkpay_container{display:none!important}html.odbt .odbt-mb{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#EEF4FA;font-size:12.5px;line-height:1.55;color:#1E2A3A;-webkit-text-fill-color:#1E2A3A}html.odbt .odbt-mb .a{display:flex;align-items:center;gap:6px;font-weight:600}html.odbt .odbt-mb svg{width:15px;height:15px;flex:none;fill:none;stroke:#4B86B4;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}html.odbt .odbt-mb .b{padding-left:21px;color:#5B6878;-webkit-text-fill-color:#5B6878}html.odbt body:not(.loggedin) .odbt-mb{display:none!important}@media (max-width:767px){html.odbt body.loggedin .od-mbtns{grid-template-columns:minmax(0,1fr) minmax(0,.5fr)!important}html.odbt body.loggedin .od-mbtns .od-m-buy{grid-column:1/-1}html.odbt body.loggedin .od-mbtns .od-m-wish{display:flex!important}html.odbt .od-buybar .odbt-bp{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:8px 14px 0;font-size:12px;line-height:1.3;color:#5B6878;-webkit-text-fill-color:#5B6878}html.odbt .od-buybar .odbt-bp .l{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html.odbt .od-buybar .odbt-bp .r{flex:none;font-size:15px;font-weight:700;color:#1E2A3A;-webkit-text-fill-color:#1E2A3A}html.odbt .od-buybar .odbt-bp em{font-style:normal;font-size:12px;margin-right:4px;color:#D64545;-webkit-text-fill-color:#D64545}html.odbt .od-buybar.odbt-g .od-buybar-in,html.odbt .od-buybar.odbt-m .od-buybar-in{gap:6px;padding-top:8px}html.odbt .od-buybar.odbt-g button,html.odbt .od-buybar.odbt-m button,html.odbt .od-buybar .odbt-bk{border-radius:12px!important;height:48px!important}html.odbt .od-buybar.odbt-g .od-cart{display:none!important}html.odbt .od-buybar.odbt-g .od-buy{flex:1.3 1 0!important}html.odbt .od-buybar .odbt-bk,html.odbt .od-buybar .odbt-bt{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 4px;border:0;background:#FEE500!important;color:#191919!important;-webkit-text-fill-color:#191919;font-family:inherit;font-size:13px!important;font-weight:700!important;line-height:1.15;letter-spacing:-.02em!important;text-decoration:none!important;white-space:nowrap;box-sizing:border-box}html.odbt .od-buybar .odbt-bk small,html.odbt .od-buybar .odbt-bt small{display:block;margin-top:2px;font-size:10.5px;font-weight:500;color:#5a5200;-webkit-text-fill-color:#5a5200}html.odbt:not(.odbt-tc) .od-buybar .odbt-bt{display:none!important}html.odbt .od-buybar.odbt-m .od-cart{flex:1 1 0!important}html.odbt .od-buybar.odbt-m .od-buy{flex:2 1 0!important}html.odbt .od-buybar .odbt-bw{flex:0 0 48px!important;display:flex;align-items:center;justify-content:center;padding:0;background:#fff;border:1px solid #C9D5E2;color:#1E2A3A}html.odbt .od-buybar .odbt-bw svg{width:20px;height:20px}html.odbt.odbt-past #od-kakao{bottom:calc(104px + env(safe-area-inset-bottom))!important}}@media (min-width:768px){html.odbt-p body.loggedin .buy_btns.pc{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,.5fr);gap:8px}html.odbt-p body.loggedin .buy_btns.pc>a{width:auto!important;margin:0!important;float:none!important}html.odbt-p body.loggedin .buy_btns.pc>a.btn.buy{grid-column:1/-1}}";
   var st = document.createElement("style"); st.id = "odbt-css"; st.textContent = css;
   (document.head || H).appendChild(st);
 
@@ -192,19 +194,88 @@
 
   function mobile(){ return window.innerWidth <= 767; }
 
+
+  /* ===== 12/23 카카오 로그인 + 간편구매 (대표 승인 시안) =====
+     로그인 여부는 아임웹이 처음부터 붙여 주는 body.loggedin 으로 판단 (깜빡임 없음)
+     비회원: [카카오 로그인 | 간편구매(카카오 톡체크아웃 공식 버튼)] / 회원: 톡체크아웃 숨김 + 회원 혜택 안내
+     톡체크아웃 버튼이 아직 안 나오면(카카오 쪽 노출 대기) 간편구매 칸은 숨기고 카카오 로그인이 한 줄 전체를 씀 */
+  function member(){ return !!(document.body && document.body.classList.contains("loggedin")); }
+  function loginHref(){
+    var a = document.querySelector(".odpx .odt2-pc .kk") || document.querySelector(".odn-pc a.k");
+    var h = a && a.getAttribute("href");
+    if(h) return h;
+    try{ return window.__odLoginHref ? window.__odLoginHref() : "/login"; }catch(e){ return "/login"; }
+  }
+  function tcBox(){ return document.getElementById(mobile() ? "create-kakao-checkout-button-mobile" : "create-kakao-checkout-button") || document.querySelector("._kakao_talkpay_container"); }
+  function tcReady(c){
+    /* 칸을 숨겨 둔 상태에서도 판단할 수 있게 크기 대신 '카카오가 버튼을 그려 넣었는지'로 봄 (노출 대기 중엔 비어 있음) */
+    return !!(c && c.childElementCount > 0);
+  }
+  function quick(after){
+    if(member() || !after || !after.parentNode) return null;
+    var q = document.querySelector(".odbt-q");
+    if(!q){
+      q = document.createElement("div"); q.className = "odbt-q no-tc";
+      q.innerHTML = '<div class="dv">빠르게 구매하기</div><div class="gr">'
+        + '<div class="kc"><a class="kl" href="#"><svg viewBox="0 0 18 18" fill="#191919" aria-hidden="true"><path d="M9 2.5c-4.1 0-7.5 2.6-7.5 5.8 0 2.1 1.4 3.9 3.5 4.9l-.8 2.9c-.1.3.2.5.4.3l3.4-2.3c.3 0 .7.1 1 .1 4.1 0 7.5-2.6 7.5-5.8S13.1 2.5 9 2.5z"></path></svg><span>카카오 로그인</span></a><p class="s">회원 구매<i><b>적립금 1% · 주문내역 저장</b></i></p></div>'
+        + '<div class="tc"><div class="tb"></div><p class="s">비회원 구매<i><b>가입 없이 바로 결제</b></i></p></div></div>';
+      after.parentNode.insertBefore(q, after.nextSibling);
+    }
+    var kl = q.querySelector(".kl"), h = loginHref();
+    if(kl && kl.getAttribute("href") !== h) kl.setAttribute("href", h);
+    /* 톡체크아웃 공식 버튼 칸: 아임웹이 만든 자리(id 그대로)를 간편구매 칸으로 옮겨 씀 */
+    var c = tcBox(), tb = q.querySelector(".tb");
+    if(c && tb && c.parentNode !== tb) tb.appendChild(c);
+    var ok = tcReady(c);
+    if(q.classList.contains("no-tc") === ok) q.classList.toggle("no-tc", !ok);
+    if(H.classList.contains("odbt-tc") !== ok) H.classList.toggle("odbt-tc", ok);
+    return q;
+  }
+  function memberBox(after){
+    if(!member() || !after || !after.parentNode || document.querySelector(".odbt-mb")) return;
+    var d = document.createElement("div"); d.className = "odbt-mb";
+    d.innerHTML = '<div class="a"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.8"/></svg>회원으로 구매해요</div><div class="b">구매 적립금 1% · 포토 리뷰 작성 시 1,000원</div>';
+    after.parentNode.insertBefore(d, after.nextSibling);
+  }
+  /* 모바일 하단 고정바 */
+  function barExtras(){
+    var bb = document.querySelector(".od-buybar"), inn = bb && bb.querySelector(".od-buybar-in");
+    if(!inn) return;
+    var m = member(), buy = inn.querySelector(".od-buy"), cart = inn.querySelector(".od-cart");
+    if(!buy) return;
+    bb.classList.toggle("odbt-m", m); bb.classList.toggle("odbt-g", !m);
+    var bp = bb.querySelector(".odbt-bp");
+    if(!bp){ bp = document.createElement("div"); bp.className = "odbt-bp"; bp.innerHTML = '<span class="l"></span><span class="r"><em></em><span class="v"></span></span>'; bb.insertBefore(bp, inn); }
+    var tot = document.querySelector(".od-mtotal strong"), sm = document.querySelector(".od-mtotal small");
+    var n = sm && /(\d+)\s*개/.exec(sm.textContent || ""), on = document.querySelector(".odqa-t.on em");
+    var pct = on ? (on.textContent || "").replace(/[^\d]/g, "") : "";
+    var L = m ? "적립금 1% 적립 예정" : "[IN] 리플 엑토인 세럼 · " + (n ? n[1] : "1") + "개";
+    var l = bp.querySelector(".l"), e = bp.querySelector("em"), v = bp.querySelector(".v");
+    if(l.textContent !== L) l.textContent = L;
+    var E = pct ? pct + "%" : ""; if(e.textContent !== E) e.textContent = E;
+    var V = tot ? tot.textContent.trim() : ""; if(v.textContent !== V) v.textContent = V;
+    var BL = m ? "바로 구매하기" : "구매하기"; if(buy.textContent !== BL) buy.textContent = BL;
+    if(!m){
+      if(!inn.querySelector(".odbt-bk")){
+        var k = document.createElement("a"); k.className = "odbt-bk"; k.innerHTML = '카카오 로그인<small>적립금 1%</small>';
+        var t = document.createElement("button"); t.type = "button"; t.className = "odbt-bt"; t.innerHTML = '간편구매<small>가입 없이</small>';
+        t.addEventListener("click", function(){ var c = tcBox(), x = c && c.querySelector("button,a,[role=button]"); if(x) x.click(); else if(c) c.scrollIntoView({block:"center"}); });
+        inn.insertBefore(t, inn.firstChild); inn.insertBefore(k, inn.firstChild);
+      }
+      var kb = inn.querySelector(".odbt-bk"), h = loginHref(); if(kb.getAttribute("href") !== h) kb.setAttribute("href", h);
+    } else if(!inn.querySelector(".odbt-bw")){
+      var w = document.createElement("button"); w.type = "button"; w.className = "odbt-bw"; w.setAttribute("aria-label", "찜하기");
+      w.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg>';
+      w.addEventListener("click", function(){ var o = document.querySelector(".od-mbtns .od-m-wish"); if(o) o.click(); });
+      inn.insertBefore(w, inn.firstChild);
+    }
+  }
   /* 구매하기 아래: 카카오 1초 구매 + 배송·교환 두 줄 */
   function addBuyExtras(){
     var btns = document.querySelector(".od-mbtns");
     if(!btns) return;
-    /* 카카오 1초 구매: 로그인 전 손님에게만 원래 버튼이 있으므로, 원래 버튼이 있을 때만 한 번 만듦 */
-    if(!document.querySelector(".odbt-k")){
-      var src = document.querySelector(".odpx .odt2-pc .kk");
-      if(src){
-        var k = document.createElement("a"); k.className = "odbt-k"; k.href = src.getAttribute("href");
-        k.innerHTML = '<svg viewBox="0 0 18 18" fill="#191919" aria-hidden="true"><path d="M9 2.5c-4.1 0-7.5 2.6-7.5 5.8 0 2.1 1.4 3.9 3.5 4.9l-.8 2.9c-.1.3.2.5.4.3l3.4-2.3c.3 0 .7.1 1 .1 4.1 0 7.5-2.6 7.5-5.8S13.1 2.5 9 2.5z"></path></svg><span>카카오로 1초 구매</span>';
-        btns.parentNode.insertBefore(k, btns.nextSibling);
-      }
-    }
+    /* 12/23: 카카오 1초 구매 버튼 → 카카오 로그인 + 간편구매 묶음(비회원) / 회원 혜택 안내(회원) */
+    var qk = quick(btns); memberBox(btns);
     /* 배송·교환 두 줄: 페이지에 한 번만 (12/22 로그인 상태에서 반복으로 붙던 문제 수정) */
     if(!document.querySelector(".odbt-t")){
       var t = document.createElement("div"); t.className = "odbt-t";
@@ -213,7 +284,7 @@
         e.preventDefault();
         var o = document.querySelector('.odt2-tr a[data-k="ex"]'); if(o) o.click();
       });
-      var after = document.querySelector(".odbt-k") || btns;
+      var after = document.querySelector(".odbt-q") || document.querySelector(".odbt-mb") || btns;
       after.parentNode.insertBefore(t, after.nextSibling);
     }
     /* 혹시 이미 여러 개 붙어 있으면 첫 번째만 남김 */
@@ -224,7 +295,7 @@
   function buyLabel(){
     var b = document.querySelector(".od-mbtns .od-m-buy"), p = document.querySelector(".od-mtotal strong");
     if(!b || !p) return;
-    var want = "구매하기 · " + p.textContent.trim();
+    var want = (member() ? "바로 구매하기 · " : "구매하기 · ") + p.textContent.trim();
     if(b.textContent !== want) b.textContent = want;
   }
 
@@ -316,14 +387,7 @@
   function pcBuy(){
     var btns = document.querySelector(".buy_btns.pc");
     if(!btns) return;
-    if(!document.querySelector(".odbt-k")){
-      var src = document.querySelector(".odn-pc a.k");
-      if(src){
-        var k = document.createElement("a"); k.className = "odbt-k"; k.href = src.getAttribute("href");
-        k.innerHTML = '<svg viewBox="0 0 18 18" fill="#191919" aria-hidden="true"><path d="M9 2.5c-4.1 0-7.5 2.6-7.5 5.8 0 2.1 1.4 3.9 3.5 4.9l-.8 2.9c-.1.3.2.5.4.3l3.4-2.3c.3 0 .7.1 1 .1 4.1 0 7.5-2.6 7.5-5.8S13.1 2.5 9 2.5z"></path></svg><span>카카오로 1초 구매</span>';
-        btns.parentNode.insertBefore(k, btns.nextSibling);
-      }
-    }
+    quick(btns); memberBox(btns);
     if(!document.querySelector(".odbt-t")){
       var t = document.createElement("div"); t.className = "odbt-t";
       t.innerHTML = '<div><i>✓</i><span>2개부터 무료배송</span></div><div><i>✓</i><a href="#" data-odbt="ex">교환·반품 안내</a></div>';
@@ -333,12 +397,12 @@
         var sm = document.querySelectorAll("#pdp-s summary, summary");
         for(var i = 0; i < sm.length; i++){ if(/반품|교환/.test(sm[i].textContent || "")){ var dd = sm[i].parentElement; if(dd && dd.tagName === "DETAILS") dd.open = true; sm[i].scrollIntoView({block:"center"}); return; } }
       });
-      var after = document.querySelector(".odbt-k") || btns;
+      var after = document.querySelector(".odbt-q") || document.querySelector(".odbt-mb") || btns;
       after.parentNode.insertBefore(t, after.nextSibling);
     }
     var ts = document.querySelectorAll(".odbt-t"); for(var x = 1; x < ts.length; x++) ts[x].parentNode.removeChild(ts[x]);
     var b = btns.querySelector("a.btn.buy"), p = document.querySelector("#prod_selected_options .opt_block.total strong") || document.querySelector("#prod_selected_options .opt_block.total .total_price");
-    if(b && p && /\d/.test(p.textContent || "")){ var want = "구매하기 · " + p.textContent.trim(); if(b.textContent !== want) b.textContent = want; }
+    if(b && p && /\d/.test(p.textContent || "")){ var want = (member() ? "바로 구매하기 · " : "구매하기 · ") + p.textContent.trim(); if(b.textContent !== want) b.textContent = want; }
   }
   function pcClinical(){
     var c = document.querySelector(".odev-pc");
@@ -450,6 +514,7 @@
     try{ buyLabel(); }catch(e){}
     try{ detail(); }catch(e){}
     try{ proofCard(); }catch(e){}
+    try{ barExtras(); }catch(e){}
     try{ bar(); }catch(e){}
   }
   run();
