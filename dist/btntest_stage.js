@@ -208,10 +208,8 @@
   }
   function tcBox(){ return document.getElementById(mobile() ? "create-kakao-checkout-button-mobile" : "create-kakao-checkout-button") || document.querySelector("._kakao_talkpay_container"); }
   function tcReady(c){
-    if(!c) return false;
-    var k = c.querySelectorAll("*");
-    for(var i = 0; i < k.length; i++){ var r = k[i].getBoundingClientRect(); if(r.height > 10 && r.width > 40) return true; }
-    return false;
+    /* 칸을 숨겨 둔 상태에서도 판단할 수 있게 크기 대신 '카카오가 버튼을 그려 넣었는지'로 봄 (노출 대기 중엔 비어 있음) */
+    return !!(c && c.childElementCount > 0);
   }
   function quick(after){
     if(member() || !after || !after.parentNode) return null;
