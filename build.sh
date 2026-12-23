@@ -12,6 +12,8 @@ awk '{print ";window.__odL&&__odL(" NR ")" $0} END{print ";window.__odL&&__odL(0
 cp "$T/footer.css" dist/main.css
 cp "$T/footer.css" dist/footer.css
 cat > dist/footer.js <<'JS'
+/* 12/23 연말 로고 장식: 2027-01-01 0시(한국)부터 숨김 */
+try{ if(Date.now() >= Date.UTC(2026,11,31,15,0,0)) document.documentElement.classList.add("od-xm-off"); }catch(e){}
 /* 12/22 속도: 파일 주소 끝 숫자를 시간마다 바꾸지 않고 고정 → 다른 페이지로 이동하거나 다시 들어올 때 이미 받은 파일을 다시 쓰게 함(새 버전은 최대 10분 안에 반영). ?od_fresh=1 로 들어온 브라우저는 예전처럼 매번 새로 받음 */
 window.__odVer = window.__odVer || (function(){ try{ if(localStorage.getItem("od_fresh") === "1") return String(Date.now()); }catch(e){} return String(Math.floor(Date.now() / 60000)); })();  /* 12/23: 고정 버전이면 고친 내용이 손님 폰에 늦게(최대 20분) 반영돼서 1분 단위로 되돌림 */
 /* 12/22 속도: 상세페이지에서 숨겨 둔 아임웹 원본 상세(#prod_detail_body) 사진 19장은 화면에 보일 때만 받음. 지금 상세는 새 상세로 바꿔 보여주므로, 숨긴 동안엔 받지 않음 */
