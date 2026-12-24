@@ -13,7 +13,7 @@
   C += "html.odt4 #prod_image_list .odpb,html.odt4 #prod_image_list .odbt-pb{display:none!important}";
   C += ".odt4-seal{position:absolute;right:12px;top:12px;z-index:3;background:rgba(255,255,255,.9);border-radius:10px;padding:6px 10px;text-align:right;pointer-events:none}";
   C += ".odt4-seal b{display:block;font-size:11.5px;line-height:1.3;color:#1B3A5C;-webkit-text-fill-color:#1B3A5C}.odt4-seal small{display:block;font-size:9.5px;color:#5B6B7E;-webkit-text-fill-color:#5B6B7E}";
-  C += ".odt4-band{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;background:#1B3A5C;padding:10px 16px}";
+  C += ".odt4-band{display:block;background:#1B3A5C;padding:11px 14px;border-radius:12px;margin:10px 0 0}.odt4-band b,.odt4-band span{display:block}.odt4-band span{margin-top:2px}";
   C += ".odt4-band b{font-size:14.5px;color:#fff;-webkit-text-fill-color:#fff}.odt4-band span{font-size:12px;color:#D6E1EC;-webkit-text-fill-color:#D6E1EC}";
   /* B·C. 가격 바로 아래 수량·구매: 가격 아래에 있던 '1회 사용 효과' 칸은 숨김 (확인 전 수치 포함) */
   C += "html.odt4 .odpx .odt2-ev{display:none!important}";
