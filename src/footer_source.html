@@ -6364,3 +6364,8 @@ body.shop_view img[src*="483b3bb47805f"],body.shop_view img[src*="6dde54c599ba5"
   }catch(e){}
 })();
 </script>
+
+<style>
+/* 12/24 카카오 버튼 말풍선 문구: Header Code가 넣는 "플친 쿠폰 지급" 글자를 숨기고 "2,000원 쿠폰 지급"으로 보여줌(Body에서 미리 불러오는 CSS라 바뀌기 전 글자가 보이지 않음) */
+html body .od-kakao-tip{font-size:0!important;letter-spacing:0!important}html body .od-kakao-tip::before{content:"2,000원 쿠폰 지급";font-size:11px;letter-spacing:.02em;line-height:1}html.odbt body .odbt-q .kl .od-kakao-tip{font-size:0!important;letter-spacing:0!important}html.odbt body .odbt-q .kl .od-kakao-tip::before{font-size:10.5px;letter-spacing:0}
+</style>
