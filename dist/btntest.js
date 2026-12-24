@@ -229,9 +229,9 @@
     var q = document.querySelector(".odbt-q");
     if(!q){
       q = document.createElement("div"); q.className = "odbt-q no-tc";
-      q.innerHTML = '<div class="dv">빠르게 구매하기</div><div class="gr">'
+      q.innerHTML = '<div class="dv">빠르게 구매하기 · 회원·비회원 같은 가격</div><div class="gr">'
         + '<div class="kc"><a class="kl" href="#"><svg viewBox="0 0 18 18" fill="#191919" aria-hidden="true"><path d="M9 2.5c-4.1 0-7.5 2.6-7.5 5.8 0 2.1 1.4 3.9 3.5 4.9l-.8 2.9c-.1.3.2.5.4.3l3.4-2.3c.3 0 .7.1 1 .1 4.1 0 7.5-2.6 7.5-5.8S13.1 2.5 9 2.5z"></path></svg><span>카카오 로그인</span></a><p class="s">회원 구매<i><b>적립금 1% · 주문내역 저장</b></i></p></div>'
-        + '<div class="tc"><div class="tb"></div><button type="button" class="tf"><svg viewBox="0 0 18 18" fill="#191919" aria-hidden="true"><path d="M9 2.5c-4.1 0-7.5 2.6-7.5 5.8 0 2.1 1.4 3.9 3.5 4.9l-.8 2.9c-.1.3.2.5.4.3l3.4-2.3c.3 0 .7.1 1 .1 4.1 0 7.5-2.6 7.5-5.8S13.1 2.5 9 2.5z"></path></svg><span>간편구매</span></button><p class="s s-l">비회원 구매<i><b>가입 없이 바로 결제</b></i></p><p class="s s-p">톡체크아웃 준비 중<i><b>지금은 일반 결제로 진행돼요</b></i></p></div></div>';
+        + '<div class="tc"><div class="tb"></div><button type="button" class="tf"><svg viewBox="0 0 18 18" fill="#191919" aria-hidden="true"><path d="M9 2.5c-4.1 0-7.5 2.6-7.5 5.8 0 2.1 1.4 3.9 3.5 4.9l-.8 2.9c-.1.3.2.5.4.3l3.4-2.3c.3 0 .7.1 1 .1 4.1 0 7.5-2.6 7.5-5.8S13.1 2.5 9 2.5z"></path></svg><span>간편구매</span></button><p class="s s-l">비회원 구매<i><b>이름·연락처·주소만 입력</b></i></p><p class="s s-p">톡체크아웃 준비 중<i><b>지금은 일반 결제로 진행돼요</b></i></p></div></div>';
       /* 12/23: 톡체크아웃 공식 버튼이 아직 안 나올 때(노출 대기)는 '간편구매' 버튼을 카카오 로그인 옆에 둠 → 누르면 공식 버튼이 생겼으면 그걸, 아니면 구매창을 엶 */
       q.querySelector('.tf').addEventListener('click', function(){ var c = tcBox(), x = c && (c.querySelector('.__checkout_btn_buy') || c.querySelector('button,a,[role=button]')); if(x){ x.click(); return; } if(window.__odOpenNative){ window.__odOpenNative('buy'); return; } var b = document.querySelector('.od-mbtns .od-m-buy') || document.querySelector('.buy_btns a.btn.buy'); if(b) b.click(); });
       after.parentNode.insertBefore(q, after.nextSibling);

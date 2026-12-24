@@ -327,3 +327,41 @@ window.__odAP=function(f){var k=0;function g(){if(k++)return;try{f()}catch(e){}}
     var k = 0, iv = setInterval(function(){ run(); if(++k > 40) clearInterval(iv); }, 500);
   }catch(e){}
 })();
+;/* 12/24 비회원 주문서 안내: 비회원(로그인 안 함)으로 주문서(/shop_payment)에 들어오면 맨 위에 '비회원 주문' 안내 + 카카오 로그인 버튼. 회원에게는 안 보임. 아임웹 주문서(#oms-shop-payment) 바깥 바로 위에 붙여서 주문서 화면이 다시 그려져도 지워지지 않게 함 */
+(function(){
+  try{
+    if(!/^\/shop_payment\/?$/.test(location.pathname)) return;
+    var b = document.body; if(!b) return;
+    if(b.classList.contains("loggedin")) return;
+    if(!/[?&]order_member=gu/.test(location.search) && document.querySelector(".member-info:not(.guest)")) return;
+    if(!document.getElementById("od-gb-css")){
+      var st = document.createElement("style"); st.id = "od-gb-css";
+      st.textContent = ".od-gb{box-sizing:border-box;max-width:720px;margin:12px auto 10px;padding:16px;border-radius:14px;background:#EEF4FA;border:1px solid #D6E1EC;font-family:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:#1E2A3A;-webkit-text-fill-color:#1E2A3A}"
+        + ".od-gb .t{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;line-height:1.35;letter-spacing:-.02em;color:#1B3A5C;-webkit-text-fill-color:#1B3A5C}"
+        + ".od-gb .t i{flex:none;font-style:normal;font-size:11.5px;font-weight:700;line-height:1;padding:5px 7px;border-radius:6px;background:#1B3A5C;color:#fff;-webkit-text-fill-color:#fff}"
+        + ".od-gb .d{margin:8px 0 0;font-size:13.5px;line-height:1.55;color:#3E4C5C;-webkit-text-fill-color:#3E4C5C;word-break:keep-all}"
+        + ".od-gb .d b{font-weight:700;color:#1B3A5C;-webkit-text-fill-color:#1B3A5C}"
+        + ".od-gb a.k{display:flex;align-items:center;gap:8px;margin:12px 0 0;height:46px;padding:0 14px;border-radius:10px;background:#FEE500;color:#191919!important;-webkit-text-fill-color:#191919;font-size:14px;font-weight:700;letter-spacing:-.02em;text-decoration:none!important;white-space:nowrap;overflow:hidden}"
+        + ".od-gb a.k svg{width:18px;height:18px;flex:none}.od-gb a.k span{min-width:0;overflow:hidden;text-overflow:ellipsis}.od-gb a.k em{margin-left:auto;font-style:normal;font-size:18px;line-height:1}"
+        + "@media (max-width:767px){.od-gb{margin:12px 12px 0}body.shop_payment .od-gb-w{background:#F4F6F9;padding-bottom:1px}}";
+      (document.head || b).appendChild(st);
+    }
+    var HREF = "/login?back_url=" + encodeURIComponent(btoa("/shop_view/?idx=1")) + "&used_login_btn=Y";
+    var K = '<svg viewBox="0 0 18 18" fill="#191919" aria-hidden="true"><path d="M9 2.5c-4.1 0-7.5 2.6-7.5 5.8 0 2.1 1.4 3.9 3.5 4.9l-.8 2.9c-.1.3.2.5.4.3l3.4-2.3c.3 0 .7.1 1 .1 4.1 0 7.5-2.6 7.5-5.8S13.1 2.5 9 2.5z"/></svg>';
+    function put(){
+      if(b.classList.contains("loggedin")){ var o = document.querySelector(".od-gb-w"); if(o) o.parentNode.removeChild(o); return; }
+      var root = document.getElementById("oms-shop-payment"); if(!root || !root.parentNode) return;
+      var w = document.querySelector(".od-gb-w");
+      if(w && w.nextSibling === root) return;
+      if(!w){
+        w = document.createElement("div"); w.className = "od-gb-w";
+        w.innerHTML = '<div class="od-gb"><div class="t"><i>비회원 주문</i>비회원으로 주문하고 있어요</div>'
+          + '<p class="d">회원과 <b>같은 가격</b>이에요. 주문 조회는 <b>주문번호 + 휴대폰 번호</b>로 할 수 있어요.</p>'
+          + '<a class="k" href="' + HREF + '">' + K + '<span>카카오 로그인하고 적립금 1%·주문내역 저장</span><em>›</em></a></div>';
+      }
+      root.parentNode.insertBefore(w, root);
+    }
+    put();
+    var n = 0, iv = setInterval(function(){ try{ put(); }catch(e){} if(++n > 40) clearInterval(iv); }, 500);
+  }catch(e){}
+})();
