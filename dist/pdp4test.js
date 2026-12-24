@@ -70,6 +70,11 @@
       var after = mb.querySelector(".odbt-q") || bt;
       bt.parentNode.insertBefore(r, bt.nextSibling);
     }
+    /* 12/24 가격은 위로: 별점 바로 아래 가격 카드 → 외부 근거 카드 → 사용 순서 순서로 정렬 */
+    var rt2 = document.querySelector(".odpx .odpx-rt"), pc = document.querySelector(".odt2-pc"), ex2 = document.querySelector(".odt4-ext"), us2 = document.querySelector(".odt4-use");
+    if(rt2 && pc && pc.parentNode === rt2.parentNode && rt2.nextElementSibling !== pc) rt2.parentNode.insertBefore(pc, rt2.nextSibling);
+    if(pc && ex2 && pc.parentNode === ex2.parentNode && pc.nextElementSibling !== ex2) pc.parentNode.insertBefore(ex2, pc.nextSibling);
+    if(ex2 && us2 && us2.parentNode === ex2.parentNode && ex2.nextElementSibling !== us2) ex2.parentNode.insertBefore(us2, ex2.nextSibling);
     if(!document.querySelector(".odt4-tag") && document.body){ var g2 = document.createElement("div"); g2.className = "odt4-tag"; g2.textContent = "개선안 테스트"; document.body.appendChild(g2); }
   }
   var k = 0, iv = setInterval(function(){ run(); if(++k > 120) clearInterval(iv); }, 500);
