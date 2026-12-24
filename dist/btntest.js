@@ -561,3 +561,6 @@
       .observe(document.documentElement, {childList:true, subtree:true});
   }catch(e){}
 }catch(e){} })();
+
+/* 12/24 상세페이지 개선안 테스트 로더 (?odtest=pdp4 일 때만) */
+(function(){ try{ if(!/[?&]odtest=pdp4/.test(location.search) || document.getElementById("odt4-js")) return; var s = document.createElement("script"); s.id = "odt4-js"; s.src = "https://winpat3436-ljh.github.io/ondirev-site/dist/pdp4test.js?v=" + Math.floor(Date.now() / 60000); (document.head || document.documentElement).appendChild(s); }catch(e){} })();
