@@ -539,7 +539,7 @@
   function run(){
     try{ heroBadge(); }catch(e){}
     runPC();
-    try{ baCard(); }catch(e){}
+    /* 12/25 대표 요청: 실제 사용 전·후 리뷰 카드 내림 */
     if(!mobile()) return;
     try{ qaGuard(); }catch(e){}
     try{ addBuyExtras(); }catch(e){}
