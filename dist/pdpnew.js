@@ -177,6 +177,17 @@
     }[k];
     return '<svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true" class="ic ic-'+k+'">' + g + '</svg>';
   }
+  /* 연말 할인 마지막 날 띠배너: 2026-12-31 하루만 보이고 2027-01-01 0시(한국)에 자동으로 사라짐. 가격은 구매칸의 1개 가격을 그대로 읽음 */
+  var LD0 = Date.UTC(2026,11,30,15,0,0), LD1 = Date.UTC(2026,11,31,15,0,0);
+  function lastDay(d){
+    var n = Date.now(); if(n < LD0 || n >= LD1) return "";
+    var t = (d.tiers && d.tiers[0]) || { p:d.now, e:d.pct }, c = function(x){ return "color:" + x + ";-webkit-text-fill-color:" + x + ";"; };
+    if(!lastDay.t) lastDay.t = setTimeout(function(){ [].forEach.call(document.querySelectorAll(".odld"), function(e){ e.parentNode.removeChild(e); }); }, LD1 - n);
+    return '<div class="odld" style="display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:19px 16px 19px 18px;border:1px solid #D6E3EF;border-radius:18px;background:#EEF4FA;letter-spacing:-.03em">'
+    + '<div style="flex:1 1 auto;min-width:0"><strong style="display:block;font-size:18px;line-height:24px;font-weight:800;' + c("#1B3A5C") + '">연말 할인 오늘까지</strong>'
+    + '<span style="display:block;margin-top:2px;font-size:13px;line-height:19px;' + c("#3E5166") + '">' + (t && t.p && t.e ? '<b style="font-weight:800;' + c("#D93A3A") + '">' + t.e + '%</b> ' + won(t.p) + '원 · ' : '') + '밤 11시 59분 종료</span></div>'
+    + '<div style="flex:0 0 auto;padding:9px 15px;border-radius:13px;background:#1B3A5C;text-align:center;font-size:11px;line-height:15px;font-weight:500;white-space:nowrap;' + c("#FFFFFF") + '">오늘 마감<b style="display:block;margin-top:1px;font-size:18px;line-height:22px;font-weight:800;letter-spacing:.01em;' + c("#FFFFFF") + '">12.31</b></div></div>';
+  }
   function html(d){
     var tiers = d.tiers.slice(0, 3).map(function(x, i){
       var last = i === Math.min(d.tiers.length, 3) - 1 && d.tiers.length > 1;
@@ -188,7 +199,7 @@
       if(i === 0) return '<div class="on rv d1"><div>' + dirIcon(x[0]) + '</div><div><b>[' + x[0] + ']<i>NOW</i></b><strong>' + x[1] + '</strong><span>' + x[2] + '</span></div><div class="ph"></div></div>';
       return '<div class="rv d' + (i + 1) + '"><div>' + dirIcon(x[0]) + '</div><div><b>[' + x[0] + ']</b><strong>' + x[1] + '</strong><span>' + x[2] + '</span></div><em>COMING SOON</em></div>';
     }).join("");
-    return ''
+    return lastDay(d)
     + '<div class="ben rv"><div class="ben-h">ONDIREV OFFICIAL<span>공식몰 혜택</span></div><div class="ben-g">'
     +   '<div><i>' + ICON.truck + '</i><b>2개부터<br>무료배송</b><small>2개 이상 구매 시</small></div>'
     +   '<div><i>' + ICON.cpn + '</i><b>2,000원<br>할인쿠폰</b><small>카카오 채널 추가</small></div>'
