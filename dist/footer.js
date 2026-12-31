@@ -29,6 +29,8 @@ window.__odVer = window.__odVer || (function(){ try{ if(localStorage.getItem("od
   w.__odDefer = 1; window.fetch = w;
 }catch(e){} })();
 /* ONDIREV 로더 (Header Code 상단의 조기 예약 __odV·__odPre를 그대로 이어 씀): 3분마다 새 주소로 불러와서, 수정하면 몇 분 안에 반영됨 (?od_fresh=1 을 붙이면 그 브라우저는 항상 최신) */
+/* 새해 메인 미리보기: 홈 주소에 ?od_ny=1 을 붙인 사람에게만 1/1 화면을 먼저 보여줌 (손님 화면 영향 없음) */
+try{ (function(){ if(location.pathname !== "/" || !/[?&]od_ny=1(&|$)/.test(location.search)) return; document.documentElement.classList.add("od-xm-off"); var n = 0, sw = function(){ [].forEach.call(document.querySelectorAll("[data-odp]"), function(e){ var h = e.getAttribute("data-odp"); e.removeAttribute("data-odx"); e.removeAttribute("data-odp"); e.innerHTML = h; }); }, iv = setInterval(function(){ sw(); if(++n > 300) clearInterval(iv); }, 60); sw(); })(); }catch(e){}
 /* 홈 크리스마스 메인 비주얼(12/21): 12/26 0시(한국 시간)부터 연말 프로모션 원래 사진·문구로 자동 복귀. 12/31 이후는 기존 프로모션 종료 처리(data-odp)가 맡음 */
 (function(){ try{
   var now = Date.now(), FROM = Date.UTC(2026, 11, 25, 15, 0, 0), TO = Date.UTC(2026, 11, 31, 15, 0, 0);
